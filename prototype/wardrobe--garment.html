@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attire prototype · Wardrobe, a garment open</title>
+<link rel="stylesheet" href="vendor/design-system/design-system.css">
+<link rel="stylesheet" href="css/styles.css">
+<script src="mock.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<!-- Seeded from the live app (npm run serve) on 2026-12-07. This page is now the design source: edit it here. -->
+<div class="phone-brand" aria-hidden="true" data-i18n="app.name">Attire</div>
+<header class="app-header" hidden="">
+      <div class="app-header-text">
+        <h1 id="title" class="app-header-title">Wardrobe</h1>
+        <p id="subtitle" class="app-header-subtitle">17 garments, 0 with a photo · 1 outfit of 348 Sanzo Wada combinations</p>
+      </div>
+      <button id="header-add" class="button primary header-add" type="button" data-i18n="wardrobe.add">Add garment</button>
+    </header>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden="">
+      <span id="toast-text" class="toast-text">
+</span>
+      <button id="toast-action" class="button strong" type="button" hidden="">
+</button>
+    </div>
+<main>
+      <p id="sync-offline" class="sync-note" role="status" hidden="">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#offline">
+</use>
+</svg>
+<span data-i18n="sync.offline">Offline · changes saved</span>
+</p>
+
+      <section id="wardrobe" class="pane single" data-detail="">
+        <div class="pane-list">
+          <div id="garment-groups" class="garment-groups">
+</div>
+          <div id="wardrobe-empty" class="empty-state" hidden="">
+            <p data-i18n="wardrobe.empty">No garments yet. Tap Add garment to add one.</p>
+            <button id="wardrobe-add" class="button primary" type="button" data-i18n="wardrobe.add">Add garment</button>
+          </div>
+          <div id="wardrobe-side" class="wardrobe-side">
+            <aside id="random-panel" class="random-panel" aria-labelledby="random-title">
+</aside>
+          </div>
+        </div>
+        <article id="garment-detail" class="pane-detail garment-detail">
+          <button id="garment-back" class="button quiet pane-back detail-back" type="button">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#back">
+</use>
+</svg>
+<span data-i18n="nav.wardrobe">Wardrobe</span>
+</button>
+          <div id="garment-media" class="garment-detail-media">
+<span class="garment-picture hero" role="img" aria-label="Linen shirt, Old Rose">
+<svg class="icon garment-shape" aria-hidden="true" style="color: rgb(212, 109, 122);">
+<use href="icons.svg#shape-shirt">
+</use>
+</svg>
+</span>
+<div class="color-band" data-ink="dark" style="background: rgb(212, 109, 122);">
+<span>Old Rose</span>
+<span class="color-band-hex">#d46d7a</span>
+</div>
+</div>
+          <div id="garment-info" class="garment-detail-info">
+<h2 class="garment-detail-title">Linen shirt</h2>
+<p class="garment-detail-meta">Top · Sample · Warm</p>
+<dl class="garment-facts">
+<div class="garment-facts-item">
+<dt>Added</dt>
+<dd>Dec 7, 2026</dd>
+</div>
+</dl>
+</div>
+          <div id="garment-actions" class="cluster garment-detail-actions">
+            <button id="garment-edit" class="button primary" type="button" data-i18n="action.edit">Edit</button>
+            <a id="garment-open" class="button outline" target="_blank" rel="noopener noreferrer" data-i18n="wardrobe.openLink" hidden="">Open link</a>
+            <button id="garment-delete" class="button quiet danger" type="button" data-i18n="action.delete">Delete</button>
+          </div>
+          <div id="garment-outfits" class="outfits garment-detail-outfits">
+<div class="outfits-head">
+<h2 class="outfits-title">Outfits with this garment</h2>
+</div>
+<div class="cluster season-filter" role="group" aria-label="Season">
+<button class="chip surface" type="button" aria-pressed="true">Any</button>
+<button class="chip surface" type="button" aria-pressed="false">Warm</button>
+<button class="chip surface" type="button" aria-pressed="false">Cold</button>
+</div>
+<p class="empty-state inline">No outfit with this garment.</p>
+</div>
+        </article>
+      </section>
+
+      <section id="fill" class="pane single" hidden="">
+        <div class="pane-list fill-page">
+          <div id="fill-filter">
+</div>
+          <p class="basics-panel-hint fill-hint" data-i18n="fill.hint">Tap one to add it with its type, its season and its colour.</p>
+          <ul id="fill-list" class="basics-panel-list fill-list">
+</ul>
+          <p id="fill-empty" class="empty-state inline" data-i18n="fill.empty" hidden="">Your wardrobe already covers the basics and the palettes within reach.</p>
+        </div>
+      </section>
+
+      <section id="combinations" class="pane wide" hidden="">
+        <div class="pane-list">
+          <select id="family" class="select family-pick" data-i18n-attr="aria-label:combinations.family" aria-label="Palette family">
+</select>
+          <div id="combination-sizes" class="cluster scroll size-filter">
+</div>
+          <label class="switch wearable-switch">
+<span data-i18n="combinations.wearable">Wearable only</span>
+<input id="combination-wearable" class="switch-input" type="checkbox" role="switch">
+</label>
+          <ul id="combination-list" class="item-list combo-list">
+</ul>
+          <div id="combinations-empty" class="empty-state" hidden="">
+            <p data-i18n="combinations.empty">No combination matches.</p>
+            <button id="combinations-all" class="button primary" type="button" data-i18n="combinations.showAll">Show all</button>
+          </div>
+        </div>
+        <article id="combination-detail" class="pane-detail">
+          <button id="combination-back" class="button quiet pane-back detail-back" type="button">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#back">
+</use>
+</svg>
+<span data-i18n="action.back">Back</span>
+</button>
+          <p id="combination-detail-empty" class="empty-state inline" data-i18n="combinations.pick">Pick a combination.</p>
+          <div id="combination-info">
+</div>
+          <div id="combination-outfits" class="outfits">
+</div>
+        </article>
+      </section>
+
+      <section id="settings" class="settings" hidden="">
+        <div id="account-group" class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.account">Account</h2>
+          <p class="settings-hint" data-i18n="settings.accountHint">Sign in to keep the wardrobe beyond this device too.</p>
+          <div class="list-group">
+            <div id="account-row" class="settings-row account-row" hidden="">
+<span id="account-email" class="settings-row-label">
+</span>
+<span id="account-sync" class="settings-row-value">
+</span>
+</div>
+            <button id="logout" class="settings-row" type="button" hidden="">
+<span class="settings-row-label" data-i18n="account.logout">Log out</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+            <button id="account-login" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="account.signIn">Sign in with Google</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.backup">Backup</h2>
+          <p class="settings-hint" data-i18n="settings.backupHint">A file with your garments.</p>
+          <div class="list-group">
+            <button id="export" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.export">Export</span>
+<span id="export-count" class="settings-row-value">17 garments</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+            <button id="import" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.import">Import</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+            <button id="reset" class="settings-row danger" type="button">
+<span class="settings-row-label" data-i18n="settings.reset">Delete all data</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.preferences">Preferences</h2>
+          <p class="settings-hint" data-i18n="settings.preferencesHint">The language, the colours and the wardrobe cards on this device.</p>
+          <div class="list-group">
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="settings.language">Language</span>
+              <span id="language-value" class="settings-row-value">Automatic</span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select id="language" class="select" data-i18n-attr="aria-label:settings.language" aria-label="Language">
+<option value="">Automatic</option>
+<option value="en">English</option>
+<option value="es">Español</option>
+</select>
+            </div>
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="settings.theme">Theme</span>
+              <span id="theme-value" class="settings-row-value">Automatic</span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select id="theme" class="select" data-i18n-attr="aria-label:settings.theme" aria-label="Theme">
+<option value="system">Automatic</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+            </div>
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="settings.cards">Wardrobe cards</span>
+              <div id="wardrobe-cards" class="segmented wardrobe-cards" role="group" data-i18n-attr="aria-label:settings.cards" aria-label="Wardrobe cards">
+<button class="segment" type="button" aria-pressed="true">Photos</button>
+<button class="segment" type="button" aria-pressed="false">Colour</button>
+</div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.modules">Modules</h2>
+          <p class="settings-hint" data-i18n="settings.modulesHint">Palettes shows the colour combinations you can wear. Fill suggests the garments that would give you more outfits.</p>
+          <div class="list-group">
+            <label class="switch">
+<span data-i18n="nav.combinations">Palettes</span>
+<input class="switch-input" type="checkbox" role="switch" data-module="combinations">
+</label>
+            <label class="switch">
+<span data-i18n="nav.fill">Fill</span>
+<input class="switch-input" type="checkbox" role="switch" data-module="fill">
+</label>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.families">Palette families</h2>
+          <p class="settings-hint" data-i18n="settings.familiesHint">The family in use gives the outfits of the whole app. Turn off the ones you do not want.</p>
+          <div class="list-group">
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="settings.familyInUse">Family in use</span>
+              <span id="family-in-use-value" class="settings-row-value">Sanzo Wada</span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select id="family-in-use" class="select" data-i18n-attr="aria-label:settings.familyInUse" aria-label="Family in use">
+<option value="wada">Sanzo Wada</option>
+<option value="complementary">Complementary</option>
+<option value="analogous">Analogous</option>
+<option value="triadic">Triadic</option>
+<option value="split">Split complementary</option>
+<option value="accent">Neutrals and accent</option>
+<option value="mono">Monochrome</option>
+</select>
+            </div>
+            <label class="switch">
+<span data-i18n="family.wada">Sanzo Wada</span>
+<input class="switch-input" type="checkbox" role="switch" data-family="wada">
+</label>
+            <label class="switch">
+<span data-i18n="family.complementary">Complementary</span>
+<input class="switch-input" type="checkbox" role="switch" data-family="complementary">
+</label>
+            <label class="switch">
+<span data-i18n="family.analogous">Analogous</span>
+<input class="switch-input" type="checkbox" role="switch" data-family="analogous">
+</label>
+            <label class="switch">
+<span data-i18n="family.triadic">Triadic</span>
+<input class="switch-input" type="checkbox" role="switch" data-family="triadic">
+</label>
+            <label class="switch">
+<span data-i18n="family.split">Split complementary</span>
+<input class="switch-input" type="checkbox" role="switch" data-family="split">
+</label>
+            <label class="switch">
+<span data-i18n="family.accent">Neutrals and accent</span>
+<input class="switch-input" type="checkbox" role="switch" data-family="accent">
+</label>
+            <label class="switch">
+<span data-i18n="family.mono">Monochrome</span>
+<input class="switch-input" type="checkbox" role="switch" data-family="mono">
+</label>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.matching">Matching</h2>
+          <p class="settings-hint" data-i18n="settings.matchingHint">Optional rules over the combinations of the family in use. All of them start off.</p>
+          <div class="list-group">
+            <label class="switch">
+<span data-i18n="matching.neutrals">Complete with neutrals</span>
+<input class="switch-input" type="checkbox" role="switch" data-matching="neutrals">
+</label>
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="matching.contrast">Contrast</span>
+              <span id="matching-contrast-value" class="settings-row-value">No preference</span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select id="matching-contrast" class="select" data-i18n-attr="aria-label:matching.contrast" aria-label="Contrast">
+<option value="off">No preference</option>
+<option value="high">High</option>
+<option value="soft">Soft</option>
+</select>
+            </div>
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="matching.colorType">Colour type</span>
+              <span id="matching-colorType-value" class="settings-row-value">Not said</span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select id="matching-colorType" class="select" data-i18n-attr="aria-label:matching.colorType" aria-label="Colour type">
+<option value="off">Not said</option>
+<option value="spring">Spring</option>
+<option value="summer">Summer</option>
+<option value="autumn">Autumn</option>
+<option value="winter">Winter</option>
+</select>
+            </div>
+            <label class="switch">
+<span data-i18n="matching.formality">Formality</span>
+<input class="switch-input" type="checkbox" role="switch" data-matching="formality">
+</label>
+          </div>
+        </div>
+        <div id="install-group" class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.app">App</h2>
+          <div class="list-group">
+            <div class="settings-row">
+<button id="install" class="button primary" type="button" data-i18n="settings.install">Install the app</button>
+</div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h2 class="list-group-head" data-i18n="settings.help">Help</h2>
+          <div class="list-group">
+            <button id="show-onboarding" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.onboarding">Show the introduction</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+            <button id="show-whatsnew" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.whatsNew">What's new</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          </div>
+        </div>
+        <footer class="about">
+          <p class="about-line">
+<span id="version">Version 0.2.2 · Nov 13, 11:04 PM</span>
+<span id="version-status" class="version-status" role="status" data-status="current" title="Up to date">
+<svg data-for="checking" class="icon small" aria-hidden="true">
+<use href="icons.svg#refresh">
+</use>
+</svg>
+<svg data-for="current" class="icon small" aria-hidden="true">
+<use href="icons.svg#check-circle">
+</use>
+</svg>
+<svg data-for="outdated" class="icon small" aria-hidden="true">
+<use href="icons.svg#download">
+</use>
+</svg>
+<svg data-for="unknown" class="icon small" aria-hidden="true">
+<use href="icons.svg#offline">
+</use>
+</svg>
+<span id="version-status-text" class="version-status-text">Up to date</span>
+</span>
+</p>
+          <button id="update" class="button accent" type="button" hidden="">
+<span data-i18n="settings.update">Update</span>
+</button>
+        </footer>
+      </section>
+    </main>
+<nav class="nav-bar" data-i18n-attr="aria-label:nav.label" aria-label="Sections">
+      <div class="nav-brand" aria-hidden="true">
+<img src="./icons/icon-192.png" alt="" width="28" height="28">
+<span data-i18n="app.name">Attire</span>
+</div>
+      <button class="nav-item" type="button" data-view="wardrobe" aria-current="page">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#hanger">
+</use>
+</svg>
+        <span data-i18n="nav.wardrobe">Wardrobe</span>
+      </button>
+      <button class="nav-item" type="button" data-view="fill">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+        <span data-i18n="nav.fill">Fill</span>
+      </button>
+      <button class="nav-item" type="button" data-view="combinations">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#palette">
+</use>
+</svg>
+        <span data-i18n="nav.combinations">Palettes</span>
+      </button>
+      <button class="nav-item" type="button" data-view="settings">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#settings">
+</use>
+</svg>
+        <span data-i18n="nav.settings">Settings</span>
+      </button>
+      <p id="nav-account" class="nav-foot" data-i18n-attr="title:nav.local" title="No account · on this device">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#offline">
+</use>
+</svg>
+<span class="nav-foot-text" data-i18n="nav.local">No account · on this device</span>
+</p>
+    </nav>
+<div id="whatsnew-sheet" class="sheet-layer" hidden="">
+      <div id="whatsnew-veil" class="sheet-veil">
+</div>
+      <section id="whatsnew" class="sheet" role="dialog" aria-modal="true" aria-labelledby="whatsnew-title">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="whatsnew-title" class="sheet-title main" data-i18n="whatsNew.title">What's new</h2>
+<button id="whatsnew-close" class="button tonal" type="button" data-i18n="whatsNew.close">Close</button>
+</header>
+        <div id="whatsnew-body" class="sheet-body whatsnew-body">
+</div>
+      </section>
+    </div>
+<div id="garment-sheet" class="sheet-layer" hidden="">
+      <div id="garment-veil" class="sheet-veil">
+</div>
+      <form id="garment-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="garment-sheet-title" autocomplete="off">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="garment-sheet-title" class="sheet-title main">
+</h2>
+<button id="garment-close" class="button tonal" type="button" data-i18n="action.close">Close</button>
+</header>
+        <div class="sheet-body garment-form">
+          <label class="field">
+<input id="garment-name" class="input field-input" type="text" maxlength="60" required="" data-i18n-attr="placeholder:wardrobe.name" placeholder="Name">
+<span class="field-label" data-i18n="wardrobe.name">Name</span>
+</label>
+          <label class="field">
+<input id="garment-brand" class="input field-input" type="text" maxlength="40" role="combobox" aria-autocomplete="list" aria-controls="garment-brands" aria-expanded="false" data-i18n-attr="placeholder:wardrobe.brand" placeholder="Brand">
+<span class="field-label" data-i18n="wardrobe.brand">Brand</span>
+</label>
+          <ul id="garment-brands" class="list-group plain brand-suggestions" role="listbox" data-i18n-attr="aria-label:wardrobe.brand" hidden="" aria-label="Brand">
+</ul>
+          <label class="field">
+<input id="garment-reference" class="input field-input" type="text" maxlength="40" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:wardrobe.reference" placeholder="Reference">
+<span class="field-label" data-i18n="wardrobe.reference">Reference</span>
+</label>
+          <select id="garment-slot" class="select" data-i18n-attr="aria-label:wardrobe.slot" aria-label="Type of garment">
+</select>
+          <select id="garment-season" class="select" data-i18n-attr="aria-label:wardrobe.season" aria-label="Season">
+</select>
+          <select id="garment-formality" class="select" data-i18n-attr="aria-label:wardrobe.formality" hidden="" aria-label="Formality">
+</select>
+          <div class="color-pick">
+            <input id="garment-color-input" class="color-pick-input" type="color" data-i18n-attr="aria-label:wardrobe.color" aria-label="Colour">
+            <span id="garment-color-name" class="color-pick-name">
+</span>
+          </div>
+          <label class="field">
+<input id="garment-color-text" class="input field-input" type="text" maxlength="40" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:wardrobe.colorCode" placeholder="Colour code (#hex, rgb, hsl)">
+<span class="field-label" data-i18n="wardrobe.colorCode">Colour code (#hex, rgb, hsl)</span>
+</label>
+          <div id="garment-swatches" class="swatch-grid">
+<button class="swatch-grid-item" type="button" data-color="0" aria-label="Hermosa Pink" style="background: rgb(249, 193, 206);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="1" aria-label="Corinthian Pink" style="background: rgb(248, 182, 186);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="2" aria-label="Cameo Pink" style="background: rgb(224, 179, 182);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="3" aria-label="Fawn" style="background: rgb(209, 176, 167);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="4" aria-label="Light Brown Drab" style="background: rgb(181, 147, 146);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="5" aria-label="Coral Red" style="background: rgb(245, 142, 132);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="6" aria-label="Fresh Color" style="background: rgb(246, 145, 126);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="7" aria-label="Grenadine Pink" style="background: rgb(244, 128, 103);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="8" aria-label="Eosine Pink" style="background: rgb(243, 127, 148);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="9" aria-label="Spinel Red" style="background: rgb(242, 114, 145);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="10" aria-label="Old Rose" style="background: rgb(212, 109, 122);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="11" aria-label="Eugenia Red | A" style="background: rgb(226, 98, 94);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="12" aria-label="Eugenia Red | B" style="background: rgb(218, 82, 93);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="13" aria-label="Raw Sienna" style="background: rgb(187, 113, 37);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="14" aria-label="Vinaceous Tawny" style="background: rgb(197, 97, 39);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="15" aria-label="Jasper Red" style="background: rgb(235, 83, 36);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="16" aria-label="Spectrum Red" style="background: rgb(227, 31, 38);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="17" aria-label="Red Orange" style="background: rgb(221, 64, 39);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="18" aria-label="Etruscan Red" style="background: rgb(197, 83, 71);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="19" aria-label="Burnt Sienna" style="background: rgb(174, 82, 36);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="20" aria-label="Ochre Red" style="background: rgb(171, 84, 77);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="21" aria-label="Scarlet" style="background: rgb(203, 47, 67);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="22" aria-label="Carmine" style="background: rgb(204, 18, 54);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="23" aria-label="Indian Lake" style="background: rgb(197, 60, 105);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="24" aria-label="Rosolanc Purple" style="background: rgb(183, 63, 116);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="25" aria-label="Pomegranite Purple" style="background: rgb(183, 31, 87);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="26" aria-label="Hydrangea Red" style="background: rgb(169, 65, 81);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="27" aria-label="Brick Red" style="background: rgb(168, 66, 34);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="28" aria-label="Carmine Red" style="background: rgb(166, 44, 55);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="29" aria-label="Pompeian Red" style="background: rgb(171, 36, 57);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="30" aria-label="Red" style="background: rgb(167, 33, 68);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="31" aria-label="Brown" style="background: rgb(124, 66, 38);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="32" aria-label="Hay's Russet" style="background: rgb(121, 51, 39);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="33" aria-label="Vandyke Red" style="background: rgb(130, 36, 31);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="34" aria-label="Pansy Purple" style="background: rgb(125, 19, 58);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="35" aria-label="Pale Burnt Lake" style="background: rgb(128, 38, 38);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="36" aria-label="Violet Red" style="background: rgb(100, 45, 94);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="37" aria-label="Vistoris Lake" style="background: rgb(109, 65, 69);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="38" aria-label="Sulpher Yellow" style="background: rgb(245, 236, 194);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="39" aria-label="Pale Lemon Yellow" style="background: rgb(255, 239, 174);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="40" aria-label="Naples Yellow" style="background: rgb(251, 230, 160);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="41" aria-label="Ivory Buff" style="background: rgb(235, 211, 162);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="42" aria-label="Seashell Pink" style="background: rgb(253, 212, 189);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="43" aria-label="Light Pinkish Cinnamon" style="background: rgb(252, 199, 155);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="44" aria-label="Pinkish Cinnamon" style="background: rgb(238, 180, 128);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="45" aria-label="Cinnamon Buff" style="background: rgb(253, 197, 126);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="46" aria-label="Cream Yellow" style="background: rgb(253, 191, 104);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="47" aria-label="Golden Yellow" style="background: rgb(243, 162, 87);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="48" aria-label="Vinaceous Cinnamon" style="background: rgb(238, 167, 140);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="49" aria-label="Ochraceous Salmon" style="background: rgb(216, 163, 123);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="50" aria-label="Isabella Color" style="background: rgb(197, 165, 110);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="51" aria-label="Maple" style="background: rgb(197, 159, 107);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="52" aria-label="Olive Buff" style="background: rgb(193, 196, 148);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="53" aria-label="Ecru" style="background: rgb(194, 174, 147);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="54" aria-label="Yellow" style="background: rgb(255, 242, 0);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="55" aria-label="Lemon Yellow" style="background: rgb(248, 237, 67);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="56" aria-label="Apricot Yellow" style="background: rgb(255, 221, 0);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="57" aria-label="Pyrite Yellow" style="background: rgb(202, 179, 86);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="58" aria-label="Olive Ocher" style="background: rgb(214, 180, 62);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="59" aria-label="Yellow Ocher" style="background: rgb(226, 181, 64);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="60" aria-label="Orange Yellow" style="background: rgb(252, 179, 21);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="61" aria-label="Yellow Orange" style="background: rgb(249, 157, 27);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="62" aria-label="Apricot Orange" style="background: rgb(246, 140, 80);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="63" aria-label="Orange" style="background: rgb(243, 116, 32);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="64" aria-label="Peach Red" style="background: rgb(241, 90, 48);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="65" aria-label="English Red" style="background: rgb(217, 102, 41);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="66" aria-label="Cinnamon Rufous" style="background: rgb(194, 117, 68);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="67" aria-label="Orange Rufous" style="background: rgb(193, 107, 39);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="68" aria-label="Sulphine Yellow" style="background: rgb(193, 159, 44);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="69" aria-label="Khaki" style="background: rgb(188, 137, 43);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="70" aria-label="Citron Yellow" style="background: rgb(178, 183, 62);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="71" aria-label="Citrine" style="background: rgb(176, 159, 54);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="72" aria-label="Buffy Citrine" style="background: rgb(150, 135, 77);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="73" aria-label="Dark Citrine" style="background: rgb(139, 131, 91);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="74" aria-label="Light Grayish Olive" style="background: rgb(132, 128, 97);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="75" aria-label="Krongbergs Green" style="background: rgb(132, 135, 94);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="76" aria-label="Olive" style="background: rgb(131, 126, 49);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="77" aria-label="Orange Citrine" style="background: rgb(152, 111, 45);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="78" aria-label="Sudan Brown" style="background: rgb(163, 103, 82);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="79" aria-label="Olive Green" style="background: rgb(107, 113, 64);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="80" aria-label="Light Brownish Olive" style="background: rgb(128, 110, 75);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="81" aria-label="Deep Grayish Olive" style="background: rgb(99, 90, 58);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="82" aria-label="Pale Raw Umber" style="background: rgb(113, 80, 47);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="83" aria-label="Sepia" style="background: rgb(100, 75, 30);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="84" aria-label="Madder Brown" style="background: rgb(118, 44, 25);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="85" aria-label="Mars Brown Tobacco" style="background: rgb(101, 53, 20);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="86" aria-label="Vandyke Brown" style="background: rgb(75, 51, 23);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="87" aria-label="Turquoise Green" style="background: rgb(181, 222, 204);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="88" aria-label="Glaucous Green" style="background: rgb(180, 205, 194);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="89" aria-label="Dark Greenish Glaucous" style="background: rgb(183, 194, 169);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="90" aria-label="Yellow Green" style="background: rgb(175, 212, 114);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="91" aria-label="Light Green Yellow" style="background: rgb(199, 209, 79);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="92" aria-label="Night Green" style="background: rgb(135, 197, 64);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="93" aria-label="Olive Yellow" style="background: rgb(166, 161, 89);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="94" aria-label="Artemesia Green" style="background: rgb(112, 147, 144);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="95" aria-label="Andover Green" style="background: rgb(109, 126, 119);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="96" aria-label="Rainette Green" style="background: rgb(143, 160, 113);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="97" aria-label="Chromium Green" style="background: rgb(113, 148, 112);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="98" aria-label="Pistachio Green" style="background: rgb(100, 143, 123);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="99" aria-label="Sea Green" style="background: rgb(0, 180, 155);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="100" aria-label="Benzol Green" style="background: rgb(0, 151, 141);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="101" aria-label="Light Porcelain Green" style="background: rgb(0, 144, 138);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="102" aria-label="Green" style="background: rgb(72, 155, 110);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="103" aria-label="Dull Viridian Green" style="background: rgb(0, 148, 101);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="104" aria-label="Oil Green" style="background: rgb(129, 146, 56);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="105" aria-label="Diamine Green" style="background: rgb(26, 116, 68);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="106" aria-label="Cossack Green" style="background: rgb(67, 119, 66);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="107" aria-label="Lincoln Green" style="background: rgb(85, 88, 50);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="108" aria-label="Blackish Olive" style="background: rgb(66, 83, 62);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="109" aria-label="Deep Slate Olive" style="background: rgb(37, 49, 34);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="110" aria-label="Nile Blue" style="background: rgb(188, 228, 229);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="111" aria-label="Pale King's Blue" style="background: rgb(167, 212, 228);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="112" aria-label="Light Glaucous Blue" style="background: rgb(165, 200, 209);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="113" aria-label="Salvia Blue" style="background: rgb(151, 172, 200);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="114" aria-label="Cobalt Green" style="background: rgb(150, 209, 170);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="115" aria-label="Calamine BLue" style="background: rgb(120, 205, 208);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="116" aria-label="Venice Green" style="background: rgb(98, 198, 191);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="117" aria-label="Cerulian Blue" style="background: rgb(0, 147, 165);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="118" aria-label="Peacock Blue" style="background: rgb(0, 147, 155);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="119" aria-label="Green Blue" style="background: rgb(9, 145, 151);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="120" aria-label="Olympic Blue" style="background: rgb(90, 130, 179);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="121" aria-label="Blue" style="background: rgb(0, 110, 184);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="122" aria-label="Antwarp Blue" style="background: rgb(0, 113, 144);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="123" aria-label="Helvetia Blue" style="background: rgb(0, 91, 141);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="124" aria-label="Dark Medici Blue" style="background: rgb(84, 112, 118);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="125" aria-label="Dusky Green" style="background: rgb(0, 79, 70);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="126" aria-label="Deep Lyons Blue" style="background: rgb(28, 66, 134);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="127" aria-label="Violet Blue" style="background: rgb(64, 69, 106);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="128" aria-label="Vandar Poel's Blue" style="background: rgb(6, 79, 110);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="129" aria-label="Dark Tyrian Blue" style="background: rgb(18, 53, 78);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="130" aria-label="Dull Violet Black" style="background: rgb(30, 14, 63);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="131" aria-label="Deep Indigo" style="background: rgb(5, 18, 48);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="132" aria-label="Deep Slate Green" style="background: rgb(17, 47, 44);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="133" aria-label="Grayish Lavender - A" style="background: rgb(181, 177, 216);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="134" aria-label="Grayish Lavender - B" style="background: rgb(192, 169, 179);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="135" aria-label="Laelia Pink" style="background: rgb(202, 146, 168);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="136" aria-label="Lilac" style="background: rgb(185, 132, 175);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="137" aria-label="Eupatorium Purple" style="background: rgb(191, 88, 146);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="138" aria-label="Light Mauve" style="background: rgb(154, 114, 170);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="139" aria-label="Aconite Violet" style="background: rgb(163, 106, 165);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="140" aria-label="Dull Blue Violet" style="background: rgb(128, 113, 158);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="141" aria-label="Dark Soft Violet" style="background: rgb(102, 98, 156);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="142" aria-label="Blue Violet" style="background: rgb(100, 80, 161);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="143" aria-label="Purple Drab" style="background: rgb(132, 86, 91);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="144" aria-label="Deep Violet / Plumbeous" style="background: rgb(112, 114, 124);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="145" aria-label="Veronia Purple" style="background: rgb(140, 76, 98);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="146" aria-label="Dark Slate Purple" style="background: rgb(112, 67, 87);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="147" aria-label="Taupe Brown" style="background: rgb(122, 68, 86);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="148" aria-label="Violet Carmine" style="background: rgb(113, 59, 76);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="149" aria-label="Violet" style="background: rgb(79, 64, 134);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="150" aria-label="Red Violet" style="background: rgb(89, 37, 106);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="151" aria-label="Cotinga Purple" style="background: rgb(80, 19, 69);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="152" aria-label="Dusky Madder Violet" style="background: rgb(78, 29, 76);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="153" aria-label="White" style="background: rgb(255, 255, 255);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="154" aria-label="Neutral Gray" style="background: rgb(182, 191, 193);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="155" aria-label="Mineral Gray" style="background: rgb(162, 176, 173);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="156" aria-label="Warm Gray" style="background: rgb(161, 163, 154);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="157" aria-label="Slate Color" style="background: rgb(52, 69, 76);">
+</button>
+<button class="swatch-grid-item" type="button" data-color="158" aria-label="Black" style="background: rgb(17, 19, 20);">
+</button>
+</div>
+          <label class="field">
+<input id="garment-link" class="input field-input" type="url" inputmode="url" data-i18n-attr="placeholder:wardrobe.link" placeholder="Link">
+<span class="field-label" data-i18n="wardrobe.link">Link</span>
+</label>
+          <button id="garment-load" class="button outline wide" type="button" data-i18n="wardrobe.loadImages" disabled="">Load images</button>
+          <div id="garment-images" class="image-grid" hidden="">
+</div>
+          <div class="input-row">
+            <input id="garment-image-url" class="input" type="url" inputmode="url" data-i18n-attr="placeholder:wardrobe.imageUrl,aria-label:wardrobe.imageUrl" placeholder="Image URL" aria-label="Image URL">
+            <button id="garment-image-add" class="button outline" type="button" data-i18n="action.add">Add</button>
+          </div>
+          <h3 class="sheet-title part" data-i18n="wardrobe.purchase">Purchase</h3>
+          <label class="field">
+<input id="garment-buy-date" class="input field-input" type="date" data-i18n-attr="placeholder:wardrobe.buyDate" placeholder="Buy date">
+<span class="field-label" data-i18n="wardrobe.buyDate">Buy date</span>
+</label>
+          <label class="field">
+<input id="garment-price" class="input field-input" type="text" inputmode="decimal" maxlength="12" data-i18n-attr="placeholder:wardrobe.priceEuros" placeholder="Price (€)">
+<span class="field-label" data-i18n="wardrobe.priceEuros">Price (€)</span>
+</label>
+          <h3 class="sheet-title part" data-i18n="wardrobe.sizing">Size and measures</h3>
+          <label class="field">
+<input id="garment-size" class="input field-input" type="text" maxlength="20" data-i18n-attr="placeholder:wardrobe.size" placeholder="Size">
+<span class="field-label" data-i18n="wardrobe.size">Size</span>
+</label>
+          <div id="garment-fit" class="segmented fit-pick" role="group" data-i18n-attr="aria-label:wardrobe.fit" aria-label="Fit">
+</div>
+          <div id="garment-measures" class="measure-lines">
+</div>
+          <button id="garment-measure-add" class="button outline wide" type="button" data-i18n="wardrobe.addMeasure">Add measure</button>
+          <datalist id="garment-measure-names">
+</datalist>
+          <datalist id="garment-units">
+</datalist>
+        </div>
+        <footer class="sheet-foot">
+<button class="button primary wide" type="submit" data-i18n="action.save">Save</button>
+</footer>
+      </form>
+    </div>
+<div id="onboarding" class="onboarding" role="dialog" aria-modal="true" data-i18n-attr="aria-label:onboarding.label" hidden="" aria-label="Introduction">
+      <img class="onboarding-logo" src="./icons/logo.png" alt="">
+      <div id="onboarding-page" class="onboarding-page">
+        <div class="onboarding-art">
+          <svg data-page="welcome" viewBox="0 0 240 160" aria-hidden="true">
+            <rect class="art-card" x="70" y="16" width="100" height="128" rx="12">
+</rect>
+            <path class="art-accent" d="M104 40h32l14 14-10 8v50h-40V62l-10-8z">
+</path>
+            <circle class="art-solid" cx="170" cy="130" r="18">
+</circle>
+            <path class="art-on-solid" d="M170 122v16M162 130h16">
+</path>
+          </svg>
+          <svg data-page="outfits" viewBox="0 0 240 160" aria-hidden="true">
+            <rect class="art-card" x="24" y="28" width="56" height="76" rx="8">
+</rect>
+            <rect class="art-card" x="92" y="28" width="56" height="76" rx="8">
+</rect>
+            <rect class="art-card" x="160" y="28" width="56" height="76" rx="8">
+</rect>
+            <circle class="art-solid" cx="52" cy="124" r="8">
+</circle>
+            <circle class="art-soft" cx="120" cy="124" r="8">
+</circle>
+            <circle class="art-accent" cx="188" cy="124" r="8">
+</circle>
+          </svg>
+          <svg data-page="palettes" viewBox="0 0 240 160" aria-hidden="true">
+            <rect class="art-soft" x="40" y="24" width="48" height="28" rx="6">
+</rect>
+            <rect class="art-solid" x="96" y="24" width="48" height="28" rx="6">
+</rect>
+            <rect class="art-card" x="152" y="24" width="48" height="28" rx="6">
+</rect>
+            <rect class="art-card" x="70" y="68" width="100" height="72" rx="10">
+</rect>
+            <path class="art-accent" d="M90 88h40M90 104h28">
+</path>
+            <circle class="art-solid" cx="170" cy="130" r="18">
+</circle>
+            <path class="art-on-solid" d="M170 122v16M162 130h16">
+</path>
+          </svg>
+          <svg data-page="offline" viewBox="0 0 240 160" aria-hidden="true">
+            <rect class="art-card" x="28" y="36" width="60" height="100" rx="10">
+</rect>
+            <rect class="art-card" x="152" y="36" width="60" height="100" rx="10">
+</rect>
+            <path class="art-accent" d="M44 60a20 20 0 0 1 28 0M50 70a11 11 0 0 1 16 0">
+</path>
+            <circle class="art-accent" cx="58" cy="80" r="3">
+</circle>
+            <path class="art-accent" d="M168 60a20 20 0 0 1 28 0M174 70a11 11 0 0 1 16 0">
+</path>
+            <circle class="art-accent" cx="182" cy="80" r="3">
+</circle>
+            <path class="art-accent" d="M100 72h40l-8-8M140 100h-40l8 8">
+</path>
+          </svg>
+        </div>
+        <div aria-live="polite">
+          <h2 id="onboarding-title" class="onboarding-title">
+</h2>
+          <p id="onboarding-text" class="onboarding-text">
+</p>
+        </div>
+      </div>
+      <div id="onboarding-dots" class="onboarding-dots" role="img">
+</div>
+      <div class="onboarding-actions">
+        <button id="onboarding-skip" class="button outline quiet" type="button" data-i18n="onboarding.skip">Skip</button>
+        <button id="onboarding-next" class="button primary" type="button">
+</button>
+      </div>
+    </div>
+<section id="auth" class="account" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden="">
+      <div id="login" class="account-page" hidden="">
+        <img class="account-logo" src="./icons/logo.png" alt="">
+        <h2 id="login-title" class="account-title" tabindex="-1" data-i18n="account.login.title">Sign in</h2>
+        <p class="account-text" data-i18n="account.login.text">The administrator approves each new account. Offline, your clothes stay on this device.</p>
+        <button id="login-google" class="button tonal wide" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#google">
+</use>
+</svg>
+<span data-i18n="account.google">Continue with Google</span>
+</button>
+        <p id="login-error" class="input-help danger" role="alert" hidden="">
+</p>
+        <button id="login-offline" class="button accent" type="button" data-i18n="account.offline">Use offline</button>
+      </div>
+      <div id="waiting" class="account-page" hidden="">
+        <svg class="icon account-wait" aria-hidden="true">
+<use href="icons.svg#refresh">
+</use>
+</svg>
+        <h2 id="waiting-title" class="account-title" tabindex="-1" data-i18n="account.waiting.title">Waiting for approval</h2>
+        <p class="account-text" data-i18n="account.waiting.text">The administrator gets an email now. You get one when your account is approved.</p>
+        <button id="waiting-check" class="button tonal wide" type="button" data-i18n="account.waiting.check">Check again</button>
+        <button id="waiting-logout" class="button accent" type="button" data-i18n="account.logout">Log out</button>
+      </div>
+    </section>
+<input id="import-file" type="file" accept="application/json,.json" hidden="">
+</body>
+</html>
