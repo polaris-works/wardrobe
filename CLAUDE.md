@@ -25,3 +25,10 @@ WORKFLOW, AUTONOMY, ARCHITECTURE, RELEVANT-FILES.
 - `release-notes/<lang>.md` is what a user reads in the app, one file for each catalog of
   `src/locales/`. A user-visible change adds a bullet under `Unreleased` in every file, in the
   same commit. `npm run release` stops when only some languages have one.
+
+## Prototype first
+
+`prototype/` (`npm run prototype`, http://localhost:5340/) is the design source of every screen. A visible UI
+change is designed there first, approved by the user on its screenshot, recorded in `docs/prototype-drift.md`,
+and only then ported to `styles.css`, `index.html` and `src/ui/`. The port deletes its drift entry in the same
+commit. A change that no one sees (ARIA, roles, focus order) skips the prototype. See `prototype/README.md`.

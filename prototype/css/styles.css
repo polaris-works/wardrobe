@@ -18,6 +18,8 @@
     --chip-compact: 36px;
     --title-row-space: 40px;
     --panel-width: 360px;
+    /* The least width of a card while a garment stands beside the grid. */
+    --card-min: 128px;
     /* The Photos or Colour switch over the cards (WAR-11). */
     --cards-switch-width: 256px;
     --band-pad: 14px;
@@ -42,10 +44,17 @@
     --detail-gap: 48px;
     --combo-number: 88px;
     --combo-row: 72px;
-    /* No rail (DSV-5): the start margin is the frame's side margin, as the end one. The frame is
-       1200px wide, centred, from 1024px. */
+    /* Below 1024px no rail (DSV-5): the start margin is the frame's side margin, as the end one.
+       From 1024px the frame is 1440px wide, centred, with the sidebar at its start. */
     --rail-width: var(--frame-side);
-    --frame-max: 1200px;
+    --frame-max: 1440px;
+  }
+
+  /* From 1024px the sidebar holds the start margin (DSV-5). */
+  @media (min-width: 1024px) {
+    :root {
+      --rail-width: calc(var(--frame-side) + var(--sidebar-width));
+    }
   }
 
   /* The column of Settings from 840px (SET-2). */
@@ -389,6 +398,8 @@
     border: 0;
     background: none;
     font-size: var(--text-s);
+    /* The cluster scrolls: a chip keeps its label on one line. */
+    white-space: nowrap;
   }
 
   .season-filter > .chip::before,
@@ -651,6 +662,43 @@
     }
   }
 
+  /* From 1024px the bar is a sidebar of --sidebar-width at the start of the frame, in the look of
+     the top bar (DSV-5): the wordmark on top, the sections as text below it, the account foot at
+     the bottom, and a --line rule on its end side. */
+  @media (min-width: 1024px) {
+    .nav-bar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: var(--frame-side);
+      z-index: 10;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-1);
+      width: var(--sidebar-width);
+      padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-6) var(--space-6);
+      padding-inline-start: calc(var(--space-6) + env(safe-area-inset-left));
+      border-bottom: 0;
+      border-inline-end: 1px solid var(--line);
+    }
+
+    .nav-brand {
+      padding-bottom: var(--space-6);
+    }
+
+    .nav-item,
+    .nav-item:hover,
+    .nav-item[aria-current="page"] {
+      justify-content: flex-start;
+    }
+
+    .nav-bar > .nav-foot:not([hidden]) {
+      position: absolute;
+      bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+      inset-inline: var(--space-6);
+      color: var(--muted);
+    }
+  }
+
   /* @extends app-header */
   /* The title row of a view: a light title at --screen-title, the summary of the view, and Add
      garment at the end. From 600px it stands under the top bar, which takes the cutout at the top. */
@@ -683,6 +731,18 @@
 
   .app-header-subtitle:empty {
     display: none;
+  }
+
+  /* Below 840px an open garment shows alone, with no title row (LAY-3); from 840px it stands
+     beside the grid, under the title row of Wardrobe. */
+  .app-header:has(~ main .pane.single[data-detail]) {
+    display: none;
+  }
+
+  @media (min-width: 840px) {
+    .app-header:has(~ main .pane.single[data-detail]) {
+      display: flex;
+    }
   }
 
   @media (min-width: 600px) {
@@ -808,6 +868,19 @@
 
     .pane.single .pane-back {
       display: inline-flex;
+    }
+
+    /* An open garment stands beside the grid, as a combination does, in the shares 5 to 7; the grid
+       narrows to the columns that fit. */
+    .pane.single[data-detail] {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--space-7);
+      align-items: start;
+    }
+
+    .pane.single[data-detail] > .pane-list {
+      display: block;
     }
   }
 
@@ -1044,6 +1117,13 @@
     }
   }
 
+  /* From 840px, with a garment open beside it, the grid keeps cards of at least --card-min. */
+  @media (min-width: 840px) {
+    [data-detail] .garment-groups-grid {
+      grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+    }
+  }
+
   /* @component garment-card
      @scope wardrobe
      @summary A garment of the grid: one button with its picture, its name, its colour and a line of brand, size and count of outfits.
@@ -1105,6 +1185,13 @@
 
   .wardrobe-side:not(:has(> :not([hidden]))) {
     display: none;
+  }
+
+  /* From 840px an open garment takes the place of the random outfit. */
+  @media (min-width: 840px) {
+    [data-detail] .wardrobe-side {
+      display: none;
+    }
   }
 
   @media (min-width: 1024px) {
@@ -1231,12 +1318,23 @@
     margin: 0;
   }
 
-  /* The Fill tab is one column at every width: the grid of Wardrobe from 1024px is not for it. */
+  /* The grid of Wardrobe from 1024px is not for the Fill tab: its rows take the full width, in two
+     columns. */
   @media (min-width: 1024px) {
     .pane.single:not([data-detail]) > .fill-page {
       display: flex;
       align-items: stretch;
-      max-width: calc(2 * var(--panel-width));
+    }
+
+    .fill-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-7);
+    }
+
+    /* The rule between rows starts at the second row of each column. */
+    .fill-list > .basics-panel-row:nth-child(2) {
+      border-top: 0;
     }
   }
 
@@ -1471,14 +1569,26 @@
     }
   }
 
-  @media (min-width: 1024px) {
-    .garment-detail {
-      column-gap: var(--detail-gap);
+  /* From 840px the detail stands beside the grid (LAY-3): one column, the picture at most
+     --panel-width wide. Where the pane has room, the facts and the actions stand beside the
+     picture, and the outfits under both. The last free row takes what the picture adds, so no row
+     of the facts grows with it. */
+  @media (min-width: 840px) {
+    .pane.single[data-detail] {
+      container: wardrobe / inline-size;
     }
 
-    .pane.single[data-detail] > .garment-detail {
+    .garment-detail-media {
+      max-width: var(--panel-width);
+    }
+  }
+
+  @container wardrobe (min-width: 1000px) {
+    .garment-detail {
       display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-columns: var(--panel-width) minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr auto;
+      column-gap: var(--space-7);
       align-content: start;
     }
 
@@ -1490,16 +1600,16 @@
     .garment-detail-media {
       grid-column: 1;
       grid-row: 2 / span 3;
-      position: sticky;
-      top: var(--space-4);
-      align-self: start;
-      margin-bottom: 0;
     }
 
     .garment-detail-info,
-    .garment-detail-actions,
-    .garment-detail-outfits {
+    .garment-detail-actions {
       grid-column: 2;
+    }
+
+    .garment-detail-outfits {
+      grid-column: 1 / -1;
+      margin-top: var(--space-7);
     }
   }
 
