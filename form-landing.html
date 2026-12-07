@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORM — Creative Production Studio</title>
+<style>
+  :root {
+    --bg: #f0ebe0;
+    --fg: #0a0a0a;
+    --red: #e8000d;
+    --line: 4px solid #0a0a0a;
+    --head: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    --mono: "Courier New", Courier, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .num { font-family: var(--head); font-weight: 900; text-transform: uppercase; line-height: .85; letter-spacing: -.01em; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: var(--line); outline-offset: 4px; }
+  .label { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* 1. Marquee */
+  .marquee {
+    background: var(--fg);
+    color: #fff;
+    border-top: var(--line);
+    border-bottom: var(--line);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee__track {
+    display: inline-flex;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee__track span {
+    font-family: var(--head);
+    font-size: 28px;
+    text-transform: uppercase;
+    padding: 12px 0;
+    padding-right: .5em;
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+  /* 2. Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    border-bottom: var(--line);
+  }
+  .hero__title {
+    font-size: clamp(80px, 16vw, 160px);
+    padding: 48px 24px 0 24px;
+    border-right: var(--line);
+    grid-row: span 2;
+  }
+  .hero__meta {
+    padding: 24px;
+    border-bottom: var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .hero__manifesto {
+    font-size: 16px;
+    padding: 32px 24px 48px 24px;
+    margin-left: -64px;
+    margin-top: 72px;
+    background: var(--bg);
+    border: var(--line);
+    border-right: 0;
+    position: relative;
+  }
+  .hero__manifesto strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; }
+
+  /* Section heading strip */
+  .strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 24px;
+    border-bottom: var(--line);
+  }
+  .strip h2 { font-size: clamp(40px, 7vw, 88px); }
+
+  /* 3. Work */
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    border-bottom: var(--line);
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 20px 24px 24px;
+    min-height: 280px;
+    border-right: var(--line);
+    border-bottom: var(--line);
+    background: var(--bg);
+  }
+  .tile:nth-child(1) { grid-column: 1 / 8; }
+  .tile:nth-child(2) { grid-column: 8 / 13; border-right: 0; padding-top: 88px; }
+  .tile:nth-child(3) { grid-column: 1 / 5; border-bottom: 0; }
+  .tile:nth-child(4) { grid-column: 5 / 13; border-right: 0; border-bottom: 0; align-items: flex-end; text-align: right; }
+  .tile .num { font-size: 64px; }
+  .tile .num.hot { color: var(--red); }
+  .tile h3 { font-size: clamp(40px, 6vw, 84px); }
+  .tile:hover, .tile:focus-visible { background: var(--red); color: #fff; outline: none; }
+  .tile:hover .num.hot, .tile:focus-visible .num.hot { color: #fff; }
+
+  /* 4. Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: 3fr 4fr 5fr;
+    border-bottom: var(--line);
+  }
+  .stat {
+    padding: 24px;
+    border-right: var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .stat:last-child { border-right: 0; }
+  .stat:nth-child(2) { padding-top: 96px; }
+  .stat:nth-child(3) { justify-content: flex-end; }
+  .stat .num { font-size: clamp(72px, 11vw, 168px); }
+  .stat .num.hot { color: var(--red); }
+
+  /* 5. Contact */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 48px 24px 0;
+  }
+  .contact h2 {
+    font-size: clamp(80px, 16vw, 180px);
+    margin-left: 8vw;
+  }
+  .contact__mail {
+    justify-self: start;
+    display: inline-block;
+    margin: 40px 0 0 0;
+    padding: 20px 28px;
+    background: var(--red);
+    color: #fff;
+    border: var(--line);
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(18px, 3vw, 32px);
+    word-break: break-all;
+  }
+  /* Invert on red would produce cyan; swap to the black/cream pair instead. */
+  .contact__mail:hover, .contact__mail:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 64px;
+    padding: 16px 24px;
+    border-top: var(--line);
+  }
+
+  /* Mobile: stack, keep every rule */
+  @media (max-width: 720px) {
+    .hero, .stats { grid-template-columns: 1fr; }
+    .hero__title { border-right: 0; border-bottom: var(--line); padding: 32px 16px 8px; grid-row: auto; }
+    .hero__meta { padding: 16px; }
+    .hero__manifesto { margin: 24px 0 32px 32px; padding: 20px 16px; }
+    .strip { padding: 16px; flex-direction: column; }
+    .work__grid { grid-template-columns: 1fr; }
+    .tile, .tile:nth-child(n) { grid-column: 1 / -1; border-right: 0; border-bottom: var(--line); padding: 16px; min-height: 200px; }
+    .tile:nth-child(2) { margin-left: 32px; border-left: var(--line); }
+    .tile:nth-child(4) { border-bottom: 0; }
+    .stat { border-right: 0; border-bottom: var(--line); padding: 16px; }
+    .stat:nth-child(2) { padding-top: 16px; padding-left: 48px; }
+    .stat:last-child { border-bottom: 0; }
+    .contact { padding: 32px 16px 0; }
+    .contact h2 { margin-left: 0; }
+    footer { padding: 16px; flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-label="We make things that work">
+  <div class="marquee__track" aria-hidden="true">
+    <span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span>
+    <span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span><span>WE MAKE THINGS THAT WORK →</span>
+  </div>
+</div>
+
+<header class="hero">
+  <h1 class="hero__title">FORM</h1>
+  <div class="hero__meta label"><span>Creative production studio</span><span>Est. 2019</span></div>
+  <p class="hero__manifesto">
+    We do not decorate. We build. Every frame, every word, every pixel carries load or it goes.
+    No moodboards that never ship. No polish to hide a weak idea. <strong>Form follows force.</strong>
+  </p>
+</header>
+
+<main>
+  <section class="work" aria-labelledby="work-h">
+    <div class="strip">
+      <h2 id="work-h">Work</h2>
+      <span class="label">Selected / 2021–2026</span>
+    </div>
+    <div class="work__grid">
+      <a class="tile" href="#work-h">
+        <span class="num">01</span>
+        <div><h3>Concrete Hymn</h3><p class="label">Brand identity — 2026</p></div>
+      </a>
+      <a class="tile" href="#work-h">
+        <span class="num hot">02</span>
+        <div><h3>Static Fields</h3><p class="label">Film / Campaign — 2025</p></div>
+      </a>
+      <a class="tile" href="#work-h">
+        <span class="num">03</span>
+        <div><h3>Iron Press</h3><p class="label">Editorial — 2023</p></div>
+      </a>
+      <a class="tile" href="#work-h">
+        <span class="num">04</span>
+        <div><h3>Night Shift Radio</h3><p class="label">Digital product — 2021</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Studio in numbers">
+    <div class="stat"><span class="label">Founded</span><span class="num">2019</span></div>
+    <div class="stat"><span class="label">Clients</span><span class="num">47</span></div>
+    <div class="stat"><span class="label">Projects</span><span class="num hot">200+</span></div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">LETS<br>TALK</h2>
+    <a class="contact__mail" href="mailto:studio@form.example">studio@form.example</a>
+  </section>
+</main>
+
+<footer class="label">
+  <span>FORM — Creative production</span>
+  <span>© 2026</span>
+</footer>
+
+</body>
+</html>
