@@ -4,6 +4,10 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+No change.
+
+## 0.3.0 - 2026-12-07
+
 - A tablet and desktop layout in place of the scaled-up phone, designed in the new `prototype/`
   (`npm run prototype`). From 1024px the navigation is a sidebar in the look of the top bar at the
   start of a 1440px frame (DSV-5, NAV-4, NAV-5). From 840px an open garment stands beside the grid

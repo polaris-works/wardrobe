@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.3.0 - 2026-12-07
+
 - On a tablet or a computer, an open garment stands beside your wardrobe instead of hiding it.
 - On a computer, the sections are in a column at the left, and **Fill** uses the full width.
 
