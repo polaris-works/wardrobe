@@ -4,7 +4,15 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- A tablet and desktop layout in place of the scaled-up phone, designed in the new `prototype/`
+  (`npm run prototype`). From 1024px the navigation is a sidebar in the look of the top bar at the
+  start of a 1440px frame (DSV-5, NAV-4, NAV-5). From 840px an open garment stands beside the grid
+  under the title row: `src/ui/wardrobe.js` renders the grid while a garment is open, `src/app.js`
+  no longer hides the title row (styles.css does, below 840px), and `detailAlone` is true for a
+  garment below 840px only (NAV-3, WAR-4). From 1024px Fill takes two columns (FIL-7). Edit and the
+  season chips of a garment no longer stretch to the height of its picture, and a compact chip
+  keeps its label on one line. The shell cache goes to `wardrobe-shell-v10` (SW-4), so the new
+  styles and views install together.
 
 ## 0.2.2 - 2026-11-13
 

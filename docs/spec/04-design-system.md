@@ -34,10 +34,12 @@ This document holds the rules of the app only.
 ## Layout
 
 - **DSV-5** The app follows LAY-1 to LAY-5 with one exception: it has no rail. From 600px the
-  navigation is a top bar (NAV-4, NAV-5), a version of `nav-bar`, and the content takes the full
-  width of a centred frame of at most `--frame-max`, 1200px in the app. `--rail-width` is `--frame-side`, so the
-  `body` rule pads the frame's side margin at the start and at the end (LAY-4), and the shared
-  toast and sheets stay inside the frame. The version of `app-header` is the title row: a
+  navigation is a top bar (NAV-4, NAV-5), a version of `nav-bar`, and from 1024px a sidebar of
+  `--sidebar-width` in the look of the top bar, at the start of a centred frame of at most
+  `--frame-max`, 1440px in the app. The content takes the full width of the frame. Below 1024px
+  `--rail-width` is `--frame-side`, so the `body` rule pads the frame's side margin at the start and
+  at the end (LAY-4); from 1024px `--rail-width` adds the sidebar, as LAY-1 says. The shared toast
+  and sheets stay inside the frame. The version of `app-header` is the title row: a
   title at `--screen-title` (`--screen-title-phone` below 600px) and the summary of the view
   (NAV-8) at `--text-m`, with `--title-row-space` under it from 600px. The heads of the garment
   groups, the random panel and the outfits are at `--section-title`, weight `--weight-book`. `styles.css` has no version of `sheet`.
@@ -51,7 +53,7 @@ The parts of `styles.css`, by layer. The shared parts are in the design system.
 
 | Layer | Parts |
 |---|---|
-| tokens | the catalogue look: `--screen-title` (`-phone`, `-weight`, `-track`, `-leading`), `--photo-ground`, `--grid-gap` (`-wide`), `--grid-row-gap-wide`, `--section-title`, `--title-row-space`, `--chip-compact`, `--frame-max`, `--panel-width`, `--band-pad`, `--field-tall`, `--field-short`, `--strip-height`, `--topbar-height`, `--nav-height`, `--wordmark` (`-track`). `--primary` is the ink of the design system; `--done` is `--ink` and `--done-soft` is `--surface-2`, so the chrome has no colour: pills, the checked state and the current version are ink on stone |
+| tokens | the catalogue look: `--screen-title` (`-phone`, `-weight`, `-track`, `-leading`), `--photo-ground`, `--grid-gap` (`-wide`), `--grid-row-gap-wide`, `--section-title`, `--title-row-space`, `--chip-compact`, `--frame-max`, `--panel-width`, `--card-min`, `--band-pad`, `--field-tall`, `--field-short`, `--strip-height`, `--topbar-height`, `--nav-height`, `--wordmark` (`-track`). `--primary` is the ink of the design system; `--done` is `--ink` and `--done-soft` is `--surface-2`, so the chrome has no colour: pills, the checked state and the current version are ink on stone |
 | tokens | `--settings-max` (SET-2) |
 | components | `swatch`, `strip`, `color-fields`, `swatch-grid`, `garment-picture`, `color-band`, `look`, `image-slider`, `image-grid`, `color-pick`, `detail-back`, `outfits`, `season-filter` · versions of `switch` (the knob is `--on-ink` on the ink track), `nav-bar` and `app-header` (DSV-5) |
 | layouts | version of `pane` with the variants `single` (Wardrobe) and `wide` (Combinations) (LAY-3) |

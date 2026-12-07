@@ -42,8 +42,7 @@ const subtitle = () => {
 };
 
 const renderHeader = () => {
-  // An open garment stands alone, under its Back, with no title row (WAR-4).
-  document.querySelector('.app-header').hidden = ui.view === 'wardrobe' && ui.garmentId !== null;
+  // Below 840px an open garment shows with no title row: styles.css hides it (WAR-4).
   $('title').textContent = t(`nav.${ui.view}`);
   $('subtitle').textContent = subtitle();
 };

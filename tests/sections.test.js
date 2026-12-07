@@ -106,16 +106,17 @@ test('historyStep does nothing when the history already matches the detail (NAV-
   assert.equal(historyStep(false, false), null);
 });
 
-test('a garment detail shows alone at every width, a combination detail only below 840px (NAV-3)', () => {
-  assert.equal(detailAlone({ garment: true, combination: false }, true), true);
+test('a garment or a combination detail shows alone only below 840px (NAV-3)', () => {
+  assert.equal(detailAlone({ garment: true, combination: false }, true), false);
   assert.equal(detailAlone({ garment: true, combination: false }, false), true);
   assert.equal(detailAlone({ garment: false, combination: true }, false), true);
   assert.equal(detailAlone({ garment: false, combination: true }, true), false);
   assert.equal(detailAlone({ garment: false, combination: false }, false), false);
 });
 
-test('a slide right closes a garment detail open at 1280px (NAV-3)', () => {
-  assert.equal(slideBack(120, 5, detailAlone({ garment: true, combination: false }, true)), true);
+test('from 840px a slide right does not close a garment detail, which stands beside the grid (NAV-3)', () => {
+  assert.equal(slideBack(120, 5, detailAlone({ garment: true, combination: false }, true)), false);
+  assert.equal(slideBack(120, 5, detailAlone({ garment: true, combination: false }, false)), true);
 });
 
 test('the random panel is no detail, so it pushes no history entry (NAV-7)', () => {

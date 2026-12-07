@@ -882,6 +882,12 @@
     .pane.single[data-detail] > .pane-list {
       display: block;
     }
+
+    /* The detail stays in sight while the grid scrolls, as the shared pane does. */
+    .pane.single[data-detail] > .pane-detail {
+      position: sticky;
+      top: var(--space-4);
+    }
   }
 
   @media (min-width: 1024px) {

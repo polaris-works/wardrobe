@@ -7,10 +7,11 @@ Rules of `src/sections.js`, `src/modules.js`, `src/onboarding.js` and the views 
 
 The size classes, the navigation element, the `pane` layout and the safe areas are the rules
 LAY-1 to LAY-5 of the design system (04-design-system), with the one exception of DSV-5: four
-width classes, a top bar in place of the rail from 600px, and from 1024px a centred frame.
+width classes, a top bar in place of the rail from 600px, and from 1024px a sidebar in the look
+of the top bar at the start of a centred frame.
 From 840px the detail of the pane is a card beside the list. In this app the Wardrobe and Combinations sections use the `pane` layout
-(LAY-3). Wardrobe uses the variant `single`: its detail shows alone at every width, and with no
-garment open there is no detail. From 840px, with no combination open, the detail of
+(LAY-3). Wardrobe uses the variant `single`: below 840px its detail shows alone, from 840px it
+stands beside the grid, and with no garment open there is no detail. From 840px, with no combination open, the detail of
 Combinations says `combinations.pick`.
 
 ## Navigation
@@ -21,8 +22,7 @@ Combinations says `combinations.pick`.
 - **NAV-2** A horizontal slide of at least 60 px that starts in the header or the content, out of
   a row and of a field, goes to the next section (slide left) or the previous one (slide right).
   It stops at the first and the last section. The content comes in from its side.
-- **NAV-3** Where a detail shows alone (`detailAlone`: a garment at every width, a combination
-  below 840px), a slide to the right of NAV-2 closes it and shows its list again, which comes in
+- **NAV-3** Where a detail shows alone (`detailAlone`: a garment or a combination below 840px), a slide to the right of NAV-2 closes it and shows its list again, which comes in
   from the left. A slide to the left still goes to the next section. A slide that starts on the image slider
   (WAR-4) moves the slider only. The **Back** of a detail
   starts with an arrow that lines up with the content edge.
@@ -30,11 +30,12 @@ Combinations says `combinations.pick`.
   name of each section as text, no icon and no pill; the current one is in `--text` at
   `--weight-book`. Above the title row a top bar of `--topbar-height` shows the wordmark
   (`phone-brand`), and the title row has no rule under it. From 600px it is a top bar of `--topbar-height` above the title
-  row (DSV-5).
+  row, and from 1024px a sidebar of `--sidebar-width` at the start of the frame (DSV-5).
 - **NAV-5** The top bar spans the frame, over a `--line` rule. From start to end it shows the
   wordmark (`app.name` in capitals), the sections as text with no icon, the current one in
   `--text` and the others in `--muted`, and with no session (ACC-10) the text `nav.local` at the
-  end.
+  end. From 1024px the sidebar shows the same parts from top to bottom, with `nav.local` in
+  `--muted` at its foot and a `--line` rule on its end side.
 - **NAV-6** The add of Wardrobe is the button **Add garment** of the header, a text button with
   no icon, at every width: below 600px it is full width under the summary, from 600px at the end
   of the title row. The app has no floating `+`. While the empty state shows its own **Add

@@ -4,7 +4,8 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- En una tableta o un ordenador, una prenda abierta se ve junto a tu armario en vez de taparlo.
+- En un ordenador, las secciones están en una columna a la izquierda, y **Rellenar** usa todo el ancho.
 
 ## 0.2.2 - 2026-11-13
 

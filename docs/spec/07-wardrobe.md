@@ -277,7 +277,8 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   three palettes of `completes`, each `outfit.number` and its strip, the colours within
   `MATCH_MAX` of the row outlined. A tap opens the sheet of a new garment (WAR-3) with the name,
   the slot, the season and the colour of the row; **Save** adds it, and the view stays. With no
-  row it shows `fill.empty`.
+  row it shows `fill.empty`. The rows take the full width of the frame: one column below 1024px,
+  two from 1024px.
 - **FIL-8** `fillSuggestions` and `missingBasics` take the matching choice as the option `match`
   and give it to each outfit search (OUT-11). With a `colorType` other than `off`, a row whose
   colour does not suit it (MAT-5) leaves the list, before the cut of FIL-6.
@@ -322,8 +323,11 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   swatch of the grid of the 159 colours takes that colour. The sheet shows the name of the chosen
   colour, or `wardrobe.colorNone`. A new garment starts with no colour, and **Save** without one
   is `error.colorInvalid`.
-- **WAR-4** A tap on a card opens its detail, which shows alone at every width, in place of the
-  grid and the panel (LAY-3, `pane single`), and with no title row. **Back** reads `nav.wardrobe`. The media: the
+- **WAR-4** A tap on a card opens its detail (LAY-3, `pane single`). Below 840px it shows alone, in
+  place of the grid and the panel, and with no title row. From 840px it stands beside the grid,
+  in the shares 5 to 7 and in sight while the grid scrolls, under the title row; the grid keeps
+  cards of at least `--card-min`. Where the pane is at least 1000px wide, the name, the facts and
+  the actions stand beside the picture, and the outfits under both. **Back** reads `nav.wardrobe`. The media: the
   picture of the garment, 4:5 (WAR-1), with the image shown large; under it a band of its colour
   with the colour name and its hex, in dark or light text (`inkOn`, PAL-5). With two or more
   images the picture is a slider of all of them, one at a time: a swipe, or from 600px an arrow
@@ -347,7 +351,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   the random panel and the card counts of the app, and is not stored. It is a group named
   `wardrobe.season` of three compact outline chips, 4px apart, `season.any`, `season.warm` and
   `season.cold`; the pressed one is ink. A compact chip is drawn `--chip-compact` (36px) high, in
-  `--text-s`, inside a tap-sized button (TAP-1). In the random panel and the Palettes detail the
+  `--text-s` on one line, inside a tap-sized button (TAP-1). In the random panel and the Palettes detail the
   filter shares the head row with the title, and the Palettes detail shows no count. A name of a card, a look or a detail that is longer than its column breaks
   inside a word.
 - **WAR-6** **Load images** of the sheet is on while the link is an `http` or `https` URL and no
@@ -369,7 +373,8 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   season filter, one outfit of OUT-9 as a card of WAR-5 (its pictures follow WAR-11), and **Another**, which takes another
   outfit (OUT-9 `except`). With no outfit it shows `wardrobe.noRandom` and no **Another**. The
   first render takes an outfit, and a change of the season filter, of the matching choice, of the family or of the garments takes a new
-  one. The panel is no detail: it has no history entry (NAV-7), and an open garment hides it.
+  one. The panel is no detail: it has no history entry (NAV-7), and an open garment hides it at
+  every width.
 - **WAR-10** Removed: the missing basics are rows of the Fill tab (FIL-2, FIL-7). Wardrobe has no
   panel of basics.
 - **WAR-11** A segmented control of two, **Photos** (`wardrobe.cardsPhotos`) and **Colour**

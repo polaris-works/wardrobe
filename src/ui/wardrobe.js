@@ -395,11 +395,11 @@ export const renderWardrobe = () => {
   // The random outfit is picked at the first render, and again on a change of the doc or the filter.
   if (!some) ui.random = null;
   else if (!ui.random || ui.random.garments !== state.garments || ui.random.season !== ui.season || ui.random.matching !== matching || ui.random.family !== family) pickRandom();
-  // The detail of a garment shows alone at every width (LAY-3, WAR-4).
+  // Below 840px the detail of a garment shows alone; from 840px it stands beside the grid (LAY-3, WAR-4).
   if (garment) $('wardrobe').dataset.detail = '';
   else delete $('wardrobe').dataset.detail;
   $('garment-groups').hidden = !some;
-  $('garment-groups').replaceChildren(...(some && visible && !garment ? groups() : []));
+  $('garment-groups').replaceChildren(...(some && visible ? groups() : []));
   $('random-panel').hidden = !some;
   $('random-panel').replaceChildren(...(some && visible && !garment ? randomPanel() : []));
   $('garment-media').replaceChildren(...(garment ? media(garment) : []));
