@@ -30,7 +30,6 @@ import { activeFamily } from '#families';
 // The values that the views share. A view reads them through the import, a live binding, and
 // changes them only through the setters of this module.
 
-export const UNDO_MS = 5000;
 export const MESSAGE_MS = 3000;
 export const CLICK_GUARD_MS = 350;
 export const LEAVE_MS = 200;
@@ -141,16 +140,18 @@ let toastTimer = null;
 export let toastAction = null;
 export let undoDoc = null;
 
-// `undo` is the doc to go back to; `action` is { label, run } for any other button.
-export const showToast = (text, { undo = null, action = null, ms = undo || action ? UNDO_MS : MESSAGE_MS } = {}) => {
+// `undo` is the doc to go back to; `action` is { label, run } for any other button. A toast with a
+// button has no timer: it stays until Close, its button or the next toast (UX FORM-11).
+export const showToast = (text, { undo = null, action = null, ms = undo || action ? null : MESSAGE_MS } = {}) => {
   clearTimeout(toastTimer);
   undoDoc = undo;
   toastAction = undo ? { label: t('toast.undo'), run: () => commit(undo) } : action;
   $('toast-text').textContent = text;
   $('toast-action').textContent = toastAction?.label ?? '';
   $('toast-action').hidden = !toastAction;
+  $('toast-close').hidden = !toastAction;
   $('toast').hidden = false;
-  toastTimer = setTimeout(hideToast, ms);
+  if (typeof ms === 'number') toastTimer = setTimeout(hideToast, ms);
 };
 
 export const hideToast = () => {

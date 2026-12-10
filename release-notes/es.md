@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Al borrar una prenda, **Deshacer** se queda hasta que cierras el mensaje con su aspa, así tienes todo el tiempo que necesitas.
 - En el móvil, la barra con el nombre de la app desaparece: cada pantalla empieza por su título y deja más sitio a tus prendas.
 - En el móvil, el **Conjunto al azar** es lo primero del armario, antes de tus prendas.
 - Cada sección tiene su propia dirección, como …/palettes o …/settings: al recargar sigues en la sección, y Atrás y Adelante van de una sección a otra.

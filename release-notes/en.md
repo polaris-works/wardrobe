@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- After you delete a garment, **Undo** stays until you close the message with its close sign, so you have all the time you need.
 - On a phone, the bar with the app name is gone: each screen starts with its title and leaves more room for your garments.
 - On a phone, the **Random outfit** is the first thing in your wardrobe, before your garments.
 - Each section has its own address, such as …/palettes or …/settings: a reload keeps the section, and Back and Forward go between sections.

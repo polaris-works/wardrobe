@@ -85,3 +85,29 @@ test('a doc that the sync puts in place and that cannot be saved changes nothing
   assert.equal(context.replaceDoc(merged), true);
   assert.equal(context.state, merged);
 });
+
+test('a toast with Undo has no timer (UX FORM-11)', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const doc = context.state;
+  context.showToast('x', { undo: doc });
+  t.mock.timers.tick(60000);
+  assert.equal(context.undoDoc, doc);
+  assert.notEqual(context.toastAction, null);
+  context.hideToast();
+});
+
+test('a plain toast still hides after MESSAGE_MS', (t) => {
+  const timer = t.mock.method(globalThis, 'setTimeout', () => 0);
+  context.showToast('x');
+  assert.deepEqual(timer.mock.calls.map(({ arguments: [fn, ms] }) => [fn, ms]), [[context.hideToast, context.MESSAGE_MS]]);
+  context.hideToast();
+});
+
+test('a sync that replaces the doc drops the Undo', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  context.showToast('Deleted', { undo: context.state });
+  t.mock.timers.tick(60000);
+  assert.ok(context.replaceDoc(withGarments()));
+  assert.equal(context.undoDoc, null);
+  assert.equal(context.toastAction, null);
+});

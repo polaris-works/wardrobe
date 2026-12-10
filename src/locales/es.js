@@ -168,6 +168,7 @@ export default {
   'version.available': 'Versión {version} disponible',
   'version.current': 'Al día',
   'version.unknown': 'Sin conexión',
+  'toast.close': 'Cerrar',
   'toast.undo': 'Deshacer',
   'toast.update': 'Hay una versión nueva.',
   'toast.imported': 'Copia importada.',

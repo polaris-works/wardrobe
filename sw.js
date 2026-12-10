@@ -1,4 +1,4 @@
-const CACHE = 'wardrobe-shell-v14';
+const CACHE = 'wardrobe-shell-v15';
 
 const SHELL = [
   './',

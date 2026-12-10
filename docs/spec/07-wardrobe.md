@@ -306,7 +306,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   "name, colour name". With no garment the section shows `wardrobe.empty` and **Add
   garment**, which opens the sheet of WAR-3.
 - **WAR-2** **Delete** is in the detail of a garment (WAR-4, GAR-4); the toast
-  `toast.garmentDeleted` offers **Undo** for 5 seconds. A doc that the sync puts in place hides an open **Undo** (SYNC-2).
+  `toast.garmentDeleted` offers **Undo** until the user closes it (DSV-8). A doc that the sync puts in place hides an open **Undo** (SYNC-2).
 - **WAR-3** **Add garment** opens the sheet of a new garment; from 1024px in Wardrobe it opens the
   editor of WAR-13 in place of the sheet. Its head has the title and **Close**, its foot
   **Save**, which Ctrl or ⌘+Enter also presses; **Close**, a tap on the veil or a drag down of the head closes it with no save. The

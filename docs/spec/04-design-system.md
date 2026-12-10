@@ -54,6 +54,9 @@ This document holds the rules of the app only.
   and `--tap-l` to 44px at every width; a coarse pointer keeps 48px and 56px, also at 1440px. Under
   `(hover: hover)` and a fine pointer, a garment card underlines its name and rings its picture with
   `--line`, and a Settings row takes `--surface-2`.
+- **DSV-8** A toast with **Undo** or another action has no timer (UX FORM-11): it stays until the
+  user takes the action, presses its Close sign `#toast-close` (`toast.close`, icon `close`) or a new toast
+  replaces it. A toast with no action is a status and hides after `MESSAGE_MS`, 3 seconds.
 
 ## Parts of the app
 

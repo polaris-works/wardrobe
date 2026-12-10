@@ -18,14 +18,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 
 ## Entries
 
-## All pages · toast — Undo stays until dismissed, with a Close button
-
-- **Direction:** → unbuilt
-- **Prototype:** 2ab66f4, `prototype/wardrobe--garment.html:27`
-- **Live:** `index.html`, `src/ui/context.js`, `styles.css`
-- **What changed:** A toast with Undo or an action has no timer; it leaves on Close, on Undo or on the next action. A plain status toast still times out (UX FORM-11). Port: Task 4.
-- **Also needs:** spec toast rule in `docs/spec/04-design-system.md`; `toast.close` in every catalog; `tests/context.test.js`
-
 ## Settings · rows — the value wraps under the label at 320px
 
 - **Direction:** → unbuilt
