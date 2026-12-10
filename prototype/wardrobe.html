@@ -419,7 +419,7 @@
 <use href="icons.svg#back">
 </use>
 </svg>
-<span data-i18n="action.back">Back</span>
+<span data-i18n="nav.combinations">Palettes</span>
 </button>
           <p id="combination-detail-empty" class="empty-state inline" data-i18n="combinations.pick">Pick a combination.</p>
           <div id="combination-info">
@@ -1220,6 +1220,19 @@
         <button id="waiting-logout" class="button accent" type="button" data-i18n="account.logout">Log out</button>
       </div>
     </section>
+<dialog id="confirm" class="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <form method="dialog" class="confirm-form">
+        <h2 id="confirm-title" class="confirm-title">
+</h2>
+        <p id="confirm-text" class="confirm-text">
+</p>
+        <div class="confirm-actions">
+          <button id="confirm-no" class="button tonal" value="no" data-i18n="action.cancel" autofocus="">Cancel</button>
+          <button id="confirm-yes" class="button primary" value="yes">
+</button>
+        </div>
+      </form>
+    </dialog>
 <input id="import-file" type="file" accept="application/json,.json" hidden="">
 </body>
 </html>

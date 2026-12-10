@@ -157,6 +157,74 @@
     border-top: 1px solid var(--line);
   }
 
+  /* @component confirm
+     @summary The question before an action that cannot be undone, in the app's own dialog (UX TOUCH-10,
+       TOUCH-11, FORM-12): a title that asks it, one line on what happens, Cancel and the action by name.
+       It takes the place of window.confirm; a native dialog keeps Tab inside and Escape cancels.
+     @part confirm-title    The question, such as "Delete all data?".
+     @part confirm-text     What the action does, in one or two sentences.
+     @part confirm-actions  Cancel, then the action; a destructive action is .danger.
+     @example <dialog class="confirm" open style="position: static"><form class="confirm-form" method="dialog"><h2 class="confirm-title">Delete all data?</h2><p class="confirm-text">This deletes the garments and the preferences.</p><div class="confirm-actions"><button class="button tonal" value="no">Cancel</button><button class="button primary danger" value="yes">Delete</button></div></form></dialog> */
+  .confirm {
+    width: min(100% - var(--space-4) * 2, 24rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-l);
+  }
+
+  /* The form fills the dialog, so a tap on the dialog itself is a tap on the backdrop. */
+  .confirm-form {
+    padding: var(--space-5);
+  }
+
+  .confirm::backdrop {
+    background: var(--scrim);
+  }
+
+  .confirm-title {
+    margin: 0;
+    font-size: var(--text-h);
+    font-weight: var(--weight-medium);
+  }
+
+  .confirm-text {
+    margin: var(--space-2) 0 0;
+    color: var(--muted);
+  }
+
+  .confirm-text:empty {
+    display: none;
+  }
+
+  .confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .confirm-actions > .button.primary.danger {
+    background: var(--danger);
+    color: var(--on-primary);
+  }
+
+  /* @component not-found
+     @summary The view of an address the app does not know (UX NAV-8, NAV-9): a plain sentence and a
+       link to each section. No error code.
+     @example <section class="empty-state not-found"><p>This address does not open a part of Attire. Choose a section.</p><ul class="not-found-links"><li><a class="button tonal wide" href="#">Wardrobe</a></li></ul></section> */
+  .not-found-links {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 20rem;
+    margin: var(--space-4) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
   /* List */
 
   /* @component swatch
@@ -329,6 +397,9 @@
       transform: scaleX(-1);
     }
 
+    /* A touch screen has no hover: there the arrows always show (UX TOUCH-20). */
+    [data-pointer="coarse"] .image-slider > .image-slider-prev,
+    [data-pointer="coarse"] .image-slider > .image-slider-next,
     .image-slider:hover > .image-slider-prev,
     .image-slider:hover > .image-slider-next,
     .image-slider-prev:focus-visible,
@@ -2434,6 +2505,41 @@
 
     [data-pointer="fine"] .settings .settings-row:has(> .select):hover {
       background: none;
+    }
+  }
+}
+
+@layer screens {
+  /* A field under 16px makes a phone zoom in on focus (UX FORM-9): below 840px the text of every
+     input, select and text area is 1rem. */
+  @media (max-width: 839.98px) {
+    input,
+    select,
+    textarea {
+      font-size: 1rem;
+    }
+  }
+
+  /* The bars and the buttons are the app's own controls, not text to copy (UX PWA-8): a long press
+     does not select them. */
+  .app-header,
+  .nav-bar,
+  .button,
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Installed (UX PWA-6): the app has its own window, so Install the app has no place, and a pull at
+     the top must not reload the app under an open form. */
+  @media (display-mode: standalone) {
+    #install-group {
+      display: none;
+    }
+
+    body {
+      overscroll-behavior-y: none;
     }
   }
 }

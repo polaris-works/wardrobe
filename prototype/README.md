@@ -1,7 +1,8 @@
 # Prototype
 
 Static HTML design of the app, to iterate on the design without the app, its data or its storage.
-One page per screen: `wardrobe.html`, `wardrobe--garment.html`, `fill.html`, `palettes.html`, `settings.html`.
+One page per screen: `wardrobe.html`, `wardrobe--garment.html`, `fill.html`, `palettes.html`, `settings.html`,
+`not-found.html` (the view of an unknown address).
 
 ```bash
 npm run prototype     # http://localhost:4891/ — live reload on every save; a port as argument to change it
@@ -10,7 +11,8 @@ npm run prototype     # http://localhost:4891/ — live reload on every save; a 
 - `css/styles.css` is the design source of `../styles.css`. Change the design here first, then port it rule for rule.
 - The design system, `icons.svg` and the icons are not copied: `serve.mjs` serves them from the app root.
 - `app.js` mocks just enough behaviour to click through: the nav, a garment card, Back, the Add garment sheet,
-  the error of an empty name, Delete and its Undo toast.
+  the error of an empty name, Delete and its Undo toast, and the confirm dialog (Delete all data, Import, and
+  closing the garment sheet after a change).
 - `mock.js` is the mockup panel (bottom left): theme, a frame at the size of each width class, and the toast of a
   first install ("offline ready").
 - The pages are in English, with invented sample garments.

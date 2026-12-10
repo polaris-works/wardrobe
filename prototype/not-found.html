@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attire prototype · Page not found</title>
+<link rel="stylesheet" href="vendor/design-system/design-system.css">
+<link rel="stylesheet" href="css/styles.css">
+<script src="mock.js" defer></script>
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<!-- Designed in the prototype on 2026-12-10 (UX NAV-8, NAV-9): the view of a path the app does not know. -->
+<header class="app-header">
+      <div class="app-header-text">
+        <h1 id="title" class="app-header-title" tabindex="-1" data-i18n="notFound.title">Page not found</h1>
+      </div>
+    </header>
+<main id="main" tabindex="-1">
+      <section id="not-found" class="empty-state not-found">
+        <p data-i18n="notFound.text">This address does not open a part of Attire. Choose a section.</p>
+        <ul class="not-found-links">
+          <li><a class="button tonal wide" href="wardrobe.html" data-i18n="nav.wardrobe">Wardrobe</a></li>
+          <li><a class="button tonal wide" href="fill.html" data-i18n="nav.fill">Fill</a></li>
+          <li><a class="button tonal wide" href="palettes.html" data-i18n="nav.combinations">Palettes</a></li>
+          <li><a class="button tonal wide" href="settings.html" data-i18n="nav.settings">Settings</a></li>
+        </ul>
+      </section>
+    </main>
+<nav class="nav-bar" data-i18n-attr="aria-label:nav.label" aria-label="Sections">
+      <div class="nav-brand" aria-hidden="true">
+<img src="./icons/icon-192.png" alt="" width="28" height="28">
+<span data-i18n="app.name">Attire</span>
+</div>
+      <button class="nav-item" type="button" data-view="wardrobe">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#hanger">
+</use>
+</svg>
+        <span data-i18n="nav.wardrobe">Wardrobe</span>
+      </button>
+      <button class="nav-item" type="button" data-view="fill">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+        <span data-i18n="nav.fill">Fill</span>
+      </button>
+      <button class="nav-item" type="button" data-view="combinations">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#palette">
+</use>
+</svg>
+        <span data-i18n="nav.combinations">Palettes</span>
+      </button>
+      <button class="nav-item" type="button" data-view="settings">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#settings">
+</use>
+</svg>
+        <span data-i18n="nav.settings">Settings</span>
+      </button>
+      <p id="nav-account" class="nav-foot" data-i18n-attr="title:nav.local" title="No account · on this device">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#offline">
+</use>
+</svg>
+<span class="nav-foot-text" data-i18n="nav.local">No account · on this device</span>
+</p>
+    </nav>
+</body>
+</html>
