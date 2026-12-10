@@ -9,6 +9,63 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <script type="importmap">
+      {
+        "imports": {
+          "#app": "./src/app.js",
+          "#ds/sheet": "./vendor/design-system/sheet.js",
+          "#device": "./src/device.js",
+          "#config": "./src/config.js",
+          "#pocketbase": "./src/pocketbase.js",
+          "#session": "./src/session.js",
+          "#wada": "./src/wada.js",
+          "#palette": "./src/palette.js",
+          "#garments": "./src/garments.js",
+          "#records": "./src/records.js",
+          "#sync": "./src/sync.js",
+          "#syncer": "./src/syncer.js",
+          "#brands": "./src/brands.js",
+          "#measures": "./src/measures.js",
+          "#links": "./src/links.js",
+          "#basics": "./src/basics.js",
+          "#fill": "./src/fill.js",
+          "#outfits": "./src/outfits.js",
+          "#matching": "./src/matching.js",
+          "#families": "./src/families.js",
+          "#install": "./src/install.js",
+          "#sections": "./src/sections.js",
+          "#modules": "./src/modules.js",
+          "#storage": "./src/storage.js",
+          "#version": "./src/version.js",
+          "#whatsnew": "./src/whatsnew.js",
+          "#i18n": "./src/i18n.js",
+          "#locales/en": "./src/locales/en.js",
+          "#locales/es": "./src/locales/es.js",
+          "#ui/context": "./src/ui/context.js",
+          "#ui/controls": "./src/ui/controls.js",
+          "#ui/install": "./src/ui/install.js",
+          "#ui/motion": "./src/ui/motion.js",
+          "#ui/nav": "./src/ui/nav.js",
+          "#ui/outfit": "./src/ui/outfit.js",
+          "#ui/combinations": "./src/ui/combinations.js",
+          "#ui/fill": "./src/ui/fill.js",
+          "#ui/wardrobe": "./src/ui/wardrobe.js",
+          "#ui/settings": "./src/ui/settings.js",
+          "#particles": "./src/particles.js",
+          "#onboarding": "./src/onboarding.js",
+          "#ui/dust": "./src/ui/dust.js",
+          "#ui/onboarding": "./src/ui/onboarding.js",
+          "#ui/whatsnew": "./src/ui/whatsnew.js",
+          "#ui/update": "./src/ui/update.js",
+          "#ui/account": "./src/ui/account.js"
+        }
+      }
+    </script>
+    <script type="module">
+      // The pointer sets the size of a target (DSV-7): mark it before the first paint of the styles.
+      import { watchPointer } from '#device';
+      watchPointer(matchMedia('(pointer: fine)'), document.documentElement);
+    </script>
     <link rel="stylesheet" href="./vendor/design-system/design-system.css">
     <link rel="stylesheet" href="./styles.css">
   </head>
@@ -331,57 +388,6 @@
 
     <input id="import-file" type="file" accept="application/json,.json" hidden>
 
-    <script type="importmap">
-      {
-        "imports": {
-          "#app": "./src/app.js",
-          "#ds/sheet": "./vendor/design-system/sheet.js",
-          "#config": "./src/config.js",
-          "#pocketbase": "./src/pocketbase.js",
-          "#session": "./src/session.js",
-          "#wada": "./src/wada.js",
-          "#palette": "./src/palette.js",
-          "#garments": "./src/garments.js",
-          "#records": "./src/records.js",
-          "#sync": "./src/sync.js",
-          "#syncer": "./src/syncer.js",
-          "#brands": "./src/brands.js",
-          "#measures": "./src/measures.js",
-          "#links": "./src/links.js",
-          "#basics": "./src/basics.js",
-          "#fill": "./src/fill.js",
-          "#outfits": "./src/outfits.js",
-          "#matching": "./src/matching.js",
-          "#families": "./src/families.js",
-          "#install": "./src/install.js",
-          "#sections": "./src/sections.js",
-          "#modules": "./src/modules.js",
-          "#storage": "./src/storage.js",
-          "#version": "./src/version.js",
-          "#whatsnew": "./src/whatsnew.js",
-          "#i18n": "./src/i18n.js",
-          "#locales/en": "./src/locales/en.js",
-          "#locales/es": "./src/locales/es.js",
-          "#ui/context": "./src/ui/context.js",
-          "#ui/controls": "./src/ui/controls.js",
-          "#ui/install": "./src/ui/install.js",
-          "#ui/motion": "./src/ui/motion.js",
-          "#ui/nav": "./src/ui/nav.js",
-          "#ui/outfit": "./src/ui/outfit.js",
-          "#ui/combinations": "./src/ui/combinations.js",
-          "#ui/fill": "./src/ui/fill.js",
-          "#ui/wardrobe": "./src/ui/wardrobe.js",
-          "#ui/settings": "./src/ui/settings.js",
-          "#particles": "./src/particles.js",
-          "#onboarding": "./src/onboarding.js",
-          "#ui/dust": "./src/ui/dust.js",
-          "#ui/onboarding": "./src/ui/onboarding.js",
-          "#ui/whatsnew": "./src/ui/whatsnew.js",
-          "#ui/update": "./src/ui/update.js",
-          "#ui/account": "./src/ui/account.js"
-        }
-      }
-    </script>
     <script type="module" src="./src/app.js"></script>
   </body>
 </html>

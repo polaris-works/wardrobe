@@ -33,7 +33,9 @@ This document holds the rules of the app only.
 
 ## Layout
 
-- **DSV-5** The app follows LAY-1 to LAY-5 with one exception: it has no rail. From 600px the
+- **DSV-5** The width classes are phone below 600px, foldable 600–839px, tablet 840–1023px and
+  desktop from 1024px: `BREAKPOINTS` of `src/device.js`, and `styles.css` has no media width
+  other than `min-width` 600, 840 or 1024px. A script asks for a class with `atLeast`. The app follows LAY-1 to LAY-5 with one exception: it has no rail. From 600px the
   navigation is a top bar (NAV-4, NAV-5), a version of `nav-bar`, and from 1024px a sidebar of
   `--sidebar-width` in the look of the top bar, at the start of a centred frame of at most
   `--frame-max`, 1440px in the app. The content takes the full width of the frame. Below 1024px
@@ -46,6 +48,12 @@ This document holds the rules of the app only.
 - **DSV-6** The garment sheet and the What's new sheet have a head, so from 840px each is the card
   of LAY-5 at the end of the frame. `src/app.js` writes the height of the header to
   `--header-height` with a `ResizeObserver`.
+- **DSV-7** The size of a target follows the pointer, not the width. An inline module in the
+  `<head>` of `index.html` sets `html[data-pointer]` to `fine` or `coarse` from `(pointer: fine)`
+  and follows its changes (`watchPointer` of `src/device.js`). A fine pointer sets `--tap` to 40px
+  and `--tap-l` to 44px at every width; a coarse pointer keeps 48px and 56px, also at 1440px. Under
+  `(hover: hover)` and a fine pointer, a garment card underlines its name and rings its picture with
+  `--line`, and a Settings row takes `--surface-2`.
 
 ## Parts of the app
 

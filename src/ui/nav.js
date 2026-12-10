@@ -3,6 +3,7 @@ import { visibleSections } from '#modules';
 import { ui, off, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
 import { showNavButton } from '#ui/dust';
+import { atLeast } from '#device';
 
 // Lets the content of the new section come in from the side that it is on in the navigation.
 const enter = (way) => {
@@ -80,7 +81,7 @@ export const bind = () => {
     sectionSlide = null;
     // A detail that shows alone closes on a slide to the right (NAV-3).
     const open = { garment: ui.garmentId !== null, combination: ui.combination !== null };
-    if (slideBack(dx, dy, detailAlone(open, matchMedia('(min-width: 840px)').matches))) {
+    if (slideBack(dx, dy, detailAlone(open, matchMedia(atLeast('tablet')).matches))) {
       guardClick();
       closeDetail();
       return;

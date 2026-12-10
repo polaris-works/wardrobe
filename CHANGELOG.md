@@ -5,6 +5,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 ## Unreleased
 
 - **Shape photos** (GAR-14, WAR-1): a garment with no image, or whose image fails to load, shows a photo of its shape tinted with its colour in place of the flat SVG drawing. `npm run shapes` cuts `icons/shapes-source.png` into 14 grey-and-alpha shading maps of 320×320 in `icons/shapes/` (`encodeGreyPng` in `scripts/png.mjs`, every row Paeth-filtered, 699,514 bytes in all). `.garment-shape-photo` masks `currentColor` with the map and lays the map over it in `hard-light`; its URL resolves against `document.baseURI`, since the app is served under `/wardrobe/`. The 14 `shape-*` symbols of `icons.svg` are gone. `sw.js` precaches the maps, `CACHE` `wardrobe-shell-v11`. A `.garment-picture-tag` pill, `wardrobe.autoPicture`, marks each shape photo as auto-generated.
+- **Pointer density** (DSV-5, DSV-7): the new `src/device.js` holds the width classes (`BREAKPOINTS`, `deviceClass`, `atLeast`) and the pointer class (`pointerOf`, `watchPointer`). An inline module in the `<head>` of `index.html` sets `html[data-pointer]` from `(pointer: fine)`, so the import map moves to the `<head>`. `:root[data-pointer="fine"]` sets `--tap: 40px` and `--tap-l: 44px`; a coarse pointer keeps 48/56 at every width. Under `(hover: hover)` and a fine pointer a card underlines its name and rings its picture, and a Settings row takes `--surface-2`. `src/ui/nav.js` asks `atLeast('tablet')`. `sw.js` precaches `src/device.js`, `CACHE` `wardrobe-shell-v12`.
 
 ## 0.3.0 - 2026-12-07
 

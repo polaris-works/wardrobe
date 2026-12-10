@@ -5,7 +5,7 @@ import { CATALOGS } from '#i18n';
 import { PAGES } from '#onboarding';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const body = html.slice(html.indexOf('<body'), html.indexOf('<script type="importmap">'));
+const body = html.slice(html.indexOf('<body'), html.indexOf('</body>'));
 
 const textKeys = [...body.matchAll(/data-i18n="([^"]+)"/g)].map(([, key]) => key);
 const attrKeys = [...body.matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap(([, pairs]) =>

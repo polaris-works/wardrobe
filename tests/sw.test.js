@@ -86,8 +86,8 @@ test('SHELL has the release notes of each language, so they show offline (VER-21
 
 // A shared origin holds the caches of every app there.
 test('the activate deletes only the old caches of this app, never those of another app (SW-4)', () => {
-  const keys = ['wardrobe-shell-v10', 'wardrobe-shell-v11', 'wardrobe-manifest', 'wardrobe-images', 'shopping-shell-v29', 'shopping-manifest', 'lists-shell-v1'];
-  assert.deepEqual(plain(staleCaches(keys)), ['wardrobe-shell-v10']);
+  const keys = ['wardrobe-shell-v11', 'wardrobe-shell-v12', 'wardrobe-manifest', 'wardrobe-images', 'shopping-shell-v29', 'shopping-manifest', 'lists-shell-v1'];
+  assert.deepEqual(plain(staleCaches(keys)), ['wardrobe-shell-v11']);
 });
 
 test('SHELL has the photo of each shape, so a garment with no image shows one offline (GAR-14)', () => {

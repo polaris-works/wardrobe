@@ -1,4 +1,4 @@
-const CACHE = 'wardrobe-shell-v11';
+const CACHE = 'wardrobe-shell-v12';
 
 const SHELL = [
   './',
@@ -11,6 +11,7 @@ const SHELL = [
   './manifest.webmanifest',
   './src/app.js',
   './src/config.js',
+  './src/device.js',
   './src/pocketbase.js',
   './src/session.js',
   './src/ui/context.js',

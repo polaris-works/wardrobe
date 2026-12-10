@@ -5,6 +5,7 @@ What changes for you in each version of the app. The newest version is first.
 ## Unreleased
 
 - A garment with no photo shows a picture of its kind of garment in its colour, instead of a flat drawing, marked **Auto-generated**.
+- On a computer with a mouse, buttons and rows are more compact, and a garment or a setting lights up under the pointer. With a touch screen they keep their size.
 
 ## 0.3.0 - 2026-12-07
 

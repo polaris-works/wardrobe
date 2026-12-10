@@ -61,6 +61,12 @@
   :root {
     --settings-max: 1040px;
   }
+
+  /* A fine pointer gets the desktop targets at any width; a coarse one keeps 48/56, also at 1440 (DSV-7). */
+  :root[data-pointer="fine"] {
+    --tap: 40px;
+    --tap-l: 44px;
+  }
 }
 
 @layer base {
@@ -2102,5 +2108,22 @@
 
   .account-page > .button.accent {
     align-self: center;
+  }
+
+  /* density: a hover wash under a fine pointer, on cards and rows (DSV-7). */
+  @media (hover: hover) {
+    [data-pointer="fine"] .garment-card-open:hover .garment-card-name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    [data-pointer="fine"] .garment-card-open:hover > .garment-picture {
+      outline: 1px solid var(--line);
+      outline-offset: 3px;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:hover {
+      background: var(--surface-2);
+    }
   }
 }

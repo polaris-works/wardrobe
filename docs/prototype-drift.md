@@ -18,14 +18,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 
 ## Entries
 
-## wardrobe · density — fine pointer targets and hover wash
-
-- **Direction:** → unbuilt
-- **Prototype:** this commit, `prototype/css/styles.css:2114` (tokens) and `:2129` (hover wash); `prototype/mock.js:15` mocks `html[data-pointer]`
-- **Live:** `styles.css`, `index.html` (sets `html[data-pointer]` before the stylesheets), `src/device.js` (new)
-- **What changed:** the size of a target follows the pointer, not the width. `:root[data-pointer="fine"]` sets `--tap: 40px` and `--tap-l: 44px` at every width; a coarse pointer keeps 48/56, also at 1440. Under `(hover: hover)` and a fine pointer a card underlines its name and rings its picture with `--line`, and a Settings row takes `--surface-2`. Approved for every screen: Palettes and Fill get this density and no layout change.
-- **Also needs:** `src/device.js` (`pointerOf`, `watchPointer`) with `tests/device.test.js`; DSV-5 and a new DSV rule for the pointer; release notes in every language and `CHANGELOG.md`.
-
 ## all · header — title steps up from 1024px
 
 - **Direction:** → unbuilt

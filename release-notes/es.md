@@ -5,6 +5,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 ## Unreleased
 
 - Una prenda sin foto muestra una imagen de su tipo de prenda en su color, en lugar de un dibujo plano, marcada como **Autogenerada**.
+- En un ordenador con ratón, los botones y las filas son más compactos, y una prenda o un ajuste se resalta bajo el puntero. Con una pantalla táctil mantienen su tamaño.
 
 ## 0.3.0 - 2026-12-07
 
