@@ -31,6 +31,8 @@ import {
   setFamiliesOff,
   cards,
   setCards,
+  shortcuts,
+  setShortcuts,
   exportDoc,
 } from '#ui/context';
 import { runUpdate } from '#ui/update';
@@ -100,6 +102,7 @@ export const applyLanguage = () => {
   document.querySelectorAll('[data-module]').forEach((box) => {
     box.checked = isOn(box.dataset.module);
   });
+  $('shortcuts').checked = shortcuts;
   // The rules of Matching (SET-4): two switches and two selects.
   const ruleOption = (name, value) => el('option', { value, textContent: t(`matching.${name}.${value}`), selected: value === matching[name] });
   $('matching-contrast').replaceChildren(...CONTRASTS.map((value) => ruleOption('contrast', value)));
@@ -135,6 +138,10 @@ export const bind = () => {
   });
   $('theme').addEventListener('change', (event) => setTheme(event.target.value));
   $('theme').addEventListener('change', renderValues);
+  $('shortcuts').addEventListener('change', (event) => {
+    setShortcuts(event.target.checked);
+    render();
+  });
   document.querySelectorAll('[data-module]').forEach((box) => {
     box.addEventListener('change', () => {
       setModules(switchModule(off, box.dataset.module, box.checked));

@@ -142,6 +142,13 @@ test('keyAction maps N to the add of Wardrobe only in Wardrobe (NAV-9)', () => {
   assert.equal(keyAction({ key: 'n' }, { sections: SECTIONS, view: 'fill' }), null);
 });
 
+test('keyAction does nothing when the shortcuts are off, and a field still wins when on (SET-7)', () => {
+  assert.equal(keyAction({ key: '2', inField: false }, { sections: SECTIONS, view: 'wardrobe', shortcuts: false }), null);
+  assert.equal(keyAction({ key: 'n', inField: false }, { sections: SECTIONS, view: 'wardrobe', shortcuts: false }), null);
+  assert.deepEqual(keyAction({ key: '2', inField: false }, { sections: SECTIONS, view: 'wardrobe', shortcuts: true }), { view: 'fill' });
+  assert.equal(keyAction({ key: 'n', inField: true }, { sections: SECTIONS, view: 'wardrobe', shortcuts: true }), null);
+});
+
 test('keyAction ignores a key in a field, with a modifier, or with no action (NAV-9)', () => {
   const where = { sections: SECTIONS, view: 'wardrobe' };
   assert.equal(keyAction({ key: '1', inField: true }, where), null);

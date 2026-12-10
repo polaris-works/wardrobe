@@ -1,4 +1,4 @@
-import { $, ui, off, state, storage, t, family, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
+import { $, ui, off, shortcuts, state, storage, t, family, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
 import { bind as bindNav, renderNav, syncHistory, setView } from '#ui/nav';
 import { bind as bindWardrobe, renderWardrobe, closeGarmentSheet, addNewGarment, stepEditor, escEditor } from '#ui/wardrobe';
 import { keyAction, titleOf } from '#sections';
@@ -146,7 +146,7 @@ document.addEventListener('keydown', (event) => {
     const inField = Boolean(event.target.closest?.('input, textarea, select, [contenteditable]'));
     const action = keyAction(
       { key: event.key, ctrl: event.ctrlKey, alt: event.altKey, meta: event.metaKey, inField },
-      { sections: visibleSections(off), view: ui.view },
+      { sections: visibleSections(off), view: ui.view, shortcuts },
     );
     if (!action) return;
     event.preventDefault();

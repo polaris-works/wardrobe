@@ -8,6 +8,8 @@ import {
   saveTheme,
   loadCards,
   saveCards,
+  loadShortcuts,
+  saveShortcuts,
   loadModules,
   saveModules,
   loadMatching,
@@ -67,6 +69,9 @@ document.documentElement.dataset.theme = theme;
 
 // The pictures of the wardrobe cards: `photos` or `color` (WAR-11).
 export let cards = storage ? loadCards(storage) : 'photos';
+
+// The single-key shortcuts of NAV-9: on or off (SET-7).
+export let shortcuts = storage ? loadShortcuts(storage) : true;
 
 // The modules that the user turned off (MOD-2).
 export let off = storage ? loadModules(storage) : [];
@@ -249,6 +254,11 @@ export const setTheme = (value) => {
 export const setCards = (value) => {
   cards = value === 'color' ? 'color' : 'photos';
   if (storage) saveCards(storage, cards);
+};
+
+export const setShortcuts = (on) => {
+  shortcuts = on;
+  if (storage) saveShortcuts(storage, shortcuts);
 };
 
 export const setModules = (next) => {

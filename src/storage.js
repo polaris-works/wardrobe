@@ -162,6 +162,28 @@ export const saveCards = (storage, cards) => {
   }
 };
 
+// The single-key shortcuts of NAV-9 (SET-7): on, the default, or off. A preference of the device.
+export const SHORTCUTS_KEY = keyOf('shortcuts');
+
+export const loadShortcuts = (storage) => {
+  try {
+    return storage.getItem(SHORTCUTS_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+};
+
+// On is the app with no choice: it removes the key.
+export const saveShortcuts = (storage, on) => {
+  try {
+    if (on) storage.removeItem(SHORTCUTS_KEY);
+    else storage.setItem(SHORTCUTS_KEY, 'off');
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 // The modules that the user turned off (MOD-2). A preference of the device, as the theme is.
 export const MATCHING_KEY = keyOf('matching');
 

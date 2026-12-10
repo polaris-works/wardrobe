@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- **Settings > Preferences** has a **Keyboard shortcuts** switch. Turn it off if the number keys and N change the screen when you do not want them to.
 - On a narrow phone no screen is cut at the side, and a setting puts its value under its name when there is no room.
 - With a keyboard, the first Tab shows **Skip to content**, which goes past the menu to the screen.
 - In the garment form, **Type of garment** and **Season** show their name above them, and a missing name shows its message under the field.

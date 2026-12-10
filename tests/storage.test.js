@@ -21,6 +21,9 @@ import {
   CARDS_KEY,
   loadCards,
   saveCards,
+  SHORTCUTS_KEY,
+  loadShortcuts,
+  saveShortcuts,
   MODULES_KEY,
   loadModules,
   saveModules,
@@ -230,6 +233,24 @@ test('saveCards stores color and photos or an unknown value removes the key', ()
 test('the cards functions do not throw when the storage does', () => {
   assert.equal(loadCards(brokenStorage()), 'photos');
   assert.equal(saveCards(brokenStorage(), 'color'), false);
+});
+
+test('loadShortcuts is true by default and false only when they were turned off (SET-7)', () => {
+  assert.equal(SHORTCUTS_KEY, keyOf('shortcuts'));
+  assert.equal(loadShortcuts(fakeStorage()), true);
+  assert.equal(loadShortcuts(fakeStorage({ [SHORTCUTS_KEY]: 'off' })), false);
+  assert.equal(loadShortcuts(fakeStorage({ [SHORTCUTS_KEY]: 'x' })), true);
+  assert.equal(loadShortcuts(brokenStorage()), true);
+});
+
+test('saveShortcuts round-trips, and on removes the key (SET-7)', () => {
+  const storage = fakeStorage();
+  assert.equal(saveShortcuts(storage, false), true);
+  assert.equal(loadShortcuts(storage), false);
+  assert.equal(saveShortcuts(storage, true), true);
+  assert.equal(storage.getItem(SHORTCUTS_KEY), null);
+  assert.equal(loadShortcuts(storage), true);
+  assert.equal(saveShortcuts(brokenStorage(), false), false);
 });
 
 test('loadModules returns the stored ids that are modules', () => {

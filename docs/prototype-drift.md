@@ -18,14 +18,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 
 ## Entries
 
-## Settings · Preferences — Keyboard shortcuts switch
-
-- **Direction:** → unbuilt
-- **Prototype:** 2ab66f4, `prototype/settings.html:5050`
-- **Live:** `index.html`, `src/ui/settings.js`, `src/sections.js`
-- **What changed:** A switch, on by default, turns off the single-key shortcuts (UX DESK-3). Port: Task 8.
-- **Also needs:** storage key `shortcuts`; new SET rule; catalogs; `tests/sections.test.js`, `tests/storage.test.js`
-
 ## All pages · tokens — stronger field border
 
 - **Direction:** → unbuilt

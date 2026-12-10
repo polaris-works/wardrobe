@@ -61,7 +61,7 @@ Combinations says `combinations.pick`.
 - **NAV-9** Out of a field (`input`, `textarea`, `select`, `[contenteditable]`), with no Ctrl, Alt
   or Meta held and with no sheet or dialog open, the keys `1` to `4` open the section at that place
   of the navigation (none past its end), and `N` in Wardrobe opens the add of a garment
-  (`keyAction`). Esc keeps its role.
+  (`keyAction`), while the shortcuts are on (SET-7). Esc keeps its role.
 - **NAV-10** Each section has a path relative to the deploy (`pathOf`, `viewOf`): Wardrobe the
   deploy path itself and `wardrobe`, Fill `fill-wardrobe`, Palettes `palettes`, Settings
   `settings`. A change of section adds an entry of the history; Back and Forward show the section
@@ -96,7 +96,7 @@ Combinations says `combinations.pick`.
 
 - **SET-1** Settings is a column of groups, each a `list-group-head` above a `list-group` of
   settings rows, as in pwa-shopping-list: **Backup** (**Export**, **Import**, **Delete all data**), **Preferences**
-  (**Language**, **Theme**, **Wardrobe cards** of WAR-11), **Modules** (MOD-1), **Palette families** (SET-5), **Matching** (SET-4), **App** (INS-2) and **Help** (ONB-3),
+  (**Language**, **Theme**, **Wardrobe cards** of WAR-11, **Keyboard shortcuts** of SET-7), **Modules** (MOD-1), **Palette families** (SET-5), **Matching** (SET-4), **App** (INS-2) and **Help** (ONB-3),
   then the version lines (VER-4). **Export** shows `garments.count` with the count of garments. A row of Preferences with a select shows its current value and a chevron, and
   a tap on it opens the native picker of its select. From 1024px under a fine pointer (DSV-7) the
   select shows at the end of the row, at least 14rem wide, in place of the value and the chevron,
@@ -135,6 +135,10 @@ Combinations says `combinations.pick`.
   combination and builds the screen again.
 - **SET-6** A row with no room for its value puts the value and its chevron on a line under the
   label, so no view is wider than the screen at 320px, in any language.
+- **SET-7** The last row of Preferences is the switch `settings.shortcuts`, on by default. Off,
+  the single-key shortcuts of NAV-9 do nothing (`keyAction` with `shortcuts: false`); Esc, Alt
+  with an arrow and Ctrl with Enter keep their role. A change stores the choice in
+  `wardrobe.shortcuts` (`off`; on removes the key) and builds the screen again.
 ## Walkthrough
 
 - **ONB-1** The walkthrough shows at the start of a new install only: no `wardrobe.onboarded`
