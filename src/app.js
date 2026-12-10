@@ -1,7 +1,7 @@
 import { $, ui, off, state, storage, t, family, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
 import { bind as bindNav, renderNav, syncHistory, setView } from '#ui/nav';
 import { bind as bindWardrobe, renderWardrobe, closeGarmentSheet, addNewGarment, stepEditor, escEditor } from '#ui/wardrobe';
-import { keyAction } from '#sections';
+import { keyAction, titleOf } from '#sections';
 import { visibleSections } from '#modules';
 import { bind as bindCombinations, renderCombinations } from '#ui/combinations';
 import { renderFill, fillNow } from '#ui/fill';
@@ -13,6 +13,7 @@ import { bind as bindWhatsNew, startWhatsNew, isWhatsNewOpen, closeWhatsNew } fr
 import { bind as bindAccount, renderAccount, startAccount, goOnline, goOffline, goVisible, goStale, isAccountOpen, closeAccount, sessionNow } from '#ui/account';
 import { readOAuthReturn } from '#session';
 import { familyOf } from '#families';
+import { findGarment } from '#garments';
 import { countOutfits } from '#outfits';
 import { outfitsOf } from '#ui/outfit';
 
@@ -43,10 +44,37 @@ const subtitle = () => {
   return t('wardrobe.summary', { garments: t('garments.count', { count: garments.length }), photos, outfits: t('combinations.count', { count: outfits }), total, family: t(`family.${family}`) });
 };
 
+// The name of the open detail: a garment of Wardrobe or a combination of Palettes (NAV-11).
+const detailName = () => {
+  if (ui.view === 'wardrobe' && ui.garmentId !== null) return findGarment(state, ui.garmentId)?.name ?? null;
+  if (ui.view === 'combinations' && ui.combination !== null) return t('outfit.number', { number: ui.combination });
+  return null;
+};
+
 const renderHeader = () => {
   // Below 840px an open garment shows with no title row: styles.css hides it (WAR-4).
   $('title').textContent = t(`nav.${ui.view}`);
+  document.title = titleOf({ view: ui.view, detail: detailName() }, t);
   $('subtitle').textContent = subtitle();
+};
+
+// The detail in view: its id, its heading and the list of the card or the row that opens it. The
+// editor of the pane keeps its own focus (WAR-13).
+const detailShown = () => {
+  if (ui.view === 'wardrobe' && ui.garmentId !== null && !ui.pane) return { id: ui.garmentId, heading: '.garment-detail-title', list: 'garment-groups' };
+  if (ui.view === 'combinations' && ui.combination !== null) return { id: ui.combination, heading: '.combo-head-title', list: 'combination-list' };
+  return null;
+};
+
+// A detail that opens takes the focus on its heading; one that closes gives it back to the card or
+// the row that opened it, else to the title of the view (NAV-11).
+let shownBefore = null;
+const moveFocus = () => {
+  const shown = detailShown();
+  if (shown?.id === shownBefore?.id) return;
+  if (shown) document.querySelector(shown.heading)?.focus();
+  else (document.querySelector(`#${shownBefore.list} [data-id="${CSS.escape(String(shownBefore.id))}"] button`) ?? $('title')).focus();
+  shownBefore = shown;
 };
 
 const renderAll = () => {
@@ -61,6 +89,7 @@ const renderAll = () => {
   renderInstall();
   renderAccount();
   syncHistory();
+  moveFocus();
 };
 setRender(renderAll);
 // The side sheets from 840px start below the header (DSV-6).

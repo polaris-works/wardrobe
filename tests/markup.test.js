@@ -124,7 +124,7 @@ test('Backup ends with Delete all data, a danger row with a chevron (SET-3)', ()
 });
 
 test('the header has the title and the subtitle of the view (NAV-8)', () => {
-  assert.match(body, /<h1 id="title" class="app-header-title"><\/h1>\s*<p id="subtitle" class="app-header-subtitle"><\/p>/);
+  assert.match(body, /<h1 id="title" class="app-header-title" tabindex="-1"><\/h1>\s*<p id="subtitle" class="app-header-subtitle"><\/p>/);
 });
 
 test('Wardrobe has the grid of groups, the empty state, then the side with the random panel (WAR-1, WAR-9)', () => {

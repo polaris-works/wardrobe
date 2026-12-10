@@ -67,6 +67,11 @@ Combinations says `combinations.pick`.
   `settings`. A change of section adds an entry of the history; Back and Forward show the section
   of the entry, after NAV-7 closes an open detail. At start the path opens its section; a path that
   is no section, or a section that is off (MOD-1), opens the section shown and replaces the URL.
+- **NAV-11** The title of the page names the view (`titleOf`): `<section> - Attire`, and with an
+  open garment or combination `<detail> · <section> - Attire`. A change of section, Back and
+  Forward too, moves the focus to the title of the view. A detail that opens moves the focus to its
+  heading; a detail that closes gives it back to the card or the row that opened it, else to the
+  title of the view. The editor of the pane keeps its own focus (WAR-13).
 
 ## Modules
 

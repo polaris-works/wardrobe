@@ -515,7 +515,7 @@ const media = (garment) => {
 };
 
 const info = (garment) => [
-  el('h2', { className: 'garment-detail-title', textContent: garment.name }),
+  el('h2', { className: 'garment-detail-title', tabIndex: -1, textContent: garment.name }),
   el('p', { className: 'garment-detail-meta', textContent: metaOf(garment) }),
   ...facts(garment),
 ];

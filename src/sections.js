@@ -73,3 +73,9 @@ export const viewOf = (pathname) => {
   if (segment === 'wardrobe') return 'wardrobe';
   return Object.keys(PATHS).find((view) => PATHS[view] === segment) ?? null;
 };
+
+// The title of the page (NAV-11): the open detail, if any, then the section and the app.
+export const titleOf = ({ view, detail }, t) => {
+  const section = `${t(`nav.${view}`)} - ${t('app.name')}`;
+  return detail ? `${detail} · ${section}` : section;
+};

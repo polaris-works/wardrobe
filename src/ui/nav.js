@@ -1,6 +1,6 @@
 import { direction, slideTo, slideBack, historyStep, detailAlone, slides, pathOf, viewOf } from '#sections';
 import { visibleSections } from '#modules';
-import { ui, off, render, scroller, guardClick } from '#ui/context';
+import { $, ui, off, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
 import { showNavButton } from '#ui/dust';
 import { atLeast } from '#device';
@@ -25,6 +25,8 @@ export const setView = (view, push = true) => {
   if (push) history.pushState(null, '', pathOf(view));
   scroller.scrollTop = 0;
   render();
+  // The title names the new view to a screen reader (NAV-11).
+  $('title').focus();
   enter(way);
   if (view === 'settings') checkVersion();
 };

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone, slides, keyAction, pathOf, viewOf } from '#sections';
+import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone, slides, keyAction, pathOf, viewOf, titleOf } from '#sections';
 
 // A longer list than the template's, so that a slide has a middle section to pass.
 const FIVE = ['a', 'b', 'c', 'd', 'settings'];
@@ -175,4 +175,14 @@ test('viewOf is null for a path that is no section', () => {
 
 test('pathOf and viewOf go both ways', () => {
   for (const view of SECTIONS) assert.equal(viewOf(new URL(pathOf(view), 'http://x/wardrobe/fill-wardrobe').pathname), view);
+});
+
+const fakeT = (key) => ({ 'nav.fill': 'Fill', 'nav.wardrobe': 'Wardrobe', 'app.name': 'Attire' })[key];
+
+test('titleOf names the section and the app', () => {
+  assert.equal(titleOf({ view: 'fill', detail: null }, fakeT), 'Fill - Attire');
+});
+
+test('titleOf puts an open detail before the section', () => {
+  assert.equal(titleOf({ view: 'wardrobe', detail: 'Camisa azul' }, fakeT), 'Camisa azul · Wardrobe - Attire');
 });

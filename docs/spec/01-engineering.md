@@ -12,7 +12,7 @@
 | `src/i18n.js` | The language choice and the translator | `locales/*` |
 | `src/device.js` | The width classes and their media queries, and the pointer class that `index.html` sets on `<html>` (DSV-5, DSV-7) | nothing |
 | `src/editor.js` | The state rules of the garment editor of the detail pane: the neighbour of Next and Previous, the save before a move, Esc, the sync of an open draft and the history step | nothing |
-| `src/sections.js` | The order of the sections, the rule of the slide between them, when a detail shows alone, the history step of a detail, and the path of each section | nothing |
+| `src/sections.js` | The order of the sections, the rule of the slide between them, when a detail shows alone, the history step of a detail, the path of each section, and the title of the page | nothing |
 | `src/modules.js` | The modules that Settings turns off, and the visible sections | `sections` |
 | `src/storage.js` | Load, save, validation hook, export, import, device preferences | `config`, `modules`, `matching`, `families` |
 | `src/install.js` | The install offer state machine | nothing |

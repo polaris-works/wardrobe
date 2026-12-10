@@ -20,13 +20,15 @@ const row = ({ number, colors }) => {
     el('span', { className: 'combo-row-count', textContent: countText(outfitsOf(number).length) }),
   ]);
   if (number === ui.combination) button.setAttribute('aria-current', 'true');
-  return el('li', { className: 'combo-list-item' }, [button]);
+  const item = el('li', { className: 'combo-list-item' }, [button]);
+  item.dataset.id = number;
+  return item;
 };
 
 // The head of a detail: the number and the count of its colours (CMB-3).
 const head = (number, colors) =>
   el('div', { className: 'combo-head' }, [
-    el('h2', { className: 'combo-head-title', textContent: t('outfit.number', { number }) }),
+    el('h2', { className: 'combo-head-title', tabIndex: -1, textContent: t('outfit.number', { number }) }),
     el('span', { className: 'combo-head-count', textContent: t('combinations.size', { count: colors.length }) }),
   ]);
 
