@@ -9,8 +9,10 @@ npm run prototype     # http://localhost:4891/ — live reload on every save; a 
 
 - `css/styles.css` is the design source of `../styles.css`. Change the design here first, then port it rule for rule.
 - The design system, `icons.svg` and the icons are not copied: `serve.mjs` serves them from the app root.
-- `app.js` mocks just enough behaviour to click through: the nav, a garment card, Back, the Add garment sheet.
-- `mock.js` is the mockup panel (bottom left): theme, and a frame at the size of each width class.
+- `app.js` mocks just enough behaviour to click through: the nav, a garment card, Back, the Add garment sheet,
+  the error of an empty name, Delete and its Undo toast.
+- `mock.js` is the mockup panel (bottom left): theme, a frame at the size of each width class, and the toast of a
+  first install ("offline ready").
 - The pages are in English, with invented sample garments.
 
 `page.mjs` captures a new page or state from the running app (`npm run serve`):

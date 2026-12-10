@@ -10,6 +10,7 @@
 <script src="app.js" type="module"></script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
 <!-- Seeded from the live app (npm run serve) on 2026-12-07. This page is now the design source: edit it here. -->
 <header class="app-header">
       <div class="app-header-text">
@@ -23,8 +24,9 @@
 </span>
       <button id="toast-action" class="button strong" type="button" hidden="">
 </button>
+      <button id="toast-close" class="button icon toast-close" type="button" data-i18n-attr="aria-label:action.close" aria-label="Close" hidden="">✕</button>
     </div>
-<main class="">
+<main id="main" tabindex="-1">
       <p id="sync-offline" class="sync-note" role="status" hidden="">
 <svg class="icon small" aria-hidden="true">
 <use href="icons.svg#offline">
@@ -5045,7 +5047,7 @@
         </div>
         <div class="settings-section">
           <h2 class="list-group-head" data-i18n="settings.preferences">Preferences</h2>
-          <p class="settings-hint" data-i18n="settings.preferencesHint">The language, the colours and the wardrobe cards on this device.</p>
+          <p class="settings-hint" data-i18n="settings.preferencesHint">The language, the colours, the wardrobe cards and the keyboard shortcuts on this device.</p>
           <div class="list-group">
             <div class="settings-row">
               <span class="settings-row-label" data-i18n="settings.language">Language</span>
@@ -5074,6 +5076,10 @@
 <button class="segment" type="button" aria-pressed="false">Colour</button>
 </div>
             </div>
+            <label class="switch">
+<span data-i18n="settings.shortcuts">Keyboard shortcuts</span>
+<input id="shortcuts" class="switch-input" type="checkbox" role="switch" checked="">
+</label>
           </div>
         </div>
         <div class="settings-section">
@@ -5282,7 +5288,7 @@
 <div id="garment-sheet" class="sheet-layer" hidden="">
       <div id="garment-veil" class="sheet-veil">
 </div>
-      <form id="garment-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="garment-sheet-title" autocomplete="off">
+      <form id="garment-form" class="sheet" novalidate="" role="dialog" aria-modal="true" aria-labelledby="garment-sheet-title" autocomplete="off">
         <div class="sheet-grab">
 </div>
         <header class="sheet-head">
@@ -5292,9 +5298,10 @@
 </header>
         <div class="sheet-body garment-form">
           <label class="field">
-<input id="garment-name" class="input field-input" type="text" maxlength="60" required="" data-i18n-attr="placeholder:wardrobe.name" placeholder="Name">
+<input id="garment-name" class="input field-input" type="text" maxlength="60" required="" aria-describedby="garment-name-error" data-i18n-attr="placeholder:wardrobe.name" placeholder="Name">
 <span class="field-label" data-i18n="wardrobe.name">Name</span>
 </label>
+          <p id="garment-name-error" class="input-help danger" data-i18n="error.nameRequired" hidden="">Write a name.</p>
           <label class="field">
 <input id="garment-brand" class="input field-input" type="text" maxlength="40" role="combobox" aria-autocomplete="list" aria-controls="garment-brands" aria-expanded="false" data-i18n-attr="placeholder:wardrobe.brand" placeholder="Brand">
 <span class="field-label" data-i18n="wardrobe.brand">Brand</span>
@@ -5305,10 +5312,16 @@
 <input id="garment-reference" class="input field-input" type="text" maxlength="40" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:wardrobe.reference" placeholder="Reference">
 <span class="field-label" data-i18n="wardrobe.reference">Reference</span>
 </label>
-          <select id="garment-slot" class="select" data-i18n-attr="aria-label:wardrobe.slot" aria-label="Type of garment">
+          <label class="field">
+<select id="garment-slot" class="select" field-input">
 </select>
-          <select id="garment-season" class="select" data-i18n-attr="aria-label:wardrobe.season" aria-label="Season">
+<span class="field-label" data-i18n="wardrobe.slot">Type of garment</span>
+</label>
+          <label class="field">
+<select id="garment-season" class="select" field-input">
 </select>
+<span class="field-label" data-i18n="wardrobe.season">Season</span>
+</label>
           <select id="garment-formality" class="select" data-i18n-attr="aria-label:wardrobe.formality" hidden="" aria-label="Formality">
 </select>
           <div class="color-pick">

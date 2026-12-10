@@ -61,6 +61,12 @@
   :root {
     --settings-max: 1040px;
   }
+
+  /* Preview of UX VIS-2, until pwa-design-system takes it (plan Task 11): the border of a field or
+     an outline button reaches 3:1 on --surface and on --bg, in both themes. */
+  :root {
+    --control: light-dark(#8a8985, #6b6b67);
+  }
 }
 
 @layer base {
@@ -96,6 +102,61 @@
 }
 
 @layer components {
+  /* @component skip-link
+     @summary The first stop of the keyboard: "Skip to content", out of sight until it has the focus,
+       then at the top left over the header. It moves the focus to main (UX NAV-13).
+     @example <a class="skip-link" href="#main" style="position: static; transform: none">Skip to content</a> */
+  .skip-link {
+    position: fixed;
+    top: calc(var(--space-2) + env(safe-area-inset-top));
+    left: calc(var(--space-2) + env(safe-area-inset-left));
+    z-index: 30;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-m);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    transform: translateY(calc(-100% - var(--space-4)));
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  main:focus {
+    outline: 0;
+  }
+
+  /* @extends toast
+     An Undo stays until the user closes the toast or does something else (UX FORM-11): the toast
+     then shows a Close sign after its action. */
+  .toast-close {
+    color: inherit;
+  }
+
+  /* @extends field
+     A select with its name above it (UX FORM-3): the box of a field input, so the type and the season
+     of a garment read like the text fields around them. */
+  .field > .select {
+    min-height: 0;
+    height: var(--tap);
+    padding-inline-start: var(--space-3);
+    border: 2px solid var(--control);
+    border-radius: var(--radius-control);
+    background-color: var(--surface);
+  }
+
+  .field > .select:focus-visible {
+    border-color: var(--text);
+    outline: 0;
+  }
+
+  /* A switch row after a settings row keeps the line between them. */
+  .settings-row + .switch {
+    border-top: 1px solid var(--line);
+  }
+
   /* List */
 
   /* @component swatch
@@ -1729,8 +1790,21 @@
   }
 
   /* @extends list-group */
+  /* A row with no room for its value puts the value (and its chevron) on a line under the label,
+     so nothing is cut at 320px or in a longer language (UX VIS-4, LAY-7). */
   .settings .settings-row {
     position: relative;
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: var(--space-2);
+  }
+
+  .settings .settings-row-label {
+    flex: 1 1 auto;
+  }
+
+  .settings .settings-row > .chevron {
+    margin-inline-start: auto;
   }
 
   /* A row that holds one action button: the button fills the row, with the same inset on each side. */

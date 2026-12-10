@@ -74,7 +74,9 @@
   function render() {
     const state = read();
     panel.innerHTML = '<summary>mockup</summary>' + Object.entries(GROUPS).map(([name, values]) =>
-      `<div class="mg"><span>${name}</span>${values.map((v) => `<button type="button" data-g="${name}" data-v="${v}" aria-pressed="${state[name] === v}">${v}</button>`).join('')}</div>`).join('');
+      `<div class="mg"><span>${name}</span>${values.map((v) => `<button type="button" data-g="${name}" data-v="${v}" aria-pressed="${state[name] === v}">${v}</button>`).join('')}</div>`).join('')
+      // app.js shows the toast of a first install of the worker (UX PWA-3).
+      + '<div class="mg"><span>show</span><button type="button" data-mock="offline-ready">offline ready</button></div>';
     showViewport(state.viewport);
   }
   panel.addEventListener('click', (event) => {
