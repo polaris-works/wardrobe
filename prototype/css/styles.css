@@ -1208,7 +1208,7 @@
 
   /* @component wardrobe-side
      @scope wardrobe
-     @summary The side of the wardrobe: the random outfit. After the grid or the empty state, and from 1024px a column beside it that stays in sight.
+     @summary The side of the wardrobe: the random outfit. Before the grid below 600px, after the grid or the empty state up to 1024px, and from 1024px a column beside it that stays in sight.
      @example <div class="wardrobe-side" style="width: 360px"><aside class="random-panel"><div class="random-panel-head"><h2 class="random-panel-title">Random outfit</h2></div><p class="empty-state inline">No outfit with these garments.</p></aside></div> */
   .wardrobe-side {
     display: flex;
@@ -1225,6 +1225,20 @@
   @media (min-width: 840px) {
     [data-detail] .wardrobe-side {
       display: none;
+    }
+  }
+
+  /* On a phone the random outfit comes first, above the grid. */
+  @media (max-width: 599px) {
+    .pane.single:not([data-detail]) > .pane-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wardrobe-side {
+      order: -1;
+      margin-top: 0;
+      margin-bottom: var(--space-7);
     }
   }
 
