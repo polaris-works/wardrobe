@@ -5146,8 +5146,18 @@
         </div>
         <div class="settings-section">
           <h2 class="list-group-head" data-i18n="settings.matching">Matching</h2>
-          <p class="settings-hint" data-i18n="settings.matchingHint">Optional rules over the combinations of the family in use. All of them start off.</p>
+          <p class="settings-hint" data-i18n="settings.matchingHint">How the combinations of the family in use become outfits. Colour tolerance says how close a garment must be to a colour; the other rules are optional and start off.</p>
           <div class="list-group">
+            <div id="matching-tolerance-row" class="settings-row">
+              <span class="settings-row-label" data-i18n="matching.tolerance">Colour tolerance</span>
+              <span id="matching-tolerance-value" class="settings-row-value">Normal</span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select id="matching-tolerance" class="select" data-i18n-attr="aria-label:matching.tolerance" aria-label="Colour tolerance">
+<option value="strict">Strict: almost the same colour</option>
+<option value="normal" selected>Normal</option>
+<option value="loose">Loose: more outfits, near shades</option>
+</select>
+            </div>
             <label class="switch">
 <span data-i18n="matching.neutrals">Complete with neutrals</span>
 <input class="switch-input" type="checkbox" role="switch" data-matching="neutrals">
