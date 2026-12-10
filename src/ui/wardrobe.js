@@ -1,4 +1,4 @@
-import { addGarment, editGarment, deleteGarment, findGarment, sortGarments, brandsOf, toggleImage, makeMain, isWebUrl, SLOTS, SEASONS, FORMALITIES } from '#garments';
+import { addGarment, editGarment, deleteGarment, findGarment, sortGarments, brandsOf, toggleImage, makeMain, missingOf, isWebUrl, SLOTS, SEASONS, FORMALITIES } from '#garments';
 import { bindSheetDrag } from '#ds/sheet';
 import { loadPageImages } from '#links';
 import { COLORS, colorOf, nearestColor, parseColor } from '#palette';
@@ -302,6 +302,19 @@ const cardMeta = (garment) => {
   return [garment.brand, garment.size && t('wardrobe.sizeShort', { size: garment.size }), t(countKey(count), { count })].filter(Boolean).join(' · ');
 };
 
+// The marks of missing data, shown from 1024px (WAR-12). The visible line leaves out the image,
+// which the Auto-generated pill already says; the screen-reader text names every field.
+const cardMissing = (garment) => {
+  const missing = missingOf(garment);
+  if (!missing.length) return [];
+  const line = (fields) => t('wardrobe.missing', { list: fields.map((field) => t(`missing.${field}`)).join(', ') });
+  const shown = missing.filter((field) => field !== 'image');
+  return [
+    ...(shown.length ? [el('span', { className: 'garment-card-missing', textContent: line(shown), ariaHidden: 'true' })] : []),
+    el('span', { className: 'garment-card-missing-label', textContent: line(missing) }),
+  ];
+};
+
 // A card opens its garment; Delete is in the detail (WAR-2).
 const card = (garment) => {
   const open = el('button', { className: 'garment-card-open', type: 'button', onclick: () => openGarment(garment.id) }, [
@@ -309,6 +322,7 @@ const card = (garment) => {
     el('span', { className: 'garment-card-name', textContent: garment.name }),
     el('span', { className: 'garment-card-color' }, [swatch(garment.color, 'dot'), colorOf(garment.color).name]),
     el('span', { className: 'garment-card-meta', textContent: cardMeta(garment) }),
+    ...cardMissing(garment),
   ]);
   const node = el('li', { className: 'garment-card' }, [open]);
   node.dataset.id = garment.id;

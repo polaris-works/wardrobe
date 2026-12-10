@@ -41,6 +41,7 @@
     --on-field-dark: #141414;
     --on-field-light: #ffffff;
     --dot: 10px;
+    --mark: 6px;
     --detail-gap: 48px;
     --combo-number: 88px;
     --combo-row: 72px;
@@ -54,6 +55,8 @@
   @media (min-width: 1024px) {
     :root {
       --rail-width: calc(var(--frame-side) + var(--sidebar-width));
+      /* The least card of the free grid (WAR-1). */
+      --card-min: 136px;
     }
   }
 
@@ -1179,6 +1182,8 @@
      @part garment-card-name   The name of the garment.
      @part garment-card-color  A small dot and the name of the colour.
      @part garment-card-meta   The brand, the size and the count of outfits.
+     @part garment-card-missing  From 1024px, a muted line with a small ring: the data the garment lacks, the image left out.
+     @part garment-card-missing-label  From 1024px, the visually hidden text of every missing field, the image included.
      @example <ul class="garment-groups-grid" style="width: 200px"><li class="garment-card"><button class="garment-card-open" type="button"><span class="garment-picture card" style="background: #7c4226" aria-hidden="true"></span><span class="garment-card-name">Polo</span><span class="garment-card-color"><span class="swatch dot" style="background: #7c4226"></span>Brown</span><span class="garment-card-meta">20+ outfits</span></button></li></ul> */
   .garment-card-open {
     display: flex;
@@ -2132,6 +2137,49 @@
 
     [data-pointer="fine"] .settings .settings-row:hover {
       background: var(--surface-2);
+    }
+  }
+
+  /* grid: the marks of missing data (WAR-12). Hidden below 1024px. */
+  .garment-card-missing,
+  .garment-card-missing-label {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    /* The free grid fills its column at --card-min, more than 4 columns (WAR-1). */
+    .garment-groups-grid {
+      grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+    }
+
+    /* One muted line under the meta: what the garment still lacks, the most useful first. A photo
+       is not listed: the Auto-generated pill of the picture already says it. */
+    .garment-card-missing {
+      display: block;
+      color: var(--muted);
+      font-size: var(--text-xs);
+    }
+
+    .garment-card-missing::before {
+      content: "";
+      display: inline-block;
+      width: var(--mark);
+      height: var(--mark);
+      margin-inline-end: var(--space-2);
+      border: 1px solid currentColor;
+      border-radius: var(--radius-round);
+      vertical-align: middle;
+    }
+
+    /* The screen-reader text of the marks, the image included. */
+    .garment-card-missing-label {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 }

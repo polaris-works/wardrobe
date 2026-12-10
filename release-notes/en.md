@@ -7,6 +7,7 @@ What changes for you in each version of the app. The newest version is first.
 - A garment with no photo shows a picture of its kind of garment in its colour, instead of a flat drawing, marked **Auto-generated**.
 - On a computer with a mouse, buttons and rows are more compact, and a garment or a setting lights up under the pointer. With a touch screen they keep their size.
 - On a computer, the keys **1** to **4** open a section and **N** adds a garment in your wardrobe. A mouse drag no longer changes the section; a finger still does.
+- On a computer, the wardrobe uses the whole width, and each garment says what it still lacks: link, price, size or measures.
 
 ## 0.3.0 - 2026-12-07
 

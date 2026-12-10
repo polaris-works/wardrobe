@@ -290,11 +290,11 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 
 - **WAR-1** The Wardrobe section shows the garments as a grid of cards, grouped by slot in the
   order of `SLOTS`, then by name. Each group has a head with the slot name and `garments.count`.
-  The grid has 2 columns, 4 from 600px, with gaps of 20px by 12px, 24px by 16px from 1024px. A card is one button that opens the detail: the picture
+  The grid has 2 columns, 4 from 600px, and from 1024px as many as fit at `--card-min` (136px), with gaps of 20px by 12px, 24px by 16px from 1024px. A card is one button that opens the detail: the picture
   of the garment, 3:4, with square corners; the name; a dot of the colour and its name; and the
   brand, `wardrobe.sizeShort` with the size, and the count of `outfitsWith` under the season
   filter (`countKey`: `combinations.countMax` at `MAX_OUTFITS`, else `combinations.count`, so 0
-  reads "0 conjuntos"), each one if it has one. The counts are cached for each doc, season
+  reads "0 conjuntos"), each one if it has one; from 1024px, the marks of missing data (WAR-12). The counts are cached for each doc, season
   filter, matching choice and family. The picture is the main image (GAR-7), contained on `--photo-ground`; a garment with no
   image, or whose image fails to load, shows the photo of its shape (GAR-14) on the same ground,
   in its colour: a fill of the colour cut to the photo, with the photo over it in `hard-light`,
@@ -388,6 +388,13 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   the Combinations section keep their images. The choice is a preference of the device, the key
   `wardrobe.cards` (ENG-8, `CARDS_KEY`): `color`, or no key for **Photos**, the default; an unknown value
   reads as **Photos**.
+- **WAR-12** From 1024px a card whose garment lacks data has one muted line after its meta: a
+  small ring and `wardrobe.missing` ("Missing {list}") with the `missing.*` names of `missingOf`
+  (GAR), in the order of `MISSING`: image, link, price, size, measures. An image is missing with no
+  `images`, a link or a size when empty, a price when not given (0 is a price), the measures when no
+  line has a value. The visible line leaves out the image, since the pill `wardrobe.autoPicture`
+  says it; the line is hidden from a screen reader, and a visually hidden text names every missing
+  field, the image included. A complete card has no line. Below 1024px the marks are hidden.
 
 ## Combinations section
 

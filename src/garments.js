@@ -74,6 +74,21 @@ const checkFields = ({ name, slot, season, color, brand = '', reference = '', li
   return { fields: { name: clean, slot, season, color, brand: brand.trim(), reference: reference.trim(), link: cleanLink, images: [...images], ...sizing, ...purchase, formality } };
 };
 
+// The data a garment still lacks, in the order of MISSING (WAR-12). A price of 0 is given; a
+// measure line counts only with a value.
+export const MISSING = ['image', 'link', 'price', 'size', 'measures'];
+const blank = (value) => String(value ?? '').trim() === '';
+export const missingOf = (garment) => {
+  const lacks = {
+    image: !garment.images?.length,
+    link: blank(garment.link),
+    price: garment.price == null,
+    size: blank(garment.size),
+    measures: !(garment.measures ?? []).some(({ value }) => !blank(value)),
+  };
+  return MISSING.filter((field) => lacks[field]);
+};
+
 export const findGarment = (state, id) => state.garments.find((garment) => garment.id === id) ?? null;
 
 export const addGarment = (state, fields, id = crypto.randomUUID(), now = new Date().toISOString()) => {

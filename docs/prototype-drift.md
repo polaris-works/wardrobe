@@ -26,14 +26,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 - **What changed:** from 1024px `--screen-title` is `2.5rem` (40px), one step over the 32px of 600–1023, so the desktop title reads as a page head beside the sidebar. Nothing else of the header changes.
 - **Also needs:** DSV-5 (desktop type step); a release-note bullet can share the density one.
 
-## wardrobe · grid — cards fill the width and mark missing data
-
-- **Direction:** → unbuilt
-- **Prototype:** this commit, `prototype/css/styles.css:2146`, `prototype/wardrobe.html:57` (first `.garment-card-missing`)
-- **Live:** `styles.css`, `src/ui/wardrobe.js` (`card`), `src/garments.js` (`missingOf`)
-- **What changed:** from 1024px the free grid is `repeat(auto-fill, minmax(var(--card-min), 1fr))` with `--card-min: 136px`: 5 columns at 1440 beside the random panel, no longer capped at 4. Each card that lacks data gets one muted `--text-xs` line after its meta, a small ring then "Missing link, price, size, measures", in `MISSING` order. A missing image is **not** in the visible line, because the Auto-generated pill of the picture already says it; the screen-reader text of the line still names it. A complete card has no line. Hidden below 1024px.
-- **Also needs:** `MISSING`, `missingOf` in `src/garments.js` with tests; locale keys `wardrobe.missing` ("Missing {list}") and `missing.image|link|price|size|measures` in every catalog; WAR-1 (column count) and a new WAR rule for the marks; release notes and `CHANGELOG.md`.
-
 ## wardrobe--garment · pane — the detail is the editor from 1024px
 
 - **Direction:** → unbuilt

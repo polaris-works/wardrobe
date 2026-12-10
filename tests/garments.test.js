@@ -26,6 +26,8 @@ import {
   SHAPES,
   toggleImage,
   makeMain,
+  MISSING,
+  missingOf,
 } from '#garments';
 
 const shirt = { name: 'Shirt', slot: 'top', season: 'all', color: 3 };
@@ -362,4 +364,16 @@ test('the formality is optional and one of FORMALITIES (GAR-15)', () => {
   assert.equal(normalizeGarments({ version: 4, garments: [stored] }).garments[0].formality, '', 'a doc of version 4 with no formality');
   assert.equal(normalizeGarments({ version: 4, garments: [{ ...stored, formality: 'formal' }] }).garments[0].formality, 'formal');
   assert.equal(normalizeGarments({ version: 4, garments: [{ ...stored, formality: 'x' }] }), null);
+});
+
+test('the missing data of a garment, in MISSING order (WAR-12)', () => {
+  assert.deepEqual(MISSING, ['image', 'link', 'price', 'size', 'measures']);
+  const full = { ...shirt, ...extra, images: ['https://shop.test/a.jpg'], link: 'https://shop.test/a', price: 20, size: 'M', measures: [{ name: 'Chest', value: 52, unit: 'cm' }] };
+  assert.deepEqual(missingOf(full), []);
+  const { state } = addGarment(emptyGarments(), shirt, 'x', NOW);
+  assert.deepEqual(missingOf(state.garments[0]), MISSING);
+  assert.deepEqual(missingOf({ ...full, price: 0 }), []);
+  assert.deepEqual(missingOf({ ...full, measures: [{ name: 'Chest', value: '', unit: 'cm' }] }), ['measures']);
+  assert.deepEqual(missingOf({ ...full, measures: [{ name: 'Chest', value: null, unit: 'cm' }] }), ['measures']);
+  assert.deepEqual(missingOf({ ...full, link: '  ', size: ' ' }), ['link', 'size']);
 });
