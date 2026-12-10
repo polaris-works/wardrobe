@@ -18,14 +18,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 
 ## Entries
 
-## All pages · tokens — stronger field border
-
-- **Direction:** → unbuilt
-- **Prototype:** 2ab66f4, `prototype/css/styles.css:68`
-- **Live:** `vendor/design-system/` (from `pwa-design-system`)
-- **What changed:** `--control: light-dark(#8a8985, #6b6b67)` reaches 3:1 on `--surface` and `--bg` in both themes (UX VIS-1, VIS-2). The dark `--muted` keeps #b4b4b4 (8.49:1). Port: Task 11, through the design system.
-- **Also needs:** a `pwa-design-system` release and sync; remove the prototype override
-
 ## Not found · page — not-found view
 
 - **Direction:** → unbuilt

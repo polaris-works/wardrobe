@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- El borde de un campo de texto o de un botón con contorno tiene más contraste, para que se vea mejor.
 - La primera vez que la app está lista para funcionar sin conexión, lo dice. Ya no pide permiso de almacenamiento al abrirse.
 - Una prenda o una paleta abierta tiene su propia dirección: al recargar se abre de nuevo, y Atrás vuelve a su lista.
 - **Ajustes > Preferencias** tiene el interruptor **Atajos de teclado**. Apágalo si las teclas de número y la N cambian la pantalla cuando no quieres.

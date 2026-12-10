@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- The border of a text field or an outline button has more contrast, so it is easier to see.
 - The first time the app is ready to work with no connection, it says so. It no longer asks for storage permission when it starts.
 - An open garment or palette has its own address: a reload opens it again, and Back goes to its list.
 - **Settings > Preferences** has a **Keyboard shortcuts** switch. Turn it off if the number keys and N change the screen when you do not want them to.

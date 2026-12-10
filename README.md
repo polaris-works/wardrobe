@@ -27,7 +27,7 @@ garment gets the measure names of the garments of its slot.
 ```sh
 npm run serve   # http://localhost:4890
 npm test
-npm run ds      # copy the design system again from ../pwa-design-system
+npm run ds      # copy the design system again from ../../personal/pwa-design-system
 ```
 
 `compose.yaml` keeps the same server running at http://localhost:4890, and the prototype at

@@ -12,7 +12,7 @@ npm run icons                      # write the PNG icons again from icons/source
 npm run shapes                     # cut the shape photos again from icons/shapes-source.png
 npm run init -- <slug> "<Name>"    # turn a copy into a new app (once)
 npm run release                    # bump, commit and tag vX.Y.Z; git push --follow-tags deploys
-npm run ds                         # copy the design system again from ../pwa-design-system
+npm run ds                         # copy the design system again from ../../personal/pwa-design-system
 ```
 
 ## Conventions

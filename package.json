@@ -20,6 +20,6 @@
     "hooks": "git config core.hooksPath .githooks",
     "release": "node scripts/release.mjs",
     "init": "node scripts/init.mjs",
-    "ds": "node ../pwa-design-system/sync.mjs"
+    "ds": "node ../../personal/pwa-design-system/sync.mjs"
   }
 }

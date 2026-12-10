@@ -13,9 +13,9 @@ This document holds the rules of the app only.
 - **DSV-1** `vendor/design-system/` holds `design-system.css`, `catalog.js`, `rules.js`,
   `sheet.js`, the font `geist.woff2` and `SOURCE.json`: the version, the commit and the sha256 of
   each file, and no other file. Only
-  `npm run ds` writes it, from `../pwa-design-system` with no uncommitted change of those files. A
+  `npm run ds` writes it, from `../../personal/pwa-design-system` with no uncommitted change of those files. A
   file that differs from its hash fails `tests/vendor.test.js`. The tests read the copy only, so
-  they pass with no `../pwa-design-system`.
+  they pass with no `../../personal/pwa-design-system`.
 - **DSV-2** `index.html` and `designs/index.html` link `vendor/design-system/design-system.css`
   before `styles.css`, and `SHELL` of `sw.js` has both, `sheet.js` and `geist.woff2` (SW-2). A layer of the two sheets is one
   layer: a rule of `styles.css` comes after the shared rules of its layer.

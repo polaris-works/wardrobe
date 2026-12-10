@@ -61,12 +61,6 @@
   :root {
     --settings-max: 1040px;
   }
-
-  /* Preview of UX VIS-2, until pwa-design-system takes it (plan Task 11): the border of a field or
-     an outline button reaches 3:1 on --surface and on --bg, in both themes. */
-  :root {
-    --control: light-dark(#8a8985, #6b6b67);
-  }
 }
 
 @layer base {
