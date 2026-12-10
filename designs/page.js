@@ -59,7 +59,8 @@ const scaleRow = (token) =>
 const example = (html) => {
   const box = el('div', { className: 'ds-example' });
   // The examples are the markup of the stylesheets, written by their authors, so they go in as HTML.
-  box.innerHTML = html.replaceAll('icons.svg#', '../icons.svg#');
+  // The page is one folder down: the paths of the app's icons go up one.
+  box.innerHTML = html.replaceAll('icons.svg#', '../icons.svg#').replace(/(?<!\.)\.\/icons\//g, '../icons/');
   const copy = el('button', { className: 'button outline', type: 'button', textContent: 'Copy' });
   copy.addEventListener('click', async () => {
     await navigator.clipboard.writeText(html);

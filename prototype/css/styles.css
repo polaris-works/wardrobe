@@ -786,7 +786,6 @@
     aspect-ratio: 2 / 1;
   }
 
-  /* The drawing fills most of the box. */
   /* The photo of the shape, in the colour of the garment: a fill of currentColor cut to the photo,
      with the grey shading map of the photo over it in hard-light (50% grey leaves the colour as it is),
      and a hairline of --muted around it so that a white garment stands off the white ground. */
