@@ -114,6 +114,13 @@ export const ui = {
   candidates: [],
   draftImages: [],
   loadingImages: false,
+  // From 1024px (WAR-13): true while the detail pane hosts the form as the editor, a new garment
+  // when `garmentId` is null; whether its fields differ from those it opened with; the ids of the
+  // grid in its order at the open, for Next and Previous; and the key of its sync notice, or null.
+  pane: false,
+  draft: false,
+  order: [],
+  notice: null,
   // The season filter of the outfits (OUT-7), the size filter and the wearable switch of the
   // combinations. Not stored.
   season: 'any',

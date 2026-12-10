@@ -4,6 +4,7 @@ import { ui, off, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
 import { showNavButton } from '#ui/dust';
 import { atLeast } from '#device';
+import { leaveEditor, closePane } from '#ui/wardrobe';
 
 // Lets the content of the new section come in from the side that it is on in the navigation.
 const enter = (way) => {
@@ -15,8 +16,10 @@ const enter = (way) => {
 };
 
 export const setView = (view) => {
-  if (view === ui.view) return;
+  // A draft of the editor is saved first; a failed save keeps it (WAR-13).
+  if (view === ui.view || !leaveEditor()) return;
   const way = direction(ui.view, view, visibleSections(off));
+  if (ui.pane) closePane();
   Object.assign(ui, { view, garmentId: null, combination: null });
   scroller.scrollTop = 0;
   render();
@@ -25,9 +28,13 @@ export const setView = (view) => {
 };
 
 // The random panel of Wardrobe is no detail (WAR-9): it has no history entry.
-const detailOpen = () => ui.garmentId !== null || ui.combination !== null;
+// The editor of a new garment (WAR-13) is a detail too.
+const detailOpen = () => ui.garmentId !== null || ui.combination !== null || ui.pane;
 
 const closeDetail = () => {
+  // A failed save of a draft keeps the editor, and its history entry comes back.
+  if (!leaveEditor()) return syncHistory();
+  if (ui.pane) closePane();
   Object.assign(ui, { garmentId: null, detailImage: null, combination: null });
   render();
   enter(-1);

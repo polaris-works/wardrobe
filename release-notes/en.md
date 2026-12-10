@@ -9,6 +9,7 @@ What changes for you in each version of the app. The newest version is first.
 - On a computer, the keys **1** to **4** open a section and **N** adds a garment in your wardrobe. A mouse drag no longer changes the section; a finger still does.
 - On a computer, the wardrobe uses the whole width, and each garment says what it still lacks: link, price, size or measures.
 - On a computer with a mouse, the choices of Settings show in their row and open where you click, and the title of each screen is larger.
+- On a computer, an open garment is its own form: change it in place, **Save** or **Discard**, and go to the next or the previous garment with **Next** and **Previous** (Alt+↓ and Alt+↑). A change is saved when you move on. **Add garment** opens an empty form beside your wardrobe.
 
 ## 0.3.0 - 2026-12-07
 

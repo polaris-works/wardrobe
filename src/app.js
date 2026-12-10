@@ -1,6 +1,6 @@
 import { $, ui, off, state, storage, t, family, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
 import { bind as bindNav, renderNav, syncHistory, setView } from '#ui/nav';
-import { bind as bindWardrobe, renderWardrobe, closeGarmentSheet, openNewGarment } from '#ui/wardrobe';
+import { bind as bindWardrobe, renderWardrobe, closeGarmentSheet, addNewGarment, stepEditor, escEditor } from '#ui/wardrobe';
 import { keyAction } from '#sections';
 import { visibleSections } from '#modules';
 import { bind as bindCombinations, renderCombinations } from '#ui/combinations';
@@ -99,6 +99,18 @@ document.addEventListener('keydown', (event) => {
     else if (event.key === 'ArrowLeft') turnOnboarding(-1);
     return;
   }
+  // The editor of the pane (WAR-13): Alt+↓/↑ move to the next or the previous garment, also from a
+  // field; Ctrl or ⌘+Enter saves the form of the pane or of the sheet.
+  if (ui.pane && event.altKey && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+    event.preventDefault();
+    stepEditor(event.key === 'ArrowDown' ? 1 : -1);
+    return;
+  }
+  if ((ui.pane || ui.sheetOpen) && (event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+    event.preventDefault();
+    $('garment-form').requestSubmit();
+    return;
+  }
   if (event.key !== 'Escape') {
     // The section keys (NAV-9) act on the app only: not over a sheet or a dialog, not in a field.
     if (ui.sheetOpen || isWhatsNewOpen()) return;
@@ -110,7 +122,7 @@ document.addEventListener('keydown', (event) => {
     if (!action) return;
     event.preventDefault();
     if (action.view) setView(action.view);
-    else openNewGarment();
+    else addNewGarment();
     return;
   }
   if (isWhatsNewOpen()) {
@@ -118,6 +130,7 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (ui.sheetOpen) closeGarmentSheet();
+  else if (ui.pane) escEditor();
   else if (ui.garmentId !== null || ui.combination !== null) {
     Object.assign(ui, { garmentId: null, combination: null });
     render();

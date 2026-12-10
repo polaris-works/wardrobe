@@ -8,6 +8,11 @@ import { suggestBrands } from '#brands';
 import { $, el, ui, state, t, lang, textOf, apply, render, showToast, cards, matching, family } from '#ui/context';
 import { icon } from '#ui/controls';
 import { swatch, remoteImage, renderOutfits, picture, smallPicture, colorBand, seasonFilter, outfitList } from '#ui/outfit';
+import { neighbour, leaveAction, escAction, syncAction } from '#editor';
+import { atLeast } from '#device';
+
+// From 1024px the detail pane is the editor of the garment (WAR-13); below it, the sheet.
+const desktop = matchMedia(atLeast('desktop'));
 
 const options = (select, values, prefix, chosen) =>
   select.replaceChildren(...values.map((value) => el('option', { value, textContent: t(`${prefix}.${value}`), selected: value === chosen })));
@@ -79,7 +84,7 @@ const loadImages = async () => {
   showLoad();
   const result = await loadPageImages(link);
   ui.loadingImages = false;
-  if (!ui.sheetOpen) return;
+  if (!ui.sheetOpen && !ui.pane) return;
   showLoad();
   if (result.error) showToast(textOf(result.error));
   else offer(result.images);
@@ -193,12 +198,38 @@ const offerMeasures = () => {
   $('garment-measures').replaceChildren(...(known.length ? known : [{}]).map(measureLine));
 };
 
-// `id` edits a garment; with no id, `fill` gives the name, the slot, the season and the colour of a
-// new one, such as a missing basic (WAR-10).
-const openSheet = (id = null, fill = null) => {
-  const garment = id ? findGarment(state, id) : null;
+// The fields of the form, as a save reads them.
+const formFields = () => ({
+  name: $('garment-name').value,
+  slot: $('garment-slot').value,
+  season: $('garment-season').value,
+  color: ui.draftColor,
+  brand: $('garment-brand').value,
+  reference: $('garment-reference').value,
+  link: $('garment-link').value,
+  images: ui.draftImages,
+  buy_date: $('garment-buy-date').value,
+  price: $('garment-price').value,
+  size: $('garment-size').value,
+  fit: ui.draftFit,
+  measures: readMeasures(),
+  formality: $('garment-formality').value === 'unknown' ? '' : $('garment-formality').value,
+});
+
+// The fields of the editor as it opened, and the garment it opened with: a draft differs from the
+// first, a sync from the second (WAR-13).
+let snapshot = '';
+let opened = null;
+
+const markDraft = () => {
+  if (ui.pane) ui.draft = JSON.stringify(formFields()) !== snapshot;
+};
+
+// `garment` edits a garment; with none, `fill` gives the name, the slot, the season and the colour
+// of a new one, such as a missing basic (WAR-10).
+const fillForm = (garment, fill = null) => {
+  const id = garment?.id ?? null;
   const base = garment ?? fill;
-  ui.sheetOpen = true;
   ui.editing = id;
   ui.draftColor = base?.color ?? null;
   clearColorText();
@@ -231,8 +262,96 @@ const openSheet = (id = null, fill = null) => {
   fillList('garment-measure-names', [...new Set(measures.map((measure) => measure.name))].sort());
   fillList('garment-units', [...new Set([...measures.map((measure) => measure.unit).filter(Boolean), ...UNITS])]);
   offerMeasures();
+  snapshot = JSON.stringify(formFields());
+  opened = garment;
+  ui.draft = false;
+  ui.notice = null;
+};
+
+// The one form is the sheet, or from 1024px the editor in the detail pane; it moves with its values.
+const hostForm = (where) => {
+  const form = $('garment-form');
+  const pane = where === 'pane';
+  form.classList.toggle('sheet', !pane);
+  form.classList.toggle('garment-editor', pane);
+  if (pane) {
+    form.removeAttribute('role');
+    form.removeAttribute('aria-modal');
+    $('garment-actions').after(form);
+  } else {
+    form.setAttribute('role', 'dialog');
+    form.setAttribute('aria-modal', 'true');
+    $('garment-sheet').append(form);
+  }
+};
+
+const openSheet = (id = null, fill = null) => {
+  hostForm('sheet');
+  ui.pane = false;
+  ui.sheetOpen = true;
+  fillForm(id ? findGarment(state, id) : null, fill);
   render();
   $('garment-name').focus();
+};
+
+// The editor in the detail pane: `id` opens a garment, null a new one. `order` is the grid of the
+// first open, kept while Next and Previous move through it.
+const openPane = (id, order = sortGarments(state.garments).map((garment) => garment.id)) => {
+  hostForm('pane');
+  Object.assign(ui, { pane: true, sheetOpen: false, garmentId: id, detailImage: null, order });
+  fillForm(id === null ? null : findGarment(state, id));
+  render();
+  if (id === null) $('garment-name').focus();
+};
+
+// Saves the form, the edit of a garment or a new one, and closes nothing. In the editor a garment
+// that a sync deleted under a draft is added again with its id (WAR-13). False keeps the error.
+const saveForm = () => {
+  const fields = formFields();
+  const id = ui.editing;
+  const savedId = id ?? crypto.randomUUID();
+  const result = id !== null && (!ui.pane || findGarment(state, id)) ? editGarment(state, id, fields) : addGarment(state, fields, savedId);
+  if (result.error) return apply(result);
+  // The render of the save fills the editor again from the saved garment.
+  if (ui.pane) {
+    Object.assign(ui, { draft: false, garmentId: savedId, notice: null });
+    if (!ui.order.includes(savedId)) ui.order = sortGarments(result.state.garments).map((garment) => garment.id);
+  }
+  apply(result);
+  return true;
+};
+
+// A move away from the editor saves a draft first (leaveAction); false: the save failed, stay.
+export const leaveEditor = () => !ui.pane || leaveAction({ draft: ui.draft }) === 'go' || saveForm();
+
+export const closePane = () => {
+  Object.assign(ui, { pane: false, draft: false, garmentId: null, editing: null, notice: null });
+};
+
+// Next (1) or Previous (-1) in the order of the grid (WAR-13).
+export const stepEditor = (way) => {
+  if (!ui.pane || ui.editing === null) return;
+  const id = neighbour(ui.order, ui.garmentId, way);
+  if (id === null || !leaveEditor()) return;
+  openPane(id, ui.order);
+};
+
+const discardEditor = () => {
+  fillForm(opened);
+  render();
+};
+
+// Esc in the editor drops a draft, else closes the pane (escAction).
+export const escEditor = () => {
+  if (escAction({ draft: ui.draft }) === 'discard') return discardEditor();
+  closePane();
+  render();
+};
+
+// Add garment and N: from 1024px in Wardrobe an empty editor in the pane, else the sheet (WAR-3).
+export const addNewGarment = () => {
+  if (!desktop.matches || ui.view !== 'wardrobe') return openSheet();
+  if (leaveEditor()) openPane(null);
 };
 
 // A new garment filled with a suggestion of the Fill tab (FIL-7).
@@ -245,6 +364,10 @@ export const closeGarmentSheet = () => {
 };
 
 const openGarment = (id) => {
+  if (ui.pane && id !== null && id === ui.garmentId) return;
+  if (!leaveEditor()) return;
+  if (id !== null && desktop.matches) return openPane(id);
+  closePane();
   ui.garmentId = id;
   ui.detailImage = null;
   render();
@@ -262,7 +385,7 @@ const anotherRandom = () => {
 };
 
 const remove = (id) => {
-  if (ui.garmentId === id) ui.garmentId = null;
+  if (ui.garmentId === id) closePane();
   apply(deleteGarment(state, id), { undoText: t('toast.garmentDeleted') });
 };
 
@@ -404,13 +527,27 @@ export const renderWardrobe = () => {
   $('wardrobe-empty').hidden = some;
   // The add is the button of the header at every width (NAV-6). The add of the empty state replaces it.
   $('header-add').hidden = !visible || ui.sheetOpen || !some;
-  const garment = ui.garmentId === null ? null : findGarment(state, ui.garmentId);
-  if (!garment) ui.garmentId = null;
+  let garment = ui.garmentId === null ? null : findGarment(state, ui.garmentId);
+  // A sync never drops a draft of the editor (WAR-13, syncAction).
+  if (ui.pane && ui.garmentId !== null) {
+    const action = syncAction({ draft: ui.draft, exists: Boolean(garment) });
+    if (action === 'refresh' && garment !== opened) fillForm(garment);
+    else if (action === 'keep' && JSON.stringify(garment) !== JSON.stringify(opened)) ui.notice = 'editor.changedElsewhere';
+    else if (action === 'orphan') {
+      ui.notice = 'editor.deletedElsewhere';
+      garment = opened;
+    }
+  }
+  if (!garment) {
+    if (ui.pane && ui.garmentId !== null) closePane();
+    ui.garmentId = null;
+  }
   // The random outfit is picked at the first render, and again on a change of the doc or the filter.
   if (!some) ui.random = null;
   else if (!ui.random || ui.random.garments !== state.garments || ui.random.season !== ui.season || ui.random.matching !== matching || ui.random.family !== family) pickRandom();
   // Below 840px the detail of a garment shows alone; from 840px it stands beside the grid (LAY-3, WAR-4).
-  if (garment) $('wardrobe').dataset.detail = '';
+  const editor = ui.pane && visible;
+  if (garment || editor) $('wardrobe').dataset.detail = '';
   else delete $('wardrobe').dataset.detail;
   $('garment-groups').hidden = !some;
   $('garment-groups').replaceChildren(...(some && visible ? groups() : []));
@@ -426,12 +563,32 @@ export const renderWardrobe = () => {
     const outfits = outfitsWith(garment, state.garments, { season: ui.season, match: matching, family });
     renderOutfits($('garment-outfits'), t('wardrobe.outfits'), outfits, t('wardrobe.noOutfits'));
   }
+  $('garment-detail').toggleAttribute('data-editor', editor);
+  $('garment-notice').hidden = !ui.notice;
+  $('garment-notice').textContent = ui.notice ? t(ui.notice) : '';
+  // Next and Previous: none on a new garment, off at an end of the grid.
+  $('garment-steps').hidden = ui.editing === null;
+  $('garment-previous').disabled = neighbour(ui.order, ui.garmentId, -1) === null;
+  $('garment-next').disabled = neighbour(ui.order, ui.garmentId, 1) === null;
   $('garment-sheet').hidden = !ui.sheetOpen;
 };
 
 export const bind = () => {
-  $('header-add').addEventListener('click', () => openSheet());
-  $('wardrobe-add').addEventListener('click', () => openSheet());
+  $('header-add').addEventListener('click', addNewGarment);
+  $('wardrobe-add').addEventListener('click', addNewGarment);
+  $('garment-previous').addEventListener('click', () => stepEditor(-1));
+  $('garment-next').addEventListener('click', () => stepEditor(1));
+  $('garment-discard').addEventListener('click', discardEditor);
+  // A click too: the fit, a swatch, an image or a removed measure line change no field value.
+  ['input', 'change', 'click'].forEach((type) => $('garment-form').addEventListener(type, markDraft));
+  // Across 1024px the editor and its draft move to the sheet, and an open garment back to the pane.
+  desktop.addEventListener('change', () => {
+    if (!desktop.matches && ui.pane) {
+      hostForm('sheet');
+      Object.assign(ui, { pane: false, sheetOpen: true });
+      render();
+    } else if (desktop.matches && ui.garmentId !== null && !ui.sheetOpen && ui.view === 'wardrobe') openPane(ui.garmentId);
+  });
   $('garment-veil').addEventListener('click', closeGarmentSheet);
   $('garment-close').addEventListener('click', closeGarmentSheet);
   bindSheetDrag($('garment-sheet'), { close: closeGarmentSheet });
@@ -487,23 +644,6 @@ export const bind = () => {
   });
   $('garment-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    const fields = {
-      name: $('garment-name').value,
-      slot: $('garment-slot').value,
-      season: $('garment-season').value,
-      color: ui.draftColor,
-      brand: $('garment-brand').value,
-      reference: $('garment-reference').value,
-      link: $('garment-link').value,
-      images: ui.draftImages,
-      buy_date: $('garment-buy-date').value,
-      price: $('garment-price').value,
-      size: $('garment-size').value,
-      fit: ui.draftFit,
-      measures: readMeasures(),
-      formality: $('garment-formality').value === 'unknown' ? '' : $('garment-formality').value,
-    };
-    const result = ui.editing ? editGarment(state, ui.editing, fields) : addGarment(state, fields);
-    if (apply(result)) closeGarmentSheet();
+    if (saveForm() && !ui.pane) closeGarmentSheet();
   });
 };

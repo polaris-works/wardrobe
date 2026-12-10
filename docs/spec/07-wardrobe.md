@@ -307,8 +307,9 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   garment**, which opens the sheet of WAR-3.
 - **WAR-2** **Delete** is in the detail of a garment (WAR-4, GAR-4); the toast
   `toast.garmentDeleted` offers **Undo** for 5 seconds. A doc that the sync puts in place hides an open **Undo** (SYNC-2).
-- **WAR-3** **+** opens the sheet of a new garment. Its head has the title and **Close**, its foot
-  **Save**; **Close**, a tap on the veil or a drag down of the head closes it with no save. The
+- **WAR-3** **Add garment** opens the sheet of a new garment; from 1024px in Wardrobe it opens the
+  editor of WAR-13 in place of the sheet. Its head has the title and **Close**, its foot
+  **Save**, which Ctrl or ⌘+Enter also presses; **Close**, a tap on the veil or a drag down of the head closes it with no save. The
   sheet holds the name, the brand, the reference (GAR-13), the slot, the season, the formality
   (GAR-15) as a select of `formality.<level>` (`formality.unknown` for `''`), shown only while the
   rule `formality` is on (SET-4) and kept as it is in a save while it is hidden,
@@ -339,10 +340,11 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   `--screen-title`, a line of slot, brand and season, then the facts in two columns, each a label
   over its value as plain text: the size, the reference, the fit, the formality, each measure, the price in euros, the buy
   date and `wardrobe.added` with the creation date, in the formats of the language, each one only
-  when it is set. Then **Edit** (primary), **Open link** (outline) when the garment has a link,
+  when it is set. Then **Edit** (primary), which opens the sheet of WAR-3, **Open link** (outline) when the garment has a link,
   which opens it in a new tab, and **Delete** (an underlined danger text button), and the outfits that
   contain it (OUT-8) under the season filter, or `wardrobe.noOutfits`. From 1024px the media and
-  the rest are two columns, 7 to 5, and the media stays in sight; below, they stack.
+  the rest are two columns, 7 to 5, and the media stays in sight; below, they stack. From 1024px
+  the detail is the editor of WAR-13: the facts and **Edit** are hidden.
 - **WAR-5** An outfit is a look on a `--surface` card: `outfit.number`, `outfit.exact` for an
   exact outfit and `outfit.contrast.<band>` for an outfit in the band of the rule `contrast`
   (OUT-13), then its garments side by side, each with its picture (WAR-1, 3:4), its name and
@@ -395,6 +397,25 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   line has a value. The visible line leaves out the image, since the pill `wardrobe.autoPicture`
   says it; the line is hidden from a screen reader, and a visually hidden text names every missing
   field, the image included. A complete card has no line. Below 1024px the marks are hidden.
+- **WAR-13** From 1024px the detail pane is the editor of the garment (`src/editor.js`). A tap on a
+  card opens the one garment form in the pane, after the actions, filled with the garment; with a
+  garment open the pane takes 8 of 12 shares and the grid 4. The editor has a head that stays in
+  sight with **Back**, **Previous** (`editor.previous`) and **Next** (`editor.next`); the media
+  beside the name, the meta line, **Open link** and **Delete**; the fields in two columns, the
+  identity at the start and the purchase and sizing at the end; a foot that stays in sight with
+  **Save** and **Discard** (`editor.discard`); then the outfits. A draft is a form whose fields
+  differ from those it opened with. **Next** and **Previous**, also Alt+↓ and Alt+↑, open the
+  garment after or before in the order of the grid at the open (`neighbour`); they are off at an
+  end and hidden on a new garment. Next, Previous, a tap on another card, a change of section,
+  **Back** and the Back of the phone save a draft first (`leaveAction`); a save that fails keeps
+  the editor with its error. **Save** keeps the editor open on the saved garment. **Discard** and
+  Esc drop a draft; Esc with no draft closes the pane (`escAction`). A sync never drops a draft
+  (`syncAction`): with no draft the editor shows the synced garment; with a draft it keeps it, and
+  `editor.changedElsewhere` shows when the garment changed; when the garment was deleted it keeps
+  the draft, shows `editor.deletedElsewhere`, and **Save** adds the garment again with its id. A
+  resize below 1024px moves the form, its draft too, into the sheet of WAR-3; a resize to 1024px
+  with a garment open and no sheet opens the editor. The Fill tab opens the sheet at every width
+  (FIL-7). Below 1024px the flow of WAR-3 and WAR-4 is unchanged.
 
 ## Combinations section
 

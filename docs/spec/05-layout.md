@@ -40,11 +40,15 @@ Combinations says `combinations.pick`.
 - **NAV-6** The add of Wardrobe is the button **Add garment** of the header, a text button with
   no icon, at every width: below 600px it is full width under the summary, from 600px at the end
   of the title row. The app has no floating `+`. While the empty state shows its own **Add
-  garment**, the header has no add.
+  garment**, the header has no add. Below 1024px the add opens the sheet of WAR-3; from 1024px it
+  opens an empty editor in the detail pane (WAR-13).
 - **NAV-7** An open detail of a garment or of a combination has its own entry
   of the history. The **Back** of the phone, also the slide from the edge of the screen, closes the
   detail and shows its list again; it does not close the app. A detail that the app closes leaves
-  its entry, so the next **Back** acts as before the detail opened.
+  its entry, so the next **Back** acts as before the detail opened. The editor of the detail pane
+  (WAR-13), a new garment too, is a detail: **Next** and **Previous** keep its one entry in place
+  (`historyMode`), so one **Back** after any number of them closes the editor, after the save of a
+  draft; a save that fails keeps the editor and its entry.
 - **NAV-8** Under the title of each view the header shows its summary. Wardrobe:
   `wardrobe.summary` with `garments.count`, the count of garments with an image, and
   `combinations.count` of `countOutfits` (OUT-10) under the season filter, each count in its plural, the

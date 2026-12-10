@@ -9,6 +9,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 - En un ordenador, las teclas **1** a **4** abren una sección y **N** añade una prenda en tu armario. Arrastrar con el ratón ya no cambia de sección; con el dedo sí.
 - En un ordenador, el armario usa todo el ancho, y cada prenda dice lo que le falta: enlace, precio, talla o medidas.
 - En un ordenador con ratón, las opciones de Ajustes se ven en su fila y se abren donde haces clic, y el título de cada pantalla es más grande.
+- En un ordenador, una prenda abierta es su propio formulario: cámbiala ahí mismo, **Guardar** o **Descartar**, y pasa a la prenda siguiente o anterior con **Siguiente** y **Anterior** (Alt+↓ y Alt+↑). Un cambio se guarda al pasar a otra. **Añadir prenda** abre un formulario vacío junto a tu armario.
 
 ## 0.3.0 - 2026-12-07
 

@@ -100,7 +100,13 @@
           </div>
         </div>
         <article id="garment-detail" class="pane-detail garment-detail">
-          <button id="garment-back" class="button quiet pane-back detail-back" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#back"/></svg><span data-i18n="nav.wardrobe"></span></button>
+          <div class="garment-detail-head">
+            <button id="garment-back" class="button quiet pane-back detail-back" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#back"/></svg><span data-i18n="nav.wardrobe"></span></button>
+            <div id="garment-steps" class="cluster garment-steps">
+              <button id="garment-previous" class="button outline garment-step" type="button" aria-keyshortcuts="Alt+ArrowUp"><svg class="icon" aria-hidden="true"><use href="icons.svg#back"/></svg><span data-i18n="editor.previous"></span></button>
+              <button id="garment-next" class="button outline garment-step next" type="button" aria-keyshortcuts="Alt+ArrowDown"><span data-i18n="editor.next"></span><svg class="icon" aria-hidden="true"><use href="icons.svg#back"/></svg></button>
+            </div>
+          </div>
           <div id="garment-media" class="garment-detail-media"></div>
           <div id="garment-info" class="garment-detail-info"></div>
           <div id="garment-actions" class="cluster garment-detail-actions">
@@ -285,6 +291,8 @@
         <div class="sheet-grab"></div>
         <header class="sheet-head"><h2 id="garment-sheet-title" class="sheet-title main"></h2><button id="garment-close" class="button tonal" type="button" data-i18n="action.close"></button></header>
         <div class="sheet-body garment-form">
+          <p id="garment-notice" class="garment-editor-notice" role="status" hidden></p>
+          <div class="garment-form-part">
           <label class="field"><input id="garment-name" class="input field-input" type="text" maxlength="60" required data-i18n-attr="placeholder:wardrobe.name"><span class="field-label" data-i18n="wardrobe.name"></span></label>
           <label class="field"><input id="garment-brand" class="input field-input" type="text" maxlength="40" role="combobox" aria-autocomplete="list" aria-controls="garment-brands" aria-expanded="false" data-i18n-attr="placeholder:wardrobe.brand"><span class="field-label" data-i18n="wardrobe.brand"></span></label>
           <ul id="garment-brands" class="list-group plain brand-suggestions" role="listbox" data-i18n-attr="aria-label:wardrobe.brand" hidden></ul>
@@ -305,6 +313,8 @@
             <input id="garment-image-url" class="input" type="url" inputmode="url" data-i18n-attr="placeholder:wardrobe.imageUrl,aria-label:wardrobe.imageUrl">
             <button id="garment-image-add" class="button outline" type="button" data-i18n="action.add"></button>
           </div>
+          </div>
+          <div class="garment-form-part">
           <h3 class="sheet-title part" data-i18n="wardrobe.purchase"></h3>
           <label class="field"><input id="garment-buy-date" class="input field-input" type="date" data-i18n-attr="placeholder:wardrobe.buyDate"><span class="field-label" data-i18n="wardrobe.buyDate"></span></label>
           <label class="field"><input id="garment-price" class="input field-input" type="text" inputmode="decimal" maxlength="12" data-i18n-attr="placeholder:wardrobe.priceEuros"><span class="field-label" data-i18n="wardrobe.priceEuros"></span></label>
@@ -315,8 +325,9 @@
           <button id="garment-measure-add" class="button outline wide" type="button" data-i18n="wardrobe.addMeasure"></button>
           <datalist id="garment-measure-names"></datalist>
           <datalist id="garment-units"></datalist>
+          </div>
         </div>
-        <footer class="sheet-foot"><button class="button primary wide" type="submit" data-i18n="action.save"></button></footer>
+        <footer class="sheet-foot"><button class="button primary wide" type="submit" data-i18n="action.save" aria-keyshortcuts="Control+Enter"></button><button id="garment-discard" class="button outline garment-discard" type="button" data-i18n="editor.discard" aria-keyshortcuts="Escape"></button></footer>
       </form>
     </div>
 

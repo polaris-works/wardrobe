@@ -46,7 +46,13 @@ test('the garment sheet has a veil, a dialog, a name field with the maximum leng
 test('the garment sheet has a head with its title and Close, a body, and Save in its foot', () => {
   const [layer = ''] = body.match(/<div id="garment-sheet" class="sheet-layer"[\s\S]*?<\/form>\s*<\/div>/) ?? [];
   assert.match(layer, /<header class="sheet-head"><h2 id="garment-sheet-title" class="sheet-title main"><\/h2><button id="garment-close" class="button tonal" type="button" data-i18n="action.close"><\/button><\/header>\s*<div class="sheet-body garment-form">/);
-  assert.match(layer, /<footer class="sheet-foot"><button class="button primary wide" type="submit" data-i18n="action.save"><\/button><\/footer>\s*<\/form>/);
+  assert.match(layer, /<footer class="sheet-foot"><button class="button primary wide" type="submit" data-i18n="action.save" aria-keyshortcuts="Control\+Enter"><\/button><button id="garment-discard" class="button outline garment-discard" type="button" data-i18n="editor.discard" aria-keyshortcuts="Escape"><\/button><\/footer>\s*<\/form>/);
+});
+
+test('the detail head has Back, then Previous and Next of the editor; the form has the notice and its two parts (WAR-13)', () => {
+  assert.match(body, /<div class="garment-detail-head">\s*<button id="garment-back"[\s\S]*?<div id="garment-steps" class="cluster garment-steps">\s*<button id="garment-previous"[^>]*aria-keyshortcuts="Alt\+ArrowUp"[\s\S]*?<button id="garment-next"[^>]*aria-keyshortcuts="Alt\+ArrowDown"/);
+  assert.match(body, /<div class="sheet-body garment-form">\s*<p id="garment-notice" class="garment-editor-notice" role="status" hidden><\/p>\s*<div class="garment-form-part">/);
+  assert.equal(body.match(/<div class="garment-form-part">/g)?.length, 2);
 });
 
 test('the garment sheet has the size with its maximum length, the fit, the measures and Add measure (WAR-3)', () => {
