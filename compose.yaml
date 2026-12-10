@@ -1,0 +1,27 @@
+# The dev servers of Attire on fixed ports, the same on every device: `docker compose up -d`.
+# app: http://localhost:4890 (what `npm run serve` serves). prototype: http://localhost:4891,
+# started with `docker compose --profile prototype up -d`. Both restart with Docker after a
+# restart of WSL. The checkout is mounted read-only, so a saved file shows at the next reload.
+name: attire
+
+services:
+  app:
+    image: python:3-alpine
+    command: ["python", "-m", "http.server", "4890"]
+    working_dir: /app
+    volumes:
+      - ./:/app:ro
+    ports:
+      - "127.0.0.1:4890:4890"
+    restart: unless-stopped
+
+  prototype:
+    image: node:22-alpine
+    profiles: [prototype]
+    command: ["node", "prototype/serve.mjs", "4891"]
+    working_dir: /app
+    volumes:
+      - ./:/app:ro
+    ports:
+      - "127.0.0.1:4891:4891"
+    restart: unless-stopped

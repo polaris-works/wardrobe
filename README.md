@@ -30,13 +30,13 @@ npm test
 npm run ds      # copy the design system again from ../pwa-design-system
 ```
 
-The user service `scripts/wardrobe.service` keeps the same server running at
-http://localhost:4890, also after a restart of WSL. While it runs, `npm run serve` finds the port
-in use; stop the service first with `systemctl --user stop wardrobe`.
+`compose.yaml` keeps the same server running at http://localhost:4890, and the prototype at
+http://localhost:4891, also after a restart of WSL, on every device. While it runs, `npm run serve`
+finds the port in use; stop it first with `docker compose down`.
 
 ```sh
-ln -sf ~/code/polaris/attire/scripts/wardrobe.service ~/.config/systemd/user/
-systemctl --user daemon-reload && systemctl --user enable --now wardrobe
+docker compose up -d                       # app only
+docker compose --profile prototype up -d   # app and prototype
 ```
 
 ## Install on Android
