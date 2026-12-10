@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- En el móvil, la barra con el nombre de la app desaparece: cada pantalla empieza por su título y deja más sitio a tus prendas.
 - En el móvil, el **Conjunto al azar** es lo primero del armario, antes de tus prendas.
 - Cada sección tiene su propia dirección, como …/palettes o …/settings: al recargar sigues en la sección, y Atrás y Adelante van de una sección a otra.
 - Una prenda sin foto muestra una imagen de su tipo de prenda en su color, en lugar de un dibujo plano, marcada como **Autogenerada**.

@@ -581,27 +581,6 @@
     background: var(--on-ink);
   }
 
-  /* @component phone-brand
-     @summary The top bar of the phone: the wordmark over a --line rule. From 600px the top bar of nav-bar holds it.
-     @example <div class="phone-brand" style="width: 100%">Attire</div> */
-  .phone-brand {
-    display: flex;
-    align-items: center;
-    min-height: calc(var(--topbar-height) + env(safe-area-inset-top));
-    padding: env(safe-area-inset-top) var(--space-4) 0;
-    border-bottom: 1px solid var(--line);
-    font-size: var(--wordmark);
-    font-weight: var(--weight-strong);
-    letter-spacing: var(--wordmark-track);
-    text-transform: uppercase;
-  }
-
-  @media (min-width: 600px) {
-    .phone-brand {
-      display: none;
-    }
-  }
-
   /* @extends nav-bar */
   /* Below 600px the bottom bar shows the sections as text: no icon, no pill, the current one in
      --text at weight --weight-book. */
@@ -737,7 +716,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-4);
-    padding-top: var(--space-5);
+    /* No top bar above it on a phone, so the header clears the status bar itself. */
+    padding-top: calc(var(--space-5) + env(safe-area-inset-top));
     border-bottom: 0;
   }
 

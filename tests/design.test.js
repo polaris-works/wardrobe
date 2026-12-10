@@ -53,3 +53,10 @@ test('below 600px the random outfit comes before the grid, in the reading order 
   assert.match(css, /\.wardrobe-side \{\s*order: -1;/);
   assert.match(css, /@media \(min-width: 600px\) \{\s*\.pane\.single:not\(\[data-detail\]\) > \.pane-list:has\(> \.wardrobe-side\) \{\s*display: revert-layer;\s*\}\s*\.wardrobe-side \{\s*order: 0;/);
 });
+
+test('no screen has a wordmark bar on a phone, and the header clears the status bar itself (NAV-4)', () => {
+  for (const [name, text] of [['index.html', files.html], ['styles.css', read('styles.css')], ...files.scripts]) {
+    assert.doesNotMatch(text, /phone-brand/, name);
+  }
+  assert.match(read('styles.css'), /\.app-header \{[^}]*padding-top: calc\(var\(--space-5\) \+ env\(safe-area-inset-top\)\);/);
+});

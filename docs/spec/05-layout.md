@@ -29,8 +29,8 @@ Combinations says `combinations.pick`.
   starts with an arrow that lines up with the content edge.
 - **NAV-4** Below 600px the navigation is the bottom bar, `--nav-height` (56px) high, with the
   name of each section as text, no icon and no pill; the current one is in `--text` at
-  `--weight-book`. Above the title row a top bar of `--topbar-height` shows the wordmark
-  (`phone-brand`), and the title row has no rule under it. From 600px it is a top bar of `--topbar-height` above the title
+  `--weight-book`. No bar is above the title row: it is the first thing on the screen, clears
+  the status bar itself (`env(safe-area-inset-top)`) and has no rule under it. From 600px it is a top bar of `--topbar-height` above the title
   row, and from 1024px a sidebar of `--sidebar-width` at the start of the frame (DSV-5).
 - **NAV-5** The top bar spans the frame, over a `--line` rule. From start to end it shows the
   wordmark (`app.name` in capitals), the sections as text with no icon, the current one in
