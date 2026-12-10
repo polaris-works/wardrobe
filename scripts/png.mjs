@@ -1,8 +1,7 @@
-// PNG encoder and decoder for 8-bit RGBA without interlace. No dependencies: node:zlib only.
+// PNG encoder and decoder for 8-bit RGBA, or grey and alpha, without interlace. No dependencies: node:zlib only.
 import { deflateSync, inflateSync } from 'node:zlib';
 
 const SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-const CHANNELS = 4;
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -25,23 +24,6 @@ const chunk = (type, data) => {
   return Buffer.concat([length, body, crc]);
 };
 
-export const encodePng = (size, rgba) => {
-  const header = Buffer.alloc(13);
-  header.writeUInt32BE(size, 0);
-  header.writeUInt32BE(size, 4);
-  header.set([8, 6, 0, 0, 0], 8); // 8 bits, RGBA
-  const raw = Buffer.alloc((size * CHANNELS + 1) * size);
-  for (let y = 0; y < size; y++) {
-    rgba.copy(raw, y * (size * CHANNELS + 1) + 1, y * size * CHANNELS, (y + 1) * size * CHANNELS);
-  }
-  return Buffer.concat([
-    SIGNATURE,
-    chunk('IHDR', header),
-    chunk('IDAT', deflateSync(raw, { level: 9 })),
-    chunk('IEND', Buffer.alloc(0)),
-  ]);
-};
-
 const paeth = (left, up, upLeft) => {
   const estimate = left + up - upLeft;
   const dLeft = Math.abs(estimate - left);
@@ -51,22 +33,61 @@ const paeth = (left, up, upLeft) => {
   return dUp <= dUpLeft ? up : upLeft;
 };
 
+// 8-bit PNG of colour type `colour` from rows of `channels` bytes a pixel. Every row uses the
+// Paeth filter: on the shading maps it deflates to three quarters of the unfiltered size.
+const encode = (size, pixels, colour, channels) => {
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(size, 0);
+  header.writeUInt32BE(size, 4);
+  header.set([8, colour, 0, 0, 0], 8);
+  const stride = size * channels;
+  const raw = Buffer.alloc((stride + 1) * size);
+  for (let y = 0; y < size; y++) {
+    raw[y * (stride + 1)] = 4;
+    for (let x = 0; x < stride; x++) {
+      const at = y * stride + x;
+      const left = x >= channels ? pixels[at - channels] : 0;
+      const up = y > 0 ? pixels[at - stride] : 0;
+      const upLeft = x >= channels && y > 0 ? pixels[at - stride - channels] : 0;
+      raw[y * (stride + 1) + 1 + x] = (pixels[at] - paeth(left, up, upLeft)) & 0xff;
+    }
+  }
+  return Buffer.concat([
+    SIGNATURE,
+    chunk('IHDR', header),
+    chunk('IDAT', deflateSync(raw, { level: 9 })),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+};
+
+export const encodePng = (size, rgba) => encode(size, rgba, 6, 4);
+
+// Grey and alpha (colour type 4) from the R and A channels of square RGBA: half the bytes of RGBA.
+export const encodeGreyPng = (size, rgba) => {
+  const pixels = Buffer.alloc(size * size * 2);
+  for (let n = 0; n < size * size; n++) {
+    pixels[n * 2] = rgba[n * 4];
+    pixels[n * 2 + 1] = rgba[n * 4 + 3];
+  }
+  return encode(size, pixels, 4, 2);
+};
+
 // Each row of the raw data starts with the filter that predicts its bytes from the bytes before.
-const unfilter = (raw, width, height) => {
-  const stride = width * CHANNELS;
-  const rgba = Buffer.alloc(stride * height);
+const unfilter = (raw, width, height, channels) => {
+  const stride = width * channels;
+  const pixels = Buffer.alloc(stride * height);
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
     for (let x = 0; x < stride; x++) {
       const at = y * stride + x;
-      const left = x >= CHANNELS ? rgba[at - CHANNELS] : 0;
-      const up = y > 0 ? rgba[at - stride] : 0;
-      const upLeft = x >= CHANNELS && y > 0 ? rgba[at - stride - CHANNELS] : 0;
+      const left = x >= channels ? pixels[at - channels] : 0;
+      const up = y > 0 ? pixels[at - stride] : 0;
+      const upLeft = x >= channels && y > 0 ? pixels[at - stride - channels] : 0;
       const predicted = [0, left, up, (left + up) >> 1, paeth(left, up, upLeft)][filter];
-      rgba[at] = (raw[y * (stride + 1) + 1 + x] + predicted) & 0xff;
+      pixels[at] = (raw[y * (stride + 1) + 1 + x] + predicted) & 0xff;
     }
   }
-  return rgba;
+  return pixels;
 };
 
 export const decodePng = (png) => {
@@ -82,10 +103,17 @@ export const decodePng = (png) => {
     at += length + 12;
   }
   const [depth, colour, , , interlace] = header.subarray(8);
-  if (depth !== 8 || colour !== 6 || interlace !== 0) throw new Error('only 8-bit RGBA without interlace');
+  if (depth !== 8 || ![4, 6].includes(colour) || interlace !== 0) throw new Error('only 8-bit RGBA or grey and alpha without interlace');
   const width = header.readUInt32BE(0);
   const height = header.readUInt32BE(4);
-  return { width, height, rgba: unfilter(inflateSync(Buffer.concat(data)), width, height) };
+  const pixels = unfilter(inflateSync(Buffer.concat(data)), width, height, colour === 6 ? 4 : 2);
+  if (colour === 6) return { width, height, rgba: pixels };
+  const rgba = Buffer.alloc(width * height * 4);
+  for (let n = 0; n < width * height; n++) {
+    rgba.fill(pixels[n * 2], n * 4, n * 4 + 3);
+    rgba[n * 4 + 3] = pixels[n * 2 + 1];
+  }
+  return { width, height, rgba };
 };
 
 // The least channel of a pixel that counts as the white of the background.

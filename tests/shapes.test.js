@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { boxesOf, shadingOf, SHEET_ORDER } from '../scripts/shapes.mjs';
 import { SHAPES } from '../src/garments.js';
 
@@ -40,4 +41,12 @@ test('shadingOf centres the shading on 50% grey in a square with a margin', () =
   const mean = solid.reduce((a, b) => a + b, 0) / solid.length;
   assert.ok(Math.abs(mean - 127.5) < 1, `mean ${mean}`);
   assert.ok(out.rgba[3] === 0, 'the corner is transparent');
+});
+
+test('icons/shapes has a map for each shape of GAR-14, 320 px, grey', () => {
+  for (const shape of SHAPES) {
+    const png = readFileSync(new URL(`../icons/shapes/${shape}.png`, import.meta.url));
+    assert.equal(png.readUInt32BE(16), 320, shape);
+    assert.equal(png[25], 4, `${shape} is grey and alpha`);
+  }
 });

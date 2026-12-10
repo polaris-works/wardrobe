@@ -1,10 +1,10 @@
 // Cut the placeholder photos of the garment shapes out of one sheet of cutouts (transparent ground),
 // as square shading maps: grey, centred on 50%, so that a fill of any colour under them, with
 // mix-blend-mode: hard-light, keeps that colour and gains the folds and the light of the photo.
-// Usage: node scripts/shapes.mjs <sheet.png> <out-dir> [size]
+// Usage: node scripts/shapes.mjs [sheet.png] [out-dir] [size], by default icons/shapes-source.png icons/shapes 320
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { decodePng, encodePng, resizeRgba } from './png.mjs';
+import { decodePng, encodeGreyPng, resizeRgba } from './png.mjs';
 
 // The shapes of GAR-14 in the order of the sheet: rows left to right, top to bottom.
 export const SHEET_ORDER = ['tshirt', 'shirt', 'jersey', 'trousers', 'shorts', 'skirt', 'jacket', 'coat', 'shoe', 'boot', 'bag', 'cap', 'scarf', 'belt'];
@@ -78,14 +78,14 @@ export const shadingOf = ({ width, rgba }, { x0, y0, x1, y1 }) => {
 };
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const [sheet, dir, size = '320'] = process.argv.slice(2);
+  const [sheet = 'icons/shapes-source.png', dir = 'icons/shapes', size = '320'] = process.argv.slice(2);
   const image = decodePng(readFileSync(sheet));
   const boxes = boxesOf(image);
   if (boxes.length !== SHEET_ORDER.length) throw new Error(`found ${boxes.length} garments, expected ${SHEET_ORDER.length}`);
   mkdirSync(dir, { recursive: true });
   boxes.forEach((box, n) => {
     const resized = resizeRgba(shadingOf(image, box), Number(size));
-    writeFileSync(join(dir, `${SHEET_ORDER[n]}.png`), encodePng(Number(size), resized));
+    writeFileSync(join(dir, `${SHEET_ORDER[n]}.png`), encodeGreyPng(Number(size), resized));
     console.log(SHEET_ORDER[n], `${box.x1 - box.x0}×${box.y1 - box.y0}`);
   });
 }

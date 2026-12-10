@@ -1,13 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { encodePng, decodePng, clearWhite, resizeRgba } from '../scripts/png.mjs';
+import { encodePng, encodeGreyPng, decodePng, clearWhite, resizeRgba } from '../scripts/png.mjs';
 
 const build = (size, pixel) => Buffer.from(Array.from({ length: size * size }, (_, n) => pixel(n)).flat());
 
 test('decodePng gives back the pixels that encodePng wrote', () => {
   const rgba = build(3, (n) => [n * 20, 255 - n * 20, n, n % 2 ? 255 : 128]);
   assert.deepEqual(decodePng(encodePng(3, rgba)), { width: 3, height: 3, rgba });
+});
+
+test('decodePng gives back the grey and alpha that encodeGreyPng wrote', () => {
+  const rgba = build(3, (n) => [n * 20, n * 20, n * 20, n % 2 ? 255 : 0]);
+  assert.deepEqual(decodePng(encodeGreyPng(3, rgba)), { width: 3, height: 3, rgba });
 });
 
 test('decodePng reads the filters of a PNG from another encoder', () => {
