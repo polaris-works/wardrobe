@@ -795,6 +795,33 @@
     stroke-width: 0.75;
   }
 
+  /* The photo of the shape, in the colour of the garment: a fill of currentColor cut to the photo,
+     with the grey shading map of the photo over it in hard-light (50% grey leaves the colour as it is),
+     and a hairline of --muted around it so that a white garment stands off the white ground. */
+  .garment-picture > .garment-shape-photo {
+    position: relative;
+    width: 88%;
+    aspect-ratio: 1;
+    filter: drop-shadow(0 0 0.5px var(--muted));
+  }
+
+  .garment-shape-photo::before,
+  .garment-shape-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .garment-shape-photo::before {
+    background: currentColor;
+    mask: var(--shape) center / contain no-repeat;
+  }
+
+  .garment-shape-photo::after {
+    background: var(--shape) center / contain no-repeat;
+    mix-blend-mode: hard-light;
+  }
+
   /* The line scales with the drawing: the detail draws it about 4 times larger than a card. */
   .garment-picture.hero > .garment-shape {
     stroke-width: 0.25;
