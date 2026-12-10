@@ -8,6 +8,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 - En un ordenador con ratón, los botones y las filas son más compactos, y una prenda o un ajuste se resalta bajo el puntero. Con una pantalla táctil mantienen su tamaño.
 - En un ordenador, las teclas **1** a **4** abren una sección y **N** añade una prenda en tu armario. Arrastrar con el ratón ya no cambia de sección; con el dedo sí.
 - En un ordenador, el armario usa todo el ancho, y cada prenda dice lo que le falta: enlace, precio, talla o medidas.
+- En un ordenador con ratón, las opciones de Ajustes se ven en su fila y se abren donde haces clic, y el título de cada pantalla es más grande.
 
 ## 0.3.0 - 2026-12-07
 

@@ -55,6 +55,8 @@
   @media (min-width: 1024px) {
     :root {
       --rail-width: calc(var(--frame-side) + var(--sidebar-width));
+      /* The title steps up one size over 600–1023 (DSV-5). */
+      --screen-title: 2.5rem;
       /* The least card of the free grid (WAR-1). */
       --card-min: 136px;
     }
@@ -63,6 +65,8 @@
   /* The column of Settings from 840px (SET-2). */
   :root {
     --settings-max: 1040px;
+    /* The least width of an inline select of Settings, fine pointer from 1024px (SET-1). */
+    --settings-select-min: 14rem;
   }
 
   /* A fine pointer gets the desktop targets at any width; a coarse one keeps 48/56, also at 1440 (DSV-7). */
@@ -2180,6 +2184,34 @@
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+  }
+}
+
+@layer screens {
+  /* rows: under a fine pointer from 1024px, a select of Settings shows inline at the end of its row,
+     in place of the value and the chevron, so a click opens it where the pointer is (SET-*). */
+  @media (min-width: 1024px) {
+    [data-pointer="fine"] .settings .settings-row > .select {
+      position: static;
+      width: auto;
+      min-width: var(--settings-select-min);
+      height: auto;
+      margin-inline-start: auto;
+      opacity: 1;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:has(> .select) > .settings-row-value,
+    [data-pointer="fine"] .settings .settings-row:has(> .select) > .chevron {
+      display: none;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:has(> .select:focus-visible) {
+      outline: 0;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:has(> .select):hover {
+      background: none;
     }
   }
 }

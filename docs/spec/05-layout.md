@@ -76,7 +76,9 @@ Combinations says `combinations.pick`.
   settings rows, as in pwa-shopping-list: **Backup** (**Export**, **Import**, **Delete all data**), **Preferences**
   (**Language**, **Theme**, **Wardrobe cards** of WAR-11), **Modules** (MOD-1), **Palette families** (SET-5), **Matching** (SET-4), **App** (INS-2) and **Help** (ONB-3),
   then the version lines (VER-4). **Export** shows `garments.count` with the count of garments. A row of Preferences with a select shows its current value and a chevron, and
-  a tap on it opens the native picker of its select. A row that opens something ends with a
+  a tap on it opens the native picker of its select. From 1024px under a fine pointer (DSV-7) the
+  select shows at the end of the row, at least 14rem wide, in place of the value and the chevron,
+  and holds the focus ring; a click opens it where the pointer is. A row that opens something ends with a
   chevron.
 - **SET-2** **Account** (`settings.accountHint`), **Backup**, **Preferences**, **Modules**
   (`settings.modulesHint`), **Palette families** (`settings.familiesHint`) and **Matching**
