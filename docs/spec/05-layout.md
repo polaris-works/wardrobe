@@ -77,6 +77,9 @@ Combinations says `combinations.pick`.
   are `inert`, and Tab and Shift+Tab wrap among its controls (`trapStep`). Its close gives the focus
   back to the control that opened it while that control is on the page, else to the title of the
   view (`returnTarget`).
+- **NAV-13** The first element of the body is **Skip to content** (`nav.skip`), a link to
+  `main#main` (`tabindex="-1"`) out of sight until it has the focus, then at the top start over the
+  header. It is the first stop of Tab.
 
 ## Modules
 
@@ -130,6 +133,8 @@ Combinations says `combinations.pick`.
   while the family is on. The switch of the last family that is on is disabled (FAM-5). A switch
   stores the families that are off and moves the family in use (FAM-6), closes an open
   combination and builds the screen again.
+- **SET-6** A row with no room for its value puts the value and its chevron on a line under the
+  label, so no view is wider than the screen at 320px, in any language.
 ## Walkthrough
 
 - **ONB-1** The walkthrough shows at the start of a new install only: no `wardrobe.onboarded`

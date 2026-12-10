@@ -4,6 +4,9 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- En un móvil estrecho ninguna pantalla se corta por el lado, y un ajuste pone su valor bajo su nombre cuando no hay sitio.
+- Con teclado, el primer Tab muestra **Saltar al contenido**, que salta el menú y va a la pantalla.
+- En el formulario de una prenda, **Tipo de prenda** y **Temporada** muestran su nombre encima, y un nombre vacío muestra su aviso bajo el campo.
 - Al borrar una prenda, **Deshacer** se queda hasta que cierras el mensaje con su aspa, así tienes todo el tiempo que necesitas.
 - En el móvil, la barra con el nombre de la app desaparece: cada pantalla empieza por su título y deja más sitio a tus prendas.
 - En el móvil, el **Conjunto al azar** es lo primero del armario, antes de tus prendas.

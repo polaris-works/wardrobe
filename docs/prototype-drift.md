@@ -18,30 +18,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 
 ## Entries
 
-## Settings · rows — the value wraps under the label at 320px
-
-- **Direction:** → unbuilt
-- **Prototype:** 2ab66f4, `prototype/css/styles.css:156`
-- **Live:** `styles.css`
-- **What changed:** No view is wider than the screen at 320px: a Settings row puts its value under the label when there is no room (UX VIS-4, LAY-7). Port: Task 7.
-- **Also needs:** rule in `docs/spec/05-layout.md`
-
-## All pages · body — Skip to content link
-
-- **Direction:** → unbuilt
-- **Prototype:** 2ab66f4, `prototype/wardrobe.html:13`
-- **Live:** `index.html`, `styles.css`
-- **What changed:** First element of the body, hidden until focused, goes to `main#main` (UX NAV-13). Port: Task 7.
-- **Also needs:** `nav.skip` in every catalog; `tests/markup.test.js`
-
-## Wardrobe · garment sheet — labelled Type and Season, inline name error
-
-- **Direction:** → unbuilt
-- **Prototype:** 2ab66f4, `prototype/wardrobe--garment.html:723`
-- **Live:** `index.html`, `src/ui/wardrobe.js`
-- **What changed:** The two selects use the `.field` label pattern; an empty name shows its error under the field, not in a toast (UX FORM-2, FORM-3). Port: Task 7.
-- **Also needs:** `aria-invalid`/`aria-describedby`; labels in every catalog; `tests/markup.test.js`
-
 ## Settings · Preferences — Keyboard shortcuts switch
 
 - **Direction:** → unbuilt

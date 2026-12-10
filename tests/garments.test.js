@@ -63,9 +63,9 @@ test('a garment without an id gets a fresh one', () => {
 test('each field is checked, and an error keeps the same state (GAR-3)', () => {
   const state = emptyGarments();
   const cases = [
-    [{ ...shirt, name: '  ' }, { key: 'error.nameRequired' }],
-    [{ ...shirt, name: undefined }, { key: 'error.nameRequired' }],
-    [{ ...shirt, name: 'a'.repeat(MAX_NAME + 1) }, { key: 'error.nameTooLong', params: { max: MAX_NAME } }],
+    [{ ...shirt, name: '  ' }, { key: 'error.nameRequired', field: 'name' }],
+    [{ ...shirt, name: undefined }, { key: 'error.nameRequired', field: 'name' }],
+    [{ ...shirt, name: 'a'.repeat(MAX_NAME + 1) }, { key: 'error.nameTooLong', params: { max: MAX_NAME }, field: 'name' }],
     [{ ...shirt, slot: 'hat' }, { key: 'error.slotInvalid' }],
     [{ ...shirt, season: 'spring' }, { key: 'error.seasonInvalid' }],
     [{ ...shirt, color: null }, { key: 'error.colorInvalid' }],

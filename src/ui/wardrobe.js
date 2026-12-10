@@ -236,6 +236,7 @@ const fillForm = (garment, fill = null) => {
   clearColorText();
   $('garment-sheet-title').textContent = t(id ? 'wardrobe.editTitle' : 'wardrobe.new');
   $('garment-name').value = base?.name ?? '';
+  fieldError();
   $('garment-brand').value = garment?.brand ?? '';
   $('garment-reference').value = garment?.reference ?? '';
   hideBrands();
@@ -250,7 +251,7 @@ const fillForm = (garment, fill = null) => {
   options($('garment-season'), SEASONS, 'season', base?.season ?? 'all');
   // Kept in the hidden select while the rule is off, so that a save keeps the stored level (GAR-15).
   options($('garment-formality'), FORMALITIES.map((level) => level || 'unknown'), 'formality', garment?.formality || 'unknown');
-  $('garment-formality').hidden = !matching.formality;
+  $('garment-formality').closest('.field').hidden = !matching.formality;
   showColor();
   $('garment-buy-date').value = garment ? garment.buy_date : today();
   $('garment-buy-date').max = today();
@@ -305,6 +306,15 @@ const openPane = (id, order = sortGarments(state.garments).map((garment) => garm
   if (id === null) $('garment-name').focus();
 };
 
+// An error that names a field shows under it, with aria-invalid; null clears it (UX FORM-2).
+const fieldError = (error = null) => {
+  const input = $('garment-name');
+  $('garment-name-error').hidden = !error;
+  $('garment-name-error').textContent = error ? textOf(error) : '';
+  if (error) input.setAttribute('aria-invalid', 'true');
+  else input.removeAttribute('aria-invalid');
+};
+
 // Saves the form, the edit of a garment or a new one, and closes nothing. In the editor a garment
 // that a sync deleted under a draft is added again with its id (WAR-13). False keeps the error.
 const saveForm = () => {
@@ -312,6 +322,12 @@ const saveForm = () => {
   const id = ui.editing;
   const savedId = id ?? crypto.randomUUID();
   const result = id !== null && (!ui.pane || findGarment(state, id)) ? editGarment(state, id, fields) : addGarment(state, fields, savedId);
+  // Only the name has a line of its own; any other error is a toast.
+  if (result.error?.field === 'name') {
+    fieldError(result.error);
+    $('garment-name').focus();
+    return false;
+  }
   if (result.error) return apply(result);
   // The render of the save fills the editor again from the saved garment.
   if (ui.pane) {
@@ -627,6 +643,7 @@ export const bind = () => {
     ui.draftColor = nearestColor(hex);
     showColor();
   });
+  $('garment-name').addEventListener('input', () => fieldError());
   $('garment-brand').addEventListener('input', showBrands);
   $('garment-brand').addEventListener('keydown', (event) => { if (event.key === 'Escape' && !$('garment-brands').hidden) { event.stopPropagation(); hideBrands(); } });
   $('garment-brand').addEventListener('blur', (event) => { if (!$('garment-brands').contains(event.relatedTarget)) hideBrands(); });

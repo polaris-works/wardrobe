@@ -4,6 +4,9 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- On a narrow phone no screen is cut at the side, and a setting puts its value under its name when there is no room.
+- With a keyboard, the first Tab shows **Skip to content**, which goes past the menu to the screen.
+- In the garment form, **Type of garment** and **Season** show their name above them, and a missing name shows its message under the field.
 - After you delete a garment, **Undo** stays until you close the message with its close sign, so you have all the time you need.
 - On a phone, the bar with the app name is gone: each screen starts with its title and leaves more room for your garments.
 - On a phone, the **Random outfit** is the first thing in your wardrobe, before your garments.

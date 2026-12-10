@@ -50,8 +50,8 @@ const checkPrice = (price) => {
 // The clean fields, or an error message.
 const checkFields = ({ name, slot, season, color, brand = '', reference = '', link = '', images = [], size, fit, measures, buy_date = '', price, formality = '' } = {}) => {
   const clean = String(name ?? '').trim();
-  if (!clean) return { error: { key: 'error.nameRequired' } };
-  if (clean.length > MAX_NAME) return { error: { key: 'error.nameTooLong', params: { max: MAX_NAME } } };
+  if (!clean) return { error: { key: 'error.nameRequired', field: 'name' } };
+  if (clean.length > MAX_NAME) return { error: { key: 'error.nameTooLong', params: { max: MAX_NAME }, field: 'name' } };
   if (!SLOTS.includes(slot)) return { error: { key: 'error.slotInvalid' } };
   if (!SEASONS.includes(season)) return { error: { key: 'error.seasonInvalid' } };
   if (!Number.isInteger(color) || color < 0 || color >= COLORS.length) return { error: { key: 'error.colorInvalid' } };

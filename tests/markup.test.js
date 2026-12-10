@@ -116,7 +116,7 @@ test('Settings has the Account group: the email and the last sync, and Log out, 
 });
 
 test('the offline note is the first child of main, a hidden status with the offline icon (SYNC-11)', () => {
-  assert.match(body, /<main>\s*<p id="sync-offline" class="sync-note" role="status" hidden><svg class="icon small" aria-hidden="true"><use href="icons.svg#offline"\/><\/svg><span data-i18n="sync.offline"><\/span><\/p>/);
+  assert.match(body, /<main id="main" tabindex="-1">\s*<p id="sync-offline" class="sync-note" role="status" hidden><svg class="icon small" aria-hidden="true"><use href="icons.svg#offline"\/><\/svg><span data-i18n="sync.offline"><\/span><\/p>/);
 });
 
 test('Backup ends with Delete all data, a danger row with a chevron (SET-3)', () => {
@@ -138,4 +138,23 @@ test('the garment detail holds Back, the media, the info, the actions and the ou
   assert.ok(order.every((at) => at > 0), String(order));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(detail, /id="garment-back"[^>]*>.*data-i18n="nav.wardrobe"/);
+});
+
+test('the first element of the body is the skip link to main (UX NAV-13)', () => {
+  assert.match(body, /^<body>\s*<a class="skip-link" href="#main" data-i18n="nav.skip"><\/a>/);
+  assert.match(body, /<main id="main" tabindex="-1">/);
+});
+
+test('every select of the garment form sits in a labelled field (UX FORM-3)', () => {
+  const [form = ''] = body.match(/<form id="garment-form"[\s\S]*?<\/form>/) ?? [];
+  const selects = [...form.matchAll(/<select id="([^"]+)"/g)];
+  assert.ok(selects.length > 0);
+  for (const [, id] of selects) {
+    assert.match(form, new RegExp(`<label class="field"( hidden)?><select id="${id}"[^>]*></select><span class="field-label" data-i18n="[^"]+"></span></label>`), id);
+  }
+});
+
+test('the name field names its error line (UX FORM-2)', () => {
+  assert.match(body, /<input id="garment-name"[^>]*aria-describedby="garment-name-error"/);
+  assert.match(body, /<p id="garment-name-error" class="input-help danger" hidden><\/p>/);
 });

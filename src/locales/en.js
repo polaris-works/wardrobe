@@ -3,6 +3,7 @@ export default {
   'app.description': 'Load my clothes and generate outfits',
   'app.name': 'Attire',
   'nav.label': 'Sections',
+  'nav.skip': 'Skip to content',
   'nav.wardrobe': 'Wardrobe',
   'nav.combinations': 'Palettes',
   'nav.fill': 'Fill',

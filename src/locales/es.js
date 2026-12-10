@@ -3,6 +3,7 @@ export default {
   'app.description': 'Carga mi ropa y genera conjuntos',
   'app.name': 'Attire',
   'nav.label': 'Secciones',
+  'nav.skip': 'Saltar al contenido',
   'nav.wardrobe': 'Armario',
   'nav.combinations': 'Paletas',
   'nav.fill': 'Rellenar',
