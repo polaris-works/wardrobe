@@ -19,10 +19,11 @@ Combinations says `combinations.pick`.
 - **NAV-1** The sections are `wardrobe`, `fill`, `combinations` and `settings`, in the order of
   `SECTIONS`. The navigation shows one item for each section that is on (MOD-1). The current one
   has `aria-current="page"`, and its title is the title of the header.
-- **NAV-2** A horizontal slide of at least 60 px that starts in the header or the content, out of
-  a row and of a field, goes to the next section (slide left) or the previous one (slide right).
-  It stops at the first and the last section. The content comes in from its side.
-- **NAV-3** Where a detail shows alone (`detailAlone`: a garment or a combination below 840px), a slide to the right of NAV-2 closes it and shows its list again, which comes in
+- **NAV-2** A horizontal slide of a touch or a pen (`slides`) of at least 60 px that starts in the
+  header or the content, out of a row and of a field, goes to the next section (slide left) or the
+  previous one (slide right). A mouse drag selects and changes no section. It stops at the first
+  and the last section. Below 1024px the content comes in from its side; from 1024px it shows in place.
+- **NAV-3** Where a detail shows alone (`detailAlone`: a garment or a combination below 840px), a slide to the right of NAV-2, of a touch or a pen, closes it and shows its list again, which comes in
   from the left. A slide to the left still goes to the next section. A slide that starts on the image slider
   (WAR-4) moves the slider only. The **Back** of a detail
   starts with an arrow that lines up with the content edge.
@@ -53,6 +54,10 @@ Combinations says `combinations.pick`.
   with the count of rows of FIL-1, and none with no row. Settings: the email of
   the account with a session, else `nav.local`. With no garment, Wardrobe and Palettes show no
   summary.
+- **NAV-9** Out of a field (`input`, `textarea`, `select`, `[contenteditable]`), with no Ctrl, Alt
+  or Meta held and with no sheet or dialog open, the keys `1` to `4` open the section at that place
+  of the navigation (none past its end), and `N` in Wardrobe opens the add of a garment
+  (`keyAction`). Esc keeps its role.
 
 ## Modules
 

@@ -44,3 +44,18 @@ export const historyStep = (detailOpen, hasEntry) => {
   if (!detailOpen && hasEntry) return 'back';
   return null;
 };
+
+// Whether a pointer slides between the sections (NAV-2): a touch or a pen; a mouse drag selects.
+export const slides = (pointerType) => pointerType === 'touch' || pointerType === 'pen';
+
+// What a key does outside a field and with no modifier (NAV-9): `1` to `4` open the section at that
+// place of `sections`, `N` opens the add of Wardrobe. Null for any other key.
+export const keyAction = ({ key, ctrl, alt, meta, inField }, { sections, view }) => {
+  if (ctrl || alt || meta || inField) return null;
+  if (/^[1-4]$/.test(key)) {
+    const target = sections[Number(key) - 1];
+    return target ? { view: target } : null;
+  }
+  if ((key === 'n' || key === 'N') && view === 'wardrobe') return { add: true };
+  return null;
+};

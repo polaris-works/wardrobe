@@ -1,4 +1,4 @@
-import { direction, slideTo, slideBack, historyStep, detailAlone } from '#sections';
+import { direction, slideTo, slideBack, historyStep, detailAlone, slides } from '#sections';
 import { visibleSections } from '#modules';
 import { ui, off, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
@@ -66,11 +66,12 @@ export const bind = () => {
   document.querySelectorAll('.nav-item').forEach((button) => {
     button.addEventListener('click', () => setView(button.dataset.view));
   });
-  // A horizontal slide changes the section (NAV-2). A text field keeps its drag for the selection,
-// and the image slider for its own swipe.
+  // A horizontal slide of a touch or a pen changes the section (NAV-2); a mouse drag selects. A text
+  // field keeps its drag for the selection, and the image slider for its own swipe.
   let sectionSlide = null;
   document.addEventListener('pointerdown', (event) => {
     sectionSlide = null;
+    if (!slides(event.pointerType)) return;
     if (!event.isPrimary || event.button !== 0 || ui.sheetOpen || ui.onboarding !== null) return;
     if (!event.target.closest('.app-header, main') || event.target.closest('input, textarea, select, .image-slider-track')) return;
     sectionSlide = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };

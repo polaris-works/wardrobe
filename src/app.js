@@ -1,6 +1,8 @@
-import { $, ui, state, storage, t, family, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
-import { bind as bindNav, renderNav, syncHistory } from '#ui/nav';
-import { bind as bindWardrobe, renderWardrobe, closeGarmentSheet } from '#ui/wardrobe';
+import { $, ui, off, state, storage, t, family, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
+import { bind as bindNav, renderNav, syncHistory, setView } from '#ui/nav';
+import { bind as bindWardrobe, renderWardrobe, closeGarmentSheet, openNewGarment } from '#ui/wardrobe';
+import { keyAction } from '#sections';
+import { visibleSections } from '#modules';
 import { bind as bindCombinations, renderCombinations } from '#ui/combinations';
 import { renderFill, fillNow } from '#ui/fill';
 import { bind as bindSettings, applyLanguage, renderSettings } from '#ui/settings';
@@ -97,7 +99,20 @@ document.addEventListener('keydown', (event) => {
     else if (event.key === 'ArrowLeft') turnOnboarding(-1);
     return;
   }
-  if (event.key !== 'Escape') return;
+  if (event.key !== 'Escape') {
+    // The section keys (NAV-9) act on the app only: not over a sheet or a dialog, not in a field.
+    if (ui.sheetOpen || isWhatsNewOpen()) return;
+    const inField = Boolean(event.target.closest?.('input, textarea, select, [contenteditable]'));
+    const action = keyAction(
+      { key: event.key, ctrl: event.ctrlKey, alt: event.altKey, meta: event.metaKey, inField },
+      { sections: visibleSections(off), view: ui.view },
+    );
+    if (!action) return;
+    event.preventDefault();
+    if (action.view) setView(action.view);
+    else openNewGarment();
+    return;
+  }
   if (isWhatsNewOpen()) {
     closeWhatsNew();
     return;

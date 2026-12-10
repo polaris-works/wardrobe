@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone } from '#sections';
+import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone, slides, keyAction } from '#sections';
 
 // A longer list than the template's, so that a slide has a middle section to pass.
 const FIVE = ['a', 'b', 'c', 'd', 'settings'];
@@ -122,4 +122,33 @@ test('from 840px a slide right does not close a garment detail, which stands bes
 test('the random panel is no detail, so it pushes no history entry (NAV-7)', () => {
   const open = { garment: false, combination: false };
   assert.equal(historyStep(open.garment || open.combination, false), null);
+});
+
+test('slides is true for a touch or a pen and false for a mouse (NAV-2)', () => {
+  assert.equal(slides('touch'), true);
+  assert.equal(slides('pen'), true);
+  assert.equal(slides('mouse'), false);
+});
+
+test('keyAction maps 1 to 4 to the section at that place (NAV-9)', () => {
+  assert.deepEqual(keyAction({ key: '2' }, { sections: SECTIONS, view: 'wardrobe' }), { view: 'fill' });
+  assert.deepEqual(keyAction({ key: '1' }, { sections: SECTIONS, view: 'fill' }), { view: 'wardrobe' });
+  assert.equal(keyAction({ key: '4' }, { sections: ['wardrobe', 'settings'], view: 'wardrobe' }), null);
+});
+
+test('keyAction maps N to the add of Wardrobe only in Wardrobe (NAV-9)', () => {
+  assert.deepEqual(keyAction({ key: 'n' }, { sections: SECTIONS, view: 'wardrobe' }), { add: true });
+  assert.deepEqual(keyAction({ key: 'N' }, { sections: SECTIONS, view: 'wardrobe' }), { add: true });
+  assert.equal(keyAction({ key: 'n' }, { sections: SECTIONS, view: 'fill' }), null);
+});
+
+test('keyAction ignores a key in a field, with a modifier, or with no action (NAV-9)', () => {
+  const where = { sections: SECTIONS, view: 'wardrobe' };
+  assert.equal(keyAction({ key: '1', inField: true }, where), null);
+  assert.equal(keyAction({ key: '1', ctrl: true }, where), null);
+  assert.equal(keyAction({ key: '1', alt: true }, where), null);
+  assert.equal(keyAction({ key: 'n', meta: true }, where), null);
+  assert.equal(keyAction({ key: '5' }, where), null);
+  assert.equal(keyAction({ key: '0' }, where), null);
+  assert.equal(keyAction({ key: 'x' }, where), null);
 });

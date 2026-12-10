@@ -99,6 +99,14 @@
       padding-right: calc(var(--frame-side) + env(safe-area-inset-right));
     }
   }
+
+  /* From 1024px a section opens in place, with no entry from its side (NAV-2). */
+  @media (min-width: 1024px) {
+    main.enter-next > *,
+    main.enter-previous > * {
+      animation: none;
+    }
+  }
 }
 
 @layer components {
