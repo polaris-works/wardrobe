@@ -277,15 +277,10 @@ const hostForm = (where) => {
   const pane = where === 'pane';
   form.classList.toggle('sheet', !pane);
   form.classList.toggle('garment-editor', pane);
-  if (pane) {
-    form.removeAttribute('role');
-    form.removeAttribute('aria-modal');
-    $('garment-actions').after(form);
-  } else {
-    form.setAttribute('role', 'dialog');
-    form.setAttribute('aria-modal', 'true');
-    $('garment-sheet').append(form);
-  }
+  // The pane hides the head and its h2, so a part title ranks under the page h1.
+  form.querySelectorAll('.sheet-title.part').forEach((title) => title.setAttribute('aria-level', pane ? '2' : '3'));
+  if (pane) $('garment-actions').after(form);
+  else $('garment-sheet').append(form);
 };
 
 const openSheet = (id = null, fill = null) => {

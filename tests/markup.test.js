@@ -38,7 +38,9 @@ test('the markup has no text of its own', () => {
 test('the garment sheet has a veil, a dialog, a name field with the maximum length and the colour pick', () => {
   const [layer = ''] = body.match(/<div id="garment-sheet" class="sheet-layer"[\s\S]*?<\/form>\s*<\/div>/) ?? [];
   assert.match(layer, /<div id="garment-veil" class="sheet-veil">/);
-  assert.match(layer, /<form id="garment-form" class="sheet" role="dialog"/);
+  // The dialog role sits on the layer: a form may not take it (axe aria-allowed-role).
+  assert.match(body, /<div id="garment-sheet" class="sheet-layer" role="dialog" aria-modal="true" aria-labelledby="garment-sheet-title" hidden>/);
+  assert.match(layer, /<form id="garment-form" class="sheet" autocomplete="off">/);
   assert.match(layer, /<input id="garment-name"[^>]*maxlength="60"/);
   assert.match(layer, /<input id="garment-color-input"[^>]*type="color"/);
   assert.match(layer, /<div id="garment-swatches" class="swatch-grid">/);
