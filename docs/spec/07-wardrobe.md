@@ -298,7 +298,8 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   filter, matching choice and family. The picture is the main image (GAR-7), contained on `--photo-ground`; a garment with no
   image, or whose image fails to load, shows the photo of its shape (GAR-14) on the same ground,
   in its colour: a fill of the colour cut to the photo, with the photo over it in `hard-light`,
-  88% of the box wide, with a `--muted` hairline; with **Colour** of WAR-11
+  88% of the box wide, with a `--muted` hairline, and a pill `wardrobe.autoPicture` in its
+  bottom-left corner, so the photo is not taken for one of the garment; with **Colour** of WAR-11
   every card shows a field of its colour. In a card and in a look the
   picture is hidden from a screen reader, since the name and the colour stand beside it as text;
   the picture of the detail has the alt text of the name, or as a drawing `role="img"` and the label

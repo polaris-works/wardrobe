@@ -43,7 +43,7 @@ export const picture = (garment, variant, url = mainImage(garment), { shape = tr
       const photo = el('span', { className: 'garment-shape-photo' });
       photo.style.color = color.hex;
       photo.style.setProperty('--shape', `url("${shapePhoto(shapeOf(garment))}")`);
-      box.replaceChildren(photo);
+      box.replaceChildren(photo, el('span', { className: 'garment-picture-tag', textContent: t('wardrobe.autoPicture') }));
     } else {
       box.replaceChildren();
       box.style.background = color.hex;

@@ -31,6 +31,7 @@ export default {
   'settings.cards': 'Wardrobe cards',
   'wardrobe.cardsPhotos': 'Photos',
   'wardrobe.cardsColor': 'Colour',
+  'wardrobe.autoPicture': 'Auto-generated',
   'wardrobe.summary': '{garments}, {photos} with a photo · {outfits} of {total} {family} combinations',
   'wardrobe.noRandom': 'Your garments make no outfit yet.',
   'wardrobe.brand': 'Brand',

@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-- A garment with no photo shows a picture of its kind of garment in its colour, instead of a flat drawing.
+- A garment with no photo shows a picture of its kind of garment in its colour, instead of a flat drawing, marked **Auto-generated**.
 
 ## 0.3.0 - 2026-12-07
 

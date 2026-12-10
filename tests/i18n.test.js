@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { CATALOGS, FALLBACK, LANGUAGES, LANGUAGE_NAMES, intlTag, resolveLanguage, translator } from '#i18n';
 
 const fake = {
@@ -112,6 +112,13 @@ test('the Spanish catalog has each message key of the pure modules', () => {
     assert.ok(keys.length > 0, file);
     for (const key of keys) assert.ok(Object.hasOwn(CATALOGS.es, key), `${file} ${key}`);
   }
+});
+
+test('the Spanish catalog has each literal key that src/ui passes to t', () => {
+  const dir = new URL('../src/ui/', import.meta.url);
+  const keys = readdirSync(dir).flatMap((file) => [...readFileSync(new URL(file, dir), 'utf8').matchAll(/\bt\('([\w.]+)'/g)].map(([, key]) => key));
+  assert.ok(keys.length > 0);
+  assert.deepEqual([...new Set(keys)].filter((key) => !Object.hasOwn(CATALOGS.es, key)), []);
 });
 
 test('intlTag gives the code of each language that has no regional tag', () => {

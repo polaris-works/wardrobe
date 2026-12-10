@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-- **Shape photos** (GAR-14, WAR-1): a garment with no image, or whose image fails to load, shows a photo of its shape tinted with its colour in place of the flat SVG drawing. `npm run shapes` cuts `icons/shapes-source.png` into 14 grey-and-alpha shading maps of 320×320 in `icons/shapes/` (`encodeGreyPng` in `scripts/png.mjs`, every row Paeth-filtered, 699,514 bytes in all). `.garment-shape-photo` masks `currentColor` with the map and lays the map over it in `hard-light`; its URL resolves against `document.baseURI`, since the app is served under `/wardrobe/`. The 14 `shape-*` symbols of `icons.svg` are gone. `sw.js` precaches the maps, `CACHE` `wardrobe-shell-v11`.
+- **Shape photos** (GAR-14, WAR-1): a garment with no image, or whose image fails to load, shows a photo of its shape tinted with its colour in place of the flat SVG drawing. `npm run shapes` cuts `icons/shapes-source.png` into 14 grey-and-alpha shading maps of 320×320 in `icons/shapes/` (`encodeGreyPng` in `scripts/png.mjs`, every row Paeth-filtered, 699,514 bytes in all). `.garment-shape-photo` masks `currentColor` with the map and lays the map over it in `hard-light`; its URL resolves against `document.baseURI`, since the app is served under `/wardrobe/`. The 14 `shape-*` symbols of `icons.svg` are gone. `sw.js` precaches the maps, `CACHE` `wardrobe-shell-v11`. A `.garment-picture-tag` pill, `wardrobe.autoPicture`, marks each shape photo as auto-generated.
 
 ## 0.3.0 - 2026-12-07
 
