@@ -25,13 +25,13 @@ garment gets the measure names of the garments of its slot.
 ## Develop
 
 ```sh
-npm run serve   # http://localhost:8081
+npm run serve   # http://localhost:4890
 npm test
 npm run ds      # copy the design system again from ../pwa-design-system
 ```
 
 The user service `scripts/wardrobe.service` keeps the same server running at
-http://localhost:8081, also after a restart of WSL. While it runs, `npm run serve` finds the port
+http://localhost:4890, also after a restart of WSL. While it runs, `npm run serve` finds the port
 in use; stop the service first with `systemctl --user stop wardrobe`.
 
 ```sh

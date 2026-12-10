@@ -1,16 +1,16 @@
 # The dev server of Attire as a systemd user service, so the app is always at
-# http://localhost:8081 without anyone typing `npm run serve`.
+# http://localhost:4890 without anyone typing `npm run serve`.
 #
 # Install:  ln -sf ~/code/polaris/attire/scripts/wardrobe.service ~/.config/systemd/user/
 #           systemctl --user daemon-reload && systemctl --user enable --now wardrobe
 # Linger must be on (`loginctl show-user $USER -p Linger`) for it to start with WSL.
 [Unit]
-Description=Attire dev server (http://localhost:8081)
+Description=Attire dev server (http://localhost:4890)
 
 [Service]
 WorkingDirectory=%h/code/polaris/attire
 # The same server as `npm run serve`, without npm in between.
-ExecStart=/usr/bin/python3 -m http.server 8081
+ExecStart=/usr/bin/python3 -m http.server 4890
 Restart=on-failure
 RestartSec=5
 

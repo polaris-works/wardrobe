@@ -4,7 +4,7 @@ Static HTML design of the app, to iterate on the design without the app, its dat
 One page per screen: `wardrobe.html`, `wardrobe--garment.html`, `fill.html`, `palettes.html`, `settings.html`.
 
 ```bash
-npm run prototype     # http://localhost:5340/ — live reload on every save; a port as argument to change it
+npm run prototype     # http://localhost:4891/ — live reload on every save; a port as argument to change it
 ```
 
 - `css/styles.css` is the design source of `../styles.css`. Change the design here first, then port it rule for rule.

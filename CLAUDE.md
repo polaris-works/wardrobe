@@ -7,7 +7,7 @@ ES modules, no build step and no dependencies, scaffolded from `pwa-template`.
 
 ```sh
 npm test                           # unit tests (node --test)
-npm run serve                      # http://localhost:8081
+npm run serve                      # http://localhost:4890
 npm run icons                      # write the PNG icons again from icons/source.png
 npm run init -- <slug> "<Name>"    # turn a copy into a new app (once)
 npm run release                    # bump, commit and tag vX.Y.Z; git push --follow-tags deploys
@@ -28,7 +28,7 @@ WORKFLOW, AUTONOMY, ARCHITECTURE, RELEVANT-FILES.
 
 ## Prototype first
 
-`prototype/` (`npm run prototype`, http://localhost:5340/) is the design source of every screen. A visible UI
+`prototype/` (`npm run prototype`, http://localhost:4891/) is the design source of every screen. A visible UI
 change is designed there first, approved by the user on its screenshot, recorded in `docs/prototype-drift.md`,
 and only then ported to `styles.css`, `index.html` and `src/ui/`. The port deletes its drift entry in the same
 commit. A change that no one sees (ARIA, roles, focus order) skips the prototype. See `prototype/README.md`.

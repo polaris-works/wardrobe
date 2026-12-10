@@ -1,5 +1,5 @@
 // Static server with live reload for the prototype pages.
-// Usage: npm run prototype   (node prototype/serve.mjs [port], default 5340).
+// Usage: npm run prototype   (node prototype/serve.mjs [port], default 4891).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { watch } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('.', import.meta.url));
 // The design system, the icons and the fonts live once, in the app: a path the prototype lacks is looked up there.
 const app = fileURLToPath(new URL('../', import.meta.url));
-const port = Number(process.argv[2] ?? 5340);
+const port = Number(process.argv[2] ?? 4891);
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
 const reloadSnippet = `<script>new EventSource('/__reload').onmessage=()=>location.reload()</script>`;
 const clients = new Set();
