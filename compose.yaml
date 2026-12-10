@@ -6,8 +6,8 @@ name: attire
 
 services:
   app:
-    image: python:3-alpine
-    command: ["python", "-m", "http.server", "4890"]
+    image: node:22-alpine
+    command: ["node", "scripts/serve.mjs", "4890"]
     working_dir: /app
     volumes:
       - ./:/app:ro

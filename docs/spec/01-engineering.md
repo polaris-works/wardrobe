@@ -125,6 +125,7 @@ in [09-sync.md](09-sync.md).
 | `tests/device.test.js` | The width classes, the pointer class and the media widths of `styles.css` (DSV-5, DSV-7) |
 | `tests/editor.test.js` | The state rules of the garment editor |
 | `tests/sections.test.js` | The slide between sections and the path of each section |
+| `tests/serve.test.js` | The file that `npm run serve` gives for a path: the app shell for a section path (NAV-10) |
 | `tests/modules.test.js` | The visible sections and the switch of a module |
 | `tests/particles.test.js` | The particles of a picture and their place in time |
 | `tests/onboarding.test.js` | The show rule and the page steps of the walkthrough |
@@ -177,7 +178,7 @@ that the input state does not change.
 
 ```sh
 npm test                          # unit tests
-npm run serve                     # http://localhost:4890
+npm run serve                     # http://localhost:4890, index.html for a section path
 npm run icons                     # write the PNG icons again
 npm run shapes                    # cut the shape photos of GAR-14 again from icons/shapes-source.png
 npm run hooks                     # enable .githooks/ in this clone
