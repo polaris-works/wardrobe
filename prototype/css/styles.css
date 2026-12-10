@@ -763,14 +763,16 @@
      @summary The picture of a garment: its main image whole on the photo ground, or the photo of its shape in its colour (role img) when it has none or it fails to load (GAR-14).
      @part garment-picture-img  The image, contained in the box.
      @part garment-shape-photo  The photo of the shape: the colour of the garment cut to the grey map icons/shapes/<shape>.png (--shape), the map over it in hard-light, with a --muted hairline.
+     @part garment-picture-tag  A pill in the bottom-left corner over the photo of the shape: it says the picture is a generated placeholder, not a photo of the garment.
      @variant card  3:4, in a card of the grid.
      @variant hero  4:5, in the detail.
      @variant worn  3:4, in a look.
      @variant field  2:1, the colour only, in a card or a look under Colour (WAR-11).
-     @example <span class="garment-picture card" style="width: 120px" aria-hidden="true"><span class="garment-shape-photo" style="color: #a5c8d1; --shape: url(./icons/shapes/shirt.png)"></span></span>
+     @example <span class="garment-picture card" style="width: 120px" aria-hidden="true"><span class="garment-shape-photo" style="color: #a5c8d1; --shape: url(./icons/shapes/shirt.png)"></span><span class="garment-picture-tag">Auto-generated</span></span>
      @example <span class="garment-picture card field" style="width: 120px; background: #a5c8d1" aria-hidden="true"></span>
      @example <span class="garment-picture hero" style="width: 200px"><img class="garment-picture-img" alt="Trousers" src="./icons/icon-192.png"></span> */
   .garment-picture {
+    position: relative;
     display: grid;
     place-items: center;
     aspect-ratio: 3 / 4;
@@ -811,6 +813,19 @@
   .garment-shape-photo::after {
     background: var(--shape) center / contain no-repeat;
     mix-blend-mode: hard-light;
+  }
+
+  /* Says the picture is generated: it stays legible on any garment colour, so it sits on --secondary. */
+  .garment-picture-tag {
+    position: absolute;
+    inset: auto auto var(--space-2) var(--space-2);
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--secondary);
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .garment-picture-img {
