@@ -12,11 +12,17 @@
   };
   const GROUPS = {
     theme: ['system', 'light', 'dark'],
+    // The pointer of the app (html[data-pointer]); auto reads (pointer: fine) as the app does.
+    pointer: ['auto', 'fine', 'coarse'],
     viewport: ['window', ...Object.keys(VIEWPORTS)],
   };
-  const read = () => { try { return { theme: 'system', viewport: 'window', ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return {}; } };
+  const read = () => { try { return { theme: 'system', pointer: 'auto', viewport: 'window', ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return {}; } };
   const write = (state) => localStorage.setItem(KEY, JSON.stringify(state));
-  const apply = () => { document.documentElement.dataset.theme = read().theme; };
+  const apply = () => {
+    const { theme, pointer } = read();
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.pointer = pointer === 'auto' ? (matchMedia('(pointer: fine)').matches ? 'fine' : 'coarse') : pointer;
+  };
   apply();
   // Inside the frame the outer page owns the panel.
   const framed = window.top !== window;

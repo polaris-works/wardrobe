@@ -1518,8 +1518,8 @@
     padding-bottom: var(--space-4);
   }
 
-  .garment-form > .button.wide,
-  .garment-form > .input-row {
+  .garment-form-part > .button.wide,
+  .garment-form-part > .input-row {
     margin-top: var(--space-3);
   }
 
@@ -2102,5 +2102,260 @@
 
   .account-page > .button.accent {
     align-self: center;
+  }
+}
+
+/* ── Desktop (design of 2026-12-10) ──────────────────────────────────────────────────────────────
+   From 1024px attire is a data-entry desk: the detail pane is the garment editor, the cards mark
+   missing data, and every screen uses the width. Targets follow the pointer, not the width. */
+
+@layer tokens {
+  /* A fine pointer gets the desktop targets at any width; a coarse one keeps 48/56, also at 1440. */
+  :root[data-pointer="fine"] {
+    --tap: 40px;
+    --tap-l: 44px;
+  }
+
+  /* The title steps up from 1024px; the least card of the free grid. */
+  @media (min-width: 1024px) {
+    :root {
+      --screen-title: 2.5rem;
+      --card-min: 136px;
+    }
+  }
+}
+
+@layer screens {
+  /* density: a hover wash under a fine pointer, on cards and rows. */
+  @media (hover: hover) {
+    [data-pointer="fine"] .garment-card-open:hover .garment-card-name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    [data-pointer="fine"] .garment-card-open:hover > .garment-picture {
+      outline: 1px solid var(--line);
+      outline-offset: 3px;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:hover {
+      background: var(--surface-2);
+    }
+  }
+
+  /* grid: the marks of missing data. Hidden below 1024px. */
+  .garment-card-missing {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    /* The free grid fills its column at --card-min, more than 4 columns. */
+    .garment-groups-grid {
+      grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+    }
+
+    /* One muted line under the meta: what the garment still lacks, the most useful first. A photo
+       is not listed: the Auto-generated pill of the picture already says it. */
+    .garment-card-missing {
+      display: block;
+      color: var(--muted);
+      font-size: var(--text-xs);
+    }
+
+    .garment-card-missing::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-inline-end: var(--space-2);
+      border: 1px solid currentColor;
+      border-radius: var(--radius-round);
+      vertical-align: middle;
+    }
+  }
+
+  /* pane: the head of the detail carries Back and, in the editor, Previous and Next. */
+  .garment-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .garment-steps,
+  .garment-discard,
+  .garment-editor-notice {
+    display: none;
+  }
+
+  .garment-step > .icon {
+    rotate: 90deg;
+  }
+
+  .garment-step.next > .icon {
+    rotate: -90deg;
+  }
+
+  @media (min-width: 1024px) {
+    /* With a garment open, the grid gives the editor 8 of 12 shares. */
+    .pane.single[data-detail] {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+
+    /* The editor: the media at the start beside the name and the actions, then the fields in two
+       columns (identity | purchase and sizing), the foot in sight, then the outfits. */
+    .garment-detail[data-editor] {
+      display: grid;
+      grid-template-columns: var(--editor-media) minmax(0, 1fr);
+      column-gap: var(--space-7);
+      align-content: start;
+      --editor-media: 220px;
+    }
+
+    /* The editor is taller than the window: it scrolls with the page, and its head (Previous,
+       Next) and its foot (Save, Discard) stay in sight at the top and the bottom of the window. */
+    .pane.single[data-detail] > .garment-detail[data-editor] {
+      position: static;
+      padding-bottom: 0;
+    }
+
+    /* main keeps a bottom room for the phone's add button; with the editor its foot takes it. */
+    main:has(.garment-detail[data-editor]) {
+      padding-bottom: 0;
+    }
+
+    .garment-detail[data-editor] > .garment-detail-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding-block: var(--space-3);
+      background: var(--bg);
+    }
+
+    /* The two columns start level: the first part has no title, so the second drops its rule. */
+    .garment-editor .garment-form-part > .sheet-title.part:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .garment-detail[data-editor] > .garment-detail-head {
+      grid-column: 1 / -1;
+      margin: calc(-1 * var(--space-3)) 0 var(--space-3);
+    }
+
+    .garment-detail[data-editor] > .garment-detail-head > .detail-back {
+      margin-bottom: 0;
+    }
+
+    .garment-detail[data-editor] > .garment-detail-media {
+      grid-column: 1;
+      grid-row: 2 / span 2;
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    .garment-detail[data-editor] > .garment-detail-info,
+    .garment-detail[data-editor] > .garment-detail-actions {
+      grid-column: 2;
+    }
+
+    .garment-detail[data-editor] > .garment-detail-actions {
+      align-self: end;
+      margin-bottom: 0;
+    }
+
+    .garment-detail[data-editor] .garment-steps {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .garment-detail[data-editor] #garment-edit,
+    .garment-detail[data-editor] .garment-facts {
+      display: none;
+    }
+
+    .garment-detail[data-editor] > .garment-editor,
+    .garment-detail[data-editor] > .garment-detail-outfits {
+      grid-column: 1 / -1;
+    }
+
+    .garment-editor > .sheet-grab,
+    .garment-editor > .sheet-head {
+      display: none;
+    }
+
+    .garment-editor > .garment-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-7);
+      align-items: start;
+      margin-top: var(--space-6);
+      padding: 0;
+      overflow: visible;
+    }
+
+    .garment-editor-notice:not([hidden]) {
+      display: block;
+      grid-column: 1 / -1;
+      margin: 0 0 var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-m);
+      background: var(--surface-2);
+    }
+
+    /* The foot stays in sight at the bottom of the window while the fields scroll. */
+    .garment-editor > .sheet-foot {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      justify-content: flex-start;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .garment-editor > .sheet-foot > .button.wide {
+      flex: none;
+      width: auto;
+    }
+
+    .garment-editor .garment-discard {
+      display: inline-flex;
+    }
+
+    .garment-detail[data-editor] > .garment-detail-outfits {
+      margin-top: var(--space-7);
+    }
+  }
+}
+
+@layer screens {
+  /* rows: under a fine pointer from 1024px, a select of Settings shows inline at the end of its row,
+     in place of the value and the chevron, so a click opens it where the pointer is. */
+  @media (min-width: 1024px) {
+    [data-pointer="fine"] .settings .settings-row > .select {
+      position: static;
+      width: auto;
+      min-width: 14rem;
+      height: auto;
+      margin-inline-start: auto;
+      opacity: 1;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:has(> .select) > .settings-row-value,
+    [data-pointer="fine"] .settings .settings-row:has(> .select) > .chevron {
+      display: none;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:has(> .select:focus-visible) {
+      outline: 0;
+    }
+
+    [data-pointer="fine"] .settings .settings-row:has(> .select):hover {
+      background: none;
+    }
   }
 }
