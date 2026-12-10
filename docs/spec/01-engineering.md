@@ -134,7 +134,7 @@ in [09-sync.md](09-sync.md).
 | `tests/context.test.js` | The save hook after the render, and the Undo that a merged doc hides (SYNC-2) |
 | `tests/design.test.js` | Each rule of `vendor/design-system/rules.js` over the two stylesheets, `index.html`, `icons.svg`, `src/ui/` and `designs/`; the components of the app |
 | `tests/vendor.test.js` | The copy of the design system: its files and hashes, its place in `index.html`, `designs/index.html` and `SHELL`, no copied rule in `styles.css` (DSV-1 to DSV-3) |
-| `tests/png.test.js` | The PNG encoder and decoder of `scripts/png.mjs`, which `npm run icons` uses |
+| `tests/png.test.js` | The PNG encoder and decoder of `scripts/png.mjs`, which `npm run icons` and `npm run shapes` use |
 | `tests/shapes.test.js` | The cutter of `scripts/shapes.mjs`, which cuts the shape photos out of one sheet of cutouts |
 | `tests/release.test.js` | The release of `scripts/release.mjs`: the bump commit, the tag and the refusals, also a `main` behind `origin` (VER-10 to VER-12) |
 | `tests/changelog.test.js` | The release of `CHANGELOG.md` by `scripts/changelog.mjs` (VER-17) |
@@ -175,6 +175,7 @@ that the input state does not change.
 npm test                          # unit tests
 npm run serve                     # http://localhost:4890
 npm run icons                     # write the PNG icons again
+npm run shapes                    # cut the shape photos of GAR-14 again from icons/shapes-source.png
 npm run hooks                     # enable .githooks/ in this clone
 npm run release                   # bump the version, commit it and tag it vX.Y.Z
 npm run init -- <slug> "<Name>"   # turn a copy of the template into a new app

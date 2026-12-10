@@ -17,14 +17,4 @@ commit as its port. A non-empty file means approved design that is not in the ap
 
 ## Entries
 
-## shapes · garment picture — a tinted photo of the shape in place of the SVG drawing
-
-- **Prototype:** this commit, `prototype/shapes.html`, `prototype/css/styles.css:801`
-- **Live:** `src/ui/outfit.js` (`picture`), `styles.css` (`.garment-picture`), `icons.svg` (`shape-*`)
-- **What changed:** a garment with no image shows a photo of its shape (GAR-14) in its colour
-  instead of the flat drawing: a fill of the colour cut to the photo, with the grey shading map of
-  the photo over it in `hard-light`, and a `--muted` hairline. The maps come from one sheet of
-  cutouts through `scripts/shapes.mjs`, so the folds and the light read as a real garment in any
-  palette colour, black and white included.
-- **Also needs:** GAR-14 and WAR-1 rewritten; the maps smaller (grey and alpha, about 240 px) and
-  precached by `sw.js`; a release note in every language.
+None.

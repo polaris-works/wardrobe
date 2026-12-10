@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { LANGUAGES } from '#i18n';
+import { SHAPES } from '#garments';
 
 // sw.js is a classic script: run it with a stub `self` and return its pure functions.
 const source = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
@@ -85,6 +86,10 @@ test('SHELL has the release notes of each language, so they show offline (VER-21
 
 // A shared origin holds the caches of every app there.
 test('the activate deletes only the old caches of this app, never those of another app (SW-4)', () => {
-  const keys = ['wardrobe-shell-v9', 'wardrobe-shell-v10', 'wardrobe-manifest', 'wardrobe-images', 'shopping-shell-v29', 'shopping-manifest', 'lists-shell-v1'];
-  assert.deepEqual(plain(staleCaches(keys)), ['wardrobe-shell-v9']);
+  const keys = ['wardrobe-shell-v10', 'wardrobe-shell-v11', 'wardrobe-manifest', 'wardrobe-images', 'shopping-shell-v29', 'shopping-manifest', 'lists-shell-v1'];
+  assert.deepEqual(plain(staleCaches(keys)), ['wardrobe-shell-v10']);
+});
+
+test('SHELL has the photo of each shape, so a garment with no image shows one offline (GAR-14)', () => {
+  for (const shape of SHAPES) assert.ok(SHELL.includes(`./icons/shapes/${shape}.png`), shape);
 });

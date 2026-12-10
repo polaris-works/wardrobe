@@ -1,4 +1,4 @@
-const CACHE = 'wardrobe-shell-v10';
+const CACHE = 'wardrobe-shell-v11';
 
 const SHELL = [
   './',
@@ -60,6 +60,20 @@ const SHELL = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/logo.png',
+  './icons/shapes/tshirt.png',
+  './icons/shapes/shirt.png',
+  './icons/shapes/jersey.png',
+  './icons/shapes/trousers.png',
+  './icons/shapes/shorts.png',
+  './icons/shapes/skirt.png',
+  './icons/shapes/jacket.png',
+  './icons/shapes/coat.png',
+  './icons/shapes/shoe.png',
+  './icons/shapes/boot.png',
+  './icons/shapes/bag.png',
+  './icons/shapes/cap.png',
+  './icons/shapes/scarf.png',
+  './icons/shapes/belt.png',
 ];
 
 // The text of the manifest in the language of the screen, which the page sends (`manifest`

@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- Una prenda sin foto muestra una imagen de su tipo de prenda en su color, en lugar de un dibujo plano.
 
 ## 0.3.0 - 2026-12-07
 

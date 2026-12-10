@@ -3,7 +3,6 @@ import { colorOf, inkOn } from '#palette';
 import { SEASON_FILTERS, countKey, outfitsFor } from '#outfits';
 import { el, ui, state, t, render, matching, family } from '#ui/context';
 import { inBand } from '#matching';
-import { icon } from '#ui/controls';
 
 // The outfits of each combination for the doc and the season filter of now, computed once each.
 // The header and Combinations read them at each render; a new doc or a new filter starts again.
@@ -26,26 +25,11 @@ export const swatch = (colorId, variant = '') => {
 // A remote image: no referrer, since some shops refuse a request from another site.
 export const remoteImage = (src, className) => el('img', { className, referrerPolicy: 'no-referrer', loading: 'lazy', decoding: 'async', alt: '', src });
 
-// The drawing of each shape of GAR-14, a symbol of icons.svg.
-const SHAPE_ICONS = {
-  tshirt: 'shape-tshirt',
-  shirt: 'shape-shirt',
-  jersey: 'shape-jersey',
-  trousers: 'shape-trousers',
-  shorts: 'shape-shorts',
-  skirt: 'shape-skirt',
-  jacket: 'shape-jacket',
-  coat: 'shape-coat',
-  shoe: 'shape-shoe',
-  boot: 'shape-boot',
-  bag: 'shape-bag',
-  cap: 'shape-cap',
-  scarf: 'shape-scarf',
-  belt: 'shape-belt',
-};
+// The photo of a shape of GAR-14, resolved against the page: the app is served under a path.
+const shapePhoto = (shape) => new URL(`icons/shapes/${shape}.png`, document.baseURI).href;
 
 // The picture of a garment: its main image (GAR-7), or `url`, on the photo ground. With no image,
-// or when the image fails to load, it is the drawing of its shape (GAR-14) in its colour, or with
+// or when the image fails to load, it is the photo of its shape (GAR-14) in its colour, or with
 // `shape: false` a field of its colour (WAR-11). `variant` is card, hero or worn (in a look). A
 // card and a look have the name and the colour as text beside the picture, so there the picture
 // is hidden from a screen reader; the hero names the garment and its colour.
@@ -56,9 +40,10 @@ export const picture = (garment, variant, url = mainImage(garment), { shape = tr
   const field = () => {
     const color = colorOf(garment.color);
     if (shape) {
-      const drawing = icon(SHAPE_ICONS[shapeOf(garment)], 'garment-shape');
-      drawing.style.color = color.hex;
-      box.replaceChildren(drawing);
+      const photo = el('span', { className: 'garment-shape-photo' });
+      photo.style.color = color.hex;
+      photo.style.setProperty('--shape', `url("${shapePhoto(shapeOf(garment))}")`);
+      box.replaceChildren(photo);
     } else {
       box.replaceChildren();
       box.style.background = color.hex;
