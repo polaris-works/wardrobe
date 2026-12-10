@@ -80,3 +80,16 @@ export const titleOf = ({ view, detail }, t) => {
   const section = `${t(`nav.${view}`)} - ${t('app.name')}`;
   return detail ? `${detail} · ${section}` : section;
 };
+
+// The query of an open detail (NAV-10): `?garment=<id>`, `?palette=<n>`, or none.
+export const searchOf = ({ garmentId, combination }) => {
+  if (garmentId !== null) return `?${new URLSearchParams({ garment: garmentId })}`;
+  return combination !== null ? `?palette=${combination}` : '';
+};
+
+// The detail of a query (NAV-10); a palette that is no integer gives none.
+export const detailOf = (search) => {
+  const params = new URLSearchParams(search);
+  const palette = params.get('palette');
+  return { garmentId: params.get('garment'), combination: /^\d+$/.test(palette ?? '') ? Number(palette) : null };
+};

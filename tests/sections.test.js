@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone, slides, keyAction, pathOf, viewOf, titleOf } from '#sections';
+import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone, slides, keyAction, pathOf, viewOf, titleOf, searchOf, detailOf } from '#sections';
 
 // A longer list than the template's, so that a slide has a middle section to pass.
 const FIVE = ['a', 'b', 'c', 'd', 'settings'];
@@ -192,4 +192,22 @@ test('titleOf names the section and the app', () => {
 
 test('titleOf puts an open detail before the section', () => {
   assert.equal(titleOf({ view: 'wardrobe', detail: 'Camisa azul' }, fakeT), 'Camisa azul · Wardrobe - Attire');
+});
+
+test('searchOf gives the query of an open garment or palette, else none (NAV-10)', () => {
+  assert.equal(searchOf({ garmentId: 'a1', combination: null }), '?garment=a1');
+  assert.equal(searchOf({ garmentId: null, combination: 12 }), '?palette=12');
+  assert.equal(searchOf({ garmentId: null, combination: null }), '');
+});
+
+test('detailOf reads the garment or the palette of a query; a palette that is no integer is none', () => {
+  assert.deepEqual(detailOf('?palette=12'), { garmentId: null, combination: 12 });
+  assert.deepEqual(detailOf('?garment=a1'), { garmentId: 'a1', combination: null });
+  assert.deepEqual(detailOf('?palette=x'), { garmentId: null, combination: null });
+  assert.deepEqual(detailOf('?palette=1.5'), { garmentId: null, combination: null });
+  assert.deepEqual(detailOf(''), { garmentId: null, combination: null });
+});
+
+test('searchOf and detailOf agree on an id that needs escaping', () => {
+  assert.deepEqual(detailOf(searchOf({ garmentId: 'a b&c', combination: null })), { garmentId: 'a b&c', combination: null });
 });

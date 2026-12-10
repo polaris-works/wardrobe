@@ -45,7 +45,10 @@ Combinations says `combinations.pick`.
 - **NAV-7** An open detail of a garment or of a combination has its own entry
   of the history. The **Back** of the phone, also the slide from the edge of the screen, closes the
   detail and shows its list again; it does not close the app. A detail that the app closes leaves
-  its entry, so the next **Back** acts as before the detail opened. The editor of the detail pane
+  its entry, so the next **Back** acts as before the detail opened. The entry of a detail has the
+  URL of its section with `?garment=<id>` or `?palette=<n>` (`searchOf`, `detailOf`); a detail that
+  changes in place replaces it. The `popstate` handler adds no entry: the entry of a detail that
+  opened during a `history.back()` of the app is pushed after it. The editor of the detail pane
   (WAR-13), a new garment too, is a detail: **Next** and **Previous** keep its one entry in place
   (`historyMode`), so one **Back** after any number of them closes the editor, after the save of a
   draft; a save that fails keeps the editor and its entry.
@@ -67,6 +70,10 @@ Combinations says `combinations.pick`.
   `settings`. A change of section adds an entry of the history; Back and Forward show the section
   of the entry, after NAV-7 closes an open detail. At start the path opens its section; a path that
   is no section, or a section that is off (MOD-1), opens the section shown and replaces the URL.
+  A query of a detail that exists (NAV-7) opens it at start over its section: the URL of the section
+  replaces the first entry and the detail gets its own entry, so **Back** shows the list. A garment
+  or palette that does not exist, or a palette that is no integer, opens the section only, with
+  its URL and no entry added.
 - **NAV-11** The title of the page names the view (`titleOf`): `<section> - Attire`, and with an
   open garment or combination `<detail> · <section> - Attire`. A change of section, Back and
   Forward too, moves the focus to the title of the view. A detail that opens moves the focus to its

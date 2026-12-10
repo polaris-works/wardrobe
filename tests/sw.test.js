@@ -99,6 +99,7 @@ test('pageKey answers a navigation to a section with the index.html of its direc
   assert.equal(pageKey('https://x.io/wardrobe/palettes', true), 'https://x.io/wardrobe/index.html');
   assert.equal(pageKey('https://x.io/wardrobe/', true), 'https://x.io/wardrobe/index.html');
   assert.equal(pageKey('http://localhost:4890/settings?code=1', true), 'http://localhost:4890/index.html');
+  assert.equal(pageKey('https://x.io/wardrobe/?garment=a1', true), 'https://x.io/wardrobe/index.html');
 });
 
 test('pageKey keeps a file and a request that is no navigation', () => {

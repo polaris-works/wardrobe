@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Una prenda o una paleta abierta tiene su propia dirección: al recargar se abre de nuevo, y Atrás vuelve a su lista.
 - **Ajustes > Preferencias** tiene el interruptor **Atajos de teclado**. Apágalo si las teclas de número y la N cambian la pantalla cuando no quieres.
 - En un móvil estrecho ninguna pantalla se corta por el lado, y un ajuste pone su valor bajo su nombre cuando no hay sitio.
 - Con teclado, el primer Tab muestra **Saltar al contenido**, que salta el menú y va a la pantalla.

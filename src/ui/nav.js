@@ -1,4 +1,4 @@
-import { direction, slideTo, slideBack, historyStep, detailAlone, slides, pathOf, viewOf } from '#sections';
+import { direction, slideTo, slideBack, historyStep, detailAlone, slides, pathOf, viewOf, searchOf, detailOf } from '#sections';
 import { visibleSections } from '#modules';
 import { $, ui, off, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
@@ -51,11 +51,13 @@ let leaving = false;
 export const syncHistory = () => {
   if (leaving) return;
   const step = historyStep(detailOpen(), history.state?.detail === true);
-  if (step === 'push') history.pushState({ ...history.state, detail: true }, '');
+  // The entry of a detail has its URL, so that a reload opens it again (NAV-10).
+  const url = pathOf(ui.view) + searchOf(ui);
+  if (step === 'push') history.pushState({ ...history.state, detail: true }, '', url);
   else if (step === 'back') {
     leaving = true;
     history.back();
-  }
+  } else if (detailOpen() && location.search !== searchOf(ui)) history.replaceState(history.state, '', url);
 };
 
 export const renderNav = () => {
@@ -74,6 +76,12 @@ export const renderNav = () => {
 export const bind = () => {
   // The path opens its section at start (NAV-10).
   ui.view = viewOf(location.pathname) ?? ui.view;
+  // A detail of the URL opens over its section: the section is the root entry, and the first render
+  // pushes the detail when it exists (NAV-10). An unknown id leaves only the section.
+  const { garmentId, combination } = detailOf(location.search);
+  if (location.search) history.replaceState(null, '', pathOf(ui.view));
+  if (ui.view === 'wardrobe') ui.garmentId = garmentId;
+  if (ui.view === 'combinations') ui.combination = combination;
   // A child of the content that shows later must not come in from a side.
   scroller.addEventListener('animationend', (event) => {
     if (event.animationName === 'enter') scroller.classList.remove('enter-next', 'enter-previous');
@@ -114,8 +122,8 @@ export const bind = () => {
   window.addEventListener('popstate', () => {
     if (leaving) {
       leaving = false;
-      // A detail that opened before the `popstate` gets its entry now.
-      syncHistory();
+      // A detail that opened before the `popstate` gets its entry after the handler: no push inside it.
+      setTimeout(syncHistory);
     } else if (detailOpen()) closeDetail();
     else setView(viewOf(location.pathname) ?? 'wardrobe', false);
   });
