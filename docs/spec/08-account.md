@@ -25,7 +25,7 @@ with `fetch`, with no SDK. The garments of an approved account sync between its 
   `http://localhost:8090` on a local host, else `https://api.polarisworks.duckdns.org`.
 - **ACC-4** Google sign-in is a redirect. The app asks the server for the URL of the provider,
   keeps the state and the verifier in `sessionStorage` (`wardrobe.oauth`), and sends the browser
-  there with the URL of the app as the return address. On return the app removes `code`, `state`
+  there with the deploy path of the app (`./`), whatever the section, as the return address. On return the app removes `code`, `state`
   and `error` from the URL at once and keeps each other parameter. A return with no `code` (a
   cancel at Google), with no pending sign-in or with another `state` shows **Sign in** with
   `account.error.google`.

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone, slides, keyAction } from '#sections';
+import { SECTIONS, direction, slideDirection, slideTo, slideBack, historyStep, detailAlone, slides, keyAction, pathOf, viewOf } from '#sections';
 
 // A longer list than the template's, so that a slide has a middle section to pass.
 const FIVE = ['a', 'b', 'c', 'd', 'settings'];
@@ -151,4 +151,28 @@ test('keyAction ignores a key in a field, with a modifier, or with no action (NA
   assert.equal(keyAction({ key: '5' }, where), null);
   assert.equal(keyAction({ key: '0' }, where), null);
   assert.equal(keyAction({ key: 'x' }, where), null);
+});
+
+test('pathOf gives the relative URL of each section', () => {
+  assert.deepEqual(SECTIONS.map(pathOf), ['./', 'fill-wardrobe', 'palettes', 'settings']);
+});
+
+test('viewOf reads the last segment of the path, locally and under a deploy path', () => {
+  assert.equal(viewOf('/'), 'wardrobe');
+  assert.equal(viewOf('/wardrobe/'), 'wardrobe');
+  assert.equal(viewOf('/wardrobe'), 'wardrobe');
+  assert.equal(viewOf('/wardrobe/wardrobe'), 'wardrobe');
+  assert.equal(viewOf('/palettes'), 'combinations');
+  assert.equal(viewOf('/wardrobe/fill-wardrobe'), 'fill');
+  assert.equal(viewOf('/wardrobe/settings'), 'settings');
+  assert.equal(viewOf('/settings/'), 'wardrobe');
+});
+
+test('viewOf is null for a path that is no section', () => {
+  assert.equal(viewOf('/combinations'), null);
+  assert.equal(viewOf('/wardrobe/index.html'), null);
+});
+
+test('pathOf and viewOf go both ways', () => {
+  for (const view of SECTIONS) assert.equal(viewOf(new URL(pathOf(view), 'http://x/wardrobe/fill-wardrobe').pathname), view);
 });

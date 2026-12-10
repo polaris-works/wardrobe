@@ -12,7 +12,7 @@
 | `src/i18n.js` | The language choice and the translator | `locales/*` |
 | `src/device.js` | The width classes and their media queries, and the pointer class that `index.html` sets on `<html>` (DSV-5, DSV-7) | nothing |
 | `src/editor.js` | The state rules of the garment editor of the detail pane: the neighbour of Next and Previous, the save before a move, Esc, the sync of an open draft and the history step | nothing |
-| `src/sections.js` | The order of the sections, the rule of the slide between them, when a detail shows alone, and the history step of a detail | nothing |
+| `src/sections.js` | The order of the sections, the rule of the slide between them, when a detail shows alone, the history step of a detail, and the path of each section | nothing |
 | `src/modules.js` | The modules that Settings turns off, and the visible sections | `sections` |
 | `src/storage.js` | Load, save, validation hook, export, import, device preferences | `config`, `modules`, `matching`, `families` |
 | `src/install.js` | The install offer state machine | nothing |
@@ -124,7 +124,7 @@ in [09-sync.md](09-sync.md).
 | `tests/sw.test.js` | The manifest text that the worker puts in place (SW-13), the images (SW-14) and the release notes in `SHELL` (VER-21) |
 | `tests/device.test.js` | The width classes, the pointer class and the media widths of `styles.css` (DSV-5, DSV-7) |
 | `tests/editor.test.js` | The state rules of the garment editor |
-| `tests/sections.test.js` | The slide between sections |
+| `tests/sections.test.js` | The slide between sections and the path of each section |
 | `tests/modules.test.js` | The visible sections and the switch of a module |
 | `tests/particles.test.js` | The particles of a picture and their place in time |
 | `tests/onboarding.test.js` | The show rule and the page steps of the walkthrough |

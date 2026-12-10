@@ -1,4 +1,4 @@
-import { direction, slideTo, slideBack, historyStep, detailAlone, slides } from '#sections';
+import { direction, slideTo, slideBack, historyStep, detailAlone, slides, pathOf, viewOf } from '#sections';
 import { visibleSections } from '#modules';
 import { ui, off, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
@@ -15,12 +15,14 @@ const enter = (way) => {
   scroller.classList.add(way > 0 ? 'enter-next' : 'enter-previous');
 };
 
-export const setView = (view) => {
+// `push` is false when the history already moved, on Back or Forward (NAV-10).
+export const setView = (view, push = true) => {
   // A draft of the editor is saved first; a failed save keeps it (WAR-13).
   if (view === ui.view || !leaveEditor()) return;
   const way = direction(ui.view, view, visibleSections(off));
   if (ui.pane) closePane();
   Object.assign(ui, { view, garmentId: null, combination: null });
+  if (push) history.pushState(null, '', pathOf(view));
   scroller.scrollTop = 0;
   render();
   enter(way);
@@ -58,6 +60,8 @@ export const renderNav = () => {
   const sections = visibleSections(off);
   // A section of a module that went off sends the view to the first one that is on.
   if (!sections.includes(ui.view)) ui.view = sections[0];
+  // A path that is no section, or the section of a module that is off, shows the section shown (NAV-10).
+  if (viewOf(location.pathname) !== ui.view) history.replaceState(history.state, '', pathOf(ui.view));
   document.querySelectorAll('.nav-item').forEach((button) => {
     showNavButton(button, sections.includes(button.dataset.view));
     if (button.dataset.view === ui.view) button.setAttribute('aria-current', 'page');
@@ -66,6 +70,8 @@ export const renderNav = () => {
 };
 
 export const bind = () => {
+  // The path opens its section at start (NAV-10).
+  ui.view = viewOf(location.pathname) ?? ui.view;
   // A child of the content that shows later must not come in from a side.
   scroller.addEventListener('animationend', (event) => {
     if (event.animationName === 'enter') scroller.classList.remove('enter-next', 'enter-previous');
@@ -109,5 +115,6 @@ export const bind = () => {
       // A detail that opened before the `popstate` gets its entry now.
       syncHistory();
     } else if (detailOpen()) closeDetail();
+    else setView(viewOf(location.pathname) ?? 'wardrobe', false);
   });
 };

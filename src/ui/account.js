@@ -113,7 +113,7 @@ const busy = async (name, task) => {
   }
 };
 
-const redirectUrl = () => `${location.origin}${location.pathname}`;
+const redirectUrl = () => new URL('./', location.href).href;
 
 // SYNC-4: an auth stop shows Sign in over the app; the garments and the queue stay, and a login of
 // the same user goes on with them.

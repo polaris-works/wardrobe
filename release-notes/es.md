@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Cada sección tiene su propia dirección, como …/palettes o …/settings: al recargar sigues en la sección, y Atrás y Adelante van de una sección a otra.
 - Una prenda sin foto muestra una imagen de su tipo de prenda en su color, en lugar de un dibujo plano, marcada como **Autogenerada**.
 - En un ordenador con ratón, los botones y las filas son más compactos, y una prenda o un ajuste se resalta bajo el puntero. Con una pantalla táctil mantienen su tamaño.
 - En un ordenador, las teclas **1** a **4** abren una sección y **N** añade una prenda en tu armario. Arrastrar con el ratón ya no cambia de sección; con el dedo sí.

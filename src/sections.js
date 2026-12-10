@@ -59,3 +59,17 @@ export const keyAction = ({ key, ctrl, alt, meta, inField }, { sections, view })
   if ((key === 'n' || key === 'N') && view === 'wardrobe') return { add: true };
   return null;
 };
+
+// The path of each section, relative to the deploy path (NAV-10). Wardrobe is the deploy path itself.
+const PATHS = { wardrobe: '', fill: 'fill-wardrobe', combinations: 'palettes', settings: 'settings' };
+
+// The relative URL of the section `view`.
+export const pathOf = (view) => PATHS[view] || './';
+
+// The section of the last segment of `pathname`: the empty segment and `wardrobe` give Wardrobe;
+// null for a segment that is no section.
+export const viewOf = (pathname) => {
+  const segment = pathname.slice(pathname.lastIndexOf('/') + 1);
+  if (segment === 'wardrobe') return 'wardrobe';
+  return Object.keys(PATHS).find((view) => PATHS[view] === segment) ?? null;
+};

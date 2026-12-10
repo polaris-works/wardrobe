@@ -62,6 +62,11 @@ Combinations says `combinations.pick`.
   or Meta held and with no sheet or dialog open, the keys `1` to `4` open the section at that place
   of the navigation (none past its end), and `N` in Wardrobe opens the add of a garment
   (`keyAction`). Esc keeps its role.
+- **NAV-10** Each section has a path relative to the deploy (`pathOf`, `viewOf`): Wardrobe the
+  deploy path itself and `wardrobe`, Fill `fill-wardrobe`, Palettes `palettes`, Settings
+  `settings`. A change of section adds an entry of the history; Back and Forward show the section
+  of the entry, after NAV-7 closes an open detail. At start the path opens its section; a path that
+  is no section, or a section that is off (MOD-1), opens the section shown and replaces the URL.
 
 ## Modules
 
