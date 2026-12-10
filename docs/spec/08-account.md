@@ -54,7 +54,7 @@ with `fetch`, with no SDK. The garments of an approved account sync between its 
 - **ACC-11** A login of a user other than the stored owner first clears the device: the garments,
   the sync state and the queue of the previous user, so no change of that user reaches the new
   account. Then the new user takes the account (SYNC-8). A device preference stays. When changes
-  are not sent, the login first asks `account.exportAsk` and changes nothing, the session too: the
+  are not sent, the login first asks `account.exportAsk` (NAV-15, dismiss `action.skip`) and changes nothing, the session too: the
   app keeps the session in memory only. A yes offers the export file. After the answer the login
   clears and goes on. A change that the server
   has not taken counts as not sent whether or not it was queued: a save after a lost approval
@@ -64,7 +64,7 @@ with `fetch`, with no SDK. The garments of an approved account sync between its 
   the sync state of the stored owner stay until the approval.
 - **ACC-12** **Log out** when online sends the queue first. When changes are still not sent
   (offline, the sync stopped, or a save after a lost approval that no queue holds), the app asks
-  `account.logoutAsk`: a no changes nothing. A yes asks `account.logoutExport`, whose yes offers
+  `account.logoutAsk` (NAV-15): a no changes nothing. A yes asks `account.logoutExport`, whose yes offers
   the export file; then the logout goes on. A second tap during a logout starts nothing. It removes the garments, the sync state, the queue and the session, and
   closes the stream. A run in progress becomes stale. The device preferences and the offline
   flag stay. **Log out** of **Waiting for approval** is this logout when the account owns the

@@ -41,13 +41,14 @@
 | `src/ui/combinations.js` | The Combinations section, its family, its filters, its list and its detail, and the choice of the family | `families`, `outfits`, `ui/context`, `ui/outfit` |
 | `src/ui/fill.js` | The Fill tab: its season filter, its ranked rows and the tap that opens a filled garment | `fill`, `outfits`, `palette`, `families`, `ui/context`, `ui/outfit`, `ui/wardrobe` |
 | `src/ui/outfit.js` | The swatch, the image and the picture of a garment, the colour band, the strip, the colour fields, the looks, the season filter and the outfits of each combination, cached | `garments`, `palette`, `outfits`, `matching`, `ui/context`, `ui/controls` |
-| `src/ui/wardrobe.js` | The Wardrobe section, its rows, its detail, its sheet, the editor of the detail pane and the missing basics | `ds/sheet`, `garments`, `brands`, `links`, `palette`, `outfits`, `basics`, `measures`, `editor`, `device`, `ui/context`, `ui/layer`, `ui/controls`, `ui/outfit` |
-| `src/ui/settings.js` | Settings, Delete all data (SET-3), the matching rules (SET-4), and the text of the page in its language | `garments`, `storage`, `i18n`, `modules`, `matching`, `families`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/combinations` |
+| `src/ui/wardrobe.js` | The Wardrobe section, its rows, its detail, its sheet, the editor of the detail pane and the missing basics | `ds/sheet`, `garments`, `brands`, `links`, `palette`, `outfits`, `basics`, `measures`, `editor`, `device`, `ui/context`, `ui/layer`, `ui/dialog`, `ui/controls`, `ui/outfit` |
+| `src/ui/settings.js` | Settings, Delete all data (SET-3), the matching rules (SET-4), and the text of the page in its language | `garments`, `storage`, `i18n`, `modules`, `matching`, `families`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/combinations`, `ui/dialog` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/layer`, `ui/controls` |
 | `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context`, `ui/layer` |
-| `src/ui/account.js` | The account screens, the group Account of Settings, and the sync of the app: the login, the logout, the auth stop, the window events and the offline note (ACC-1 to ACC-12, SYNC-3, SYNC-10 to SYNC-12) | `pocketbase`, `syncer`, `session`, `config`, `i18n`, `ui/context`, `ui/layer` |
+| `src/ui/account.js` | The account screens, the group Account of Settings, and the sync of the app: the login, the logout, the auth stop, the window events and the offline note (ACC-1 to ACC-12, SYNC-3, SYNC-10 to SYNC-12) | `pocketbase`, `syncer`, `session`, `config`, `i18n`, `ui/context`, `ui/layer`, `ui/dialog` |
 | `src/ui/layer.js` | The modal layer: the app below it inert, Tab held inside it, and the focus back on close (NAV-12) | nothing |
+| `src/ui/dialog.js` | The confirm dialog, `ask` (NAV-15) | `ui/context`, `ui/layer` |
 | `src/app.js` | Wires the views, the global keys, the service worker and the update check | all of the above |
 
 ## Code rules

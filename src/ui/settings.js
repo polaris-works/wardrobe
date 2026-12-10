@@ -39,6 +39,7 @@ import { runUpdate } from '#ui/update';
 import { renderOnboarding } from '#ui/onboarding';
 import { familyOptions, chooseFamily } from '#ui/combinations';
 import { signedIn, stopSync } from '#ui/account';
+import { ask } from '#ui/dialog';
 
 // The value of a row of Preferences is the text of the option that its select has.
 const renderValues = () => {
@@ -123,8 +124,9 @@ export const bind = () => {
   // SET-3: the app starts again as a new install, with the walkthrough. With no storage the data is
   // only in memory, so the reload alone clears it. The session key goes too, so a signed-in device
   // opens Sign in. The sync stops first (SYNC-10): a run in progress saves nothing after the removal.
-  $('reset').addEventListener('click', () => {
-    if (!window.confirm(t(signedIn() ? 'reset.confirmLocal' : 'reset.confirm'))) return;
+  $('reset').addEventListener('click', async () => {
+    const local = signedIn();
+    if (!(await ask({ title: t(local ? 'reset.askLocal' : 'reset.ask'), text: t(local ? 'reset.confirmLocal' : 'reset.confirm'), confirm: t('action.delete'), danger: true }))) return;
     stopSync();
     if (storage && !resetAll(storage)) {
       showToast(t('error.resetFailed'));
@@ -183,7 +185,7 @@ export const bind = () => {
     }
     const items = t('garments.count', { count: result.state.garments.length });
     // SYNC-9: with a session the import replaces the garments of the account, on every device.
-    if (!window.confirm(t(signedIn() ? 'import.confirmAccount' : 'import.confirm', { items }))) return;
+    if (!(await ask({ title: t('import.ask'), text: t(signedIn() ? 'import.confirmAccount' : 'import.confirm', { items }), confirm: t('import.replace'), danger: true }))) return;
     apply(result, { undoText: t('toast.imported'), explicit: true });
   });
 };

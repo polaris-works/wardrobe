@@ -155,6 +155,7 @@
      @summary The question before an action that cannot be undone, in the app's own dialog (UX TOUCH-10,
        TOUCH-11, FORM-12): a title that asks it, one line on what happens, Cancel and the action by name.
        It takes the place of window.confirm; a native dialog keeps Tab inside and Escape cancels.
+     @part confirm-form     The form that fills the dialog; its buttons close it with their value.
      @part confirm-title    The question, such as "Delete all data?".
      @part confirm-text     What the action does, in one or two sentences.
      @part confirm-actions  Cancel, then the action; a destructive action is .danger.
@@ -208,8 +209,15 @@
 
   /* @component not-found
      @summary The view of an address the app does not know (UX NAV-8, NAV-9): a plain sentence and a
-       link to each section. No error code.
-     @example <section class="empty-state not-found"><p>This address does not open a part of Attire. Choose a section.</p><ul class="not-found-links"><li><a class="button tonal wide" href="#">Wardrobe</a></li></ul></section> */
+       link to each section. No error code. It looks like an empty state; its actions are links.
+     @part not-found-links  The links to the sections, one per row.
+     @example <section class="not-found"><p>This address does not open a part of Attire. Choose a section.</p><ul class="not-found-links"><li><a class="button tonal wide" href="#">Wardrobe</a></li></ul></section> */
+  .not-found {
+    margin: calc(var(--space-6) * 2) var(--space-6);
+    color: var(--muted);
+    text-align: center;
+  }
+
   .not-found-links {
     display: grid;
     gap: var(--space-2);

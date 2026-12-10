@@ -67,11 +67,11 @@ const PATHS = { wardrobe: '', fill: 'fill-wardrobe', combinations: 'palettes', s
 // The relative URL of the section `view`.
 export const pathOf = (view) => PATHS[view] || './';
 
-// The section of the last segment of `pathname`: the empty segment and `wardrobe` give Wardrobe;
-// null for a segment that is no section.
+// The section of the last segment of `pathname`: the empty segment, `wardrobe` and `index.html` give
+// Wardrobe; null for a segment that is no section.
 export const viewOf = (pathname) => {
   const segment = pathname.slice(pathname.lastIndexOf('/') + 1);
-  if (segment === 'wardrobe') return 'wardrobe';
+  if (segment === 'wardrobe' || segment === 'index.html') return 'wardrobe';
   return Object.keys(PATHS).find((view) => PATHS[view] === segment) ?? null;
 };
 

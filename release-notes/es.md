@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Las opciones del menú son enlaces: Ctrl+clic o un clic con la rueda abre una sección en una pestaña nueva.
+- Una dirección que la app no conoce muestra **Página no encontrada** con un enlace a cada sección.
+- Preguntas como **¿Borrar todos los datos?** salen en una ventana de la propia app. Cerrar el formulario de una prenda tras un cambio pregunta antes de descartarlo.
+- En una paleta abierta, el botón de volver dice **Paletas**.
 - El borde de un campo de texto o de un botón con contorno tiene más contraste, para que se vea mejor.
 - La primera vez que la app está lista para funcionar sin conexión, lo dice. Ya no pide permiso de almacenamiento al abrirse.
 - Una prenda o una paleta abierta tiene su propia dirección: al recargar se abre de nuevo, y Atrás vuelve a su lista.

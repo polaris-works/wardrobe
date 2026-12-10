@@ -7,6 +7,7 @@ import { FITS, measuresOf } from '#measures';
 import { suggestBrands } from '#brands';
 import { $, el, ui, state, t, lang, textOf, apply, render, showToast, cards, matching, family } from '#ui/context';
 import { openLayer, closeLayer } from '#ui/layer';
+import { ask } from '#ui/dialog';
 import { icon } from '#ui/controls';
 import { swatch, remoteImage, renderOutfits, picture, smallPicture, colorBand, seasonFilter, outfitList } from '#ui/outfit';
 import { neighbour, leaveAction, escAction, syncAction } from '#editor';
@@ -380,6 +381,13 @@ export const closeGarmentSheet = () => {
   render();
 };
 
+// Close, Esc, the veil and a drag down: a sheet whose fields changed asks first (WAR-3).
+export const leaveGarmentSheet = async () => {
+  const changed = JSON.stringify(formFields()) !== snapshot;
+  if (changed && !(await ask({ title: t('editor.discardAsk'), text: t('editor.discardText'), confirm: t('editor.discard'), danger: true }))) return;
+  closeGarmentSheet();
+};
+
 const openGarment = (id) => {
   if (ui.pane && id !== null && id === ui.garmentId) return;
   if (!leaveEditor()) return;
@@ -609,9 +617,9 @@ export const bind = () => {
       render();
     } else if (desktop.matches && ui.garmentId !== null && !ui.sheetOpen && ui.view === 'wardrobe') openPane(ui.garmentId);
   });
-  $('garment-veil').addEventListener('click', closeGarmentSheet);
-  $('garment-close').addEventListener('click', closeGarmentSheet);
-  bindSheetDrag($('garment-sheet'), { close: closeGarmentSheet });
+  $('garment-veil').addEventListener('click', leaveGarmentSheet);
+  $('garment-close').addEventListener('click', leaveGarmentSheet);
+  bindSheetDrag($('garment-sheet'), { close: leaveGarmentSheet });
   $('garment-back').addEventListener('click', () => openGarment(null));
   $('garment-edit').addEventListener('click', () => openSheet(ui.garmentId));
   $('garment-delete').addEventListener('click', () => remove(ui.garmentId));

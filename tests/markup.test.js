@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CATALOGS } from '#i18n';
 import { PAGES } from '#onboarding';
+import { pathOf } from '#sections';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const body = html.slice(html.indexOf('<body'), html.indexOf('</body>'));
@@ -157,4 +158,26 @@ test('every select of the garment form sits in a labelled field (UX FORM-3)', ()
 test('the name field names its error line (UX FORM-2)', () => {
   assert.match(body, /<input id="garment-name"[^>]*aria-describedby="garment-name-error"/);
   assert.match(body, /<p id="garment-name-error" class="input-help danger" hidden><\/p>/);
+});
+
+test('each item of the navigation is a link to the path of its section (UX NAV-6)', () => {
+  const items = [...body.matchAll(/<(\w+) class="nav-item"([^>]*)>/g)];
+  assert.equal(items.length, 4);
+  for (const [, tag, attrs] of items) {
+    const [, view] = attrs.match(/data-view="(\w+)"/);
+    assert.equal(tag, 'a', view);
+    assert.match(attrs, new RegExp(`href="${pathOf(view).replace('.', '\\.')}"`), view);
+  }
+});
+
+test('the not-found view links each section (UX NAV-8, NAV-9)', () => {
+  const [view = ''] = body.match(/<section id="not-found"[\s\S]*?<\/section>/) ?? [];
+  assert.match(view, /hidden/);
+  for (const name of ['wardrobe', 'fill', 'combinations', 'settings']) assert.match(view, new RegExp(`href="${pathOf(name).replace('.', '\\.')}" data-view="${name}"`), name);
+});
+
+test('the confirm dialog has its question, its text, then Cancel and the action (UX TOUCH-10)', () => {
+  const [dialog = ''] = body.match(/<dialog id="confirm"[\s\S]*?<\/dialog>/) ?? [];
+  assert.match(dialog, /<form method="dialog"/);
+  assert.match(dialog, /id="confirm-title"[\s\S]*id="confirm-text"[\s\S]*id="confirm-no"[^>]*value="no"[\s\S]*id="confirm-yes"[^>]*value="yes"/);
 });

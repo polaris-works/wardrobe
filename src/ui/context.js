@@ -99,8 +99,9 @@ export let state = storage ? loadDoc(storage, DOC) : emptyGarments();
 export const stateLost = storage ? isDocLost(storage, DOC) : false;
 
 export const ui = {
-  // The section in view.
+  // The section in view, and true while a path that is no section shows the not-found view (NAV-14).
   view: 'wardrobe',
+  notFound: false,
   // The garment whose detail is open, or null, and the image that its detail shows large.
   garmentId: null,
   detailImage: null,

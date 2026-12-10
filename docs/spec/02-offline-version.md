@@ -16,10 +16,10 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
   never a mix of two deploys. It then takes control at once (`skipWaiting`, `clients.claim`).
 - **SW-4** At its activation the worker deletes each `wardrobe-` cache that is not the current one,
   `wardrobe-manifest` (SW-13) or `wardrobe-images` (SW-14). The cache name is
-  `wardrobe-shell-v15`; it went up for version 2 of the garments doc (GAR-5), then for design
+  `wardrobe-shell-v16`; it went up for version 2 of the garments doc (GAR-5), then for design
   system 0.7.1 and 0.7.2, then for the release notes, then for versions 3 and 4 of the doc, then
   for the sync (09-sync.md), then for the move to the new address (10-address.md), then for the tablet and desktop layout,
-  whose styles and views must not mix with the old ones, then for the shape photos (GAR-14), then for the pointer density (DSV-7), then for the garment editor of the desktop, then for the section paths (SW-7), then for the Close sign of the toast (DSV-8). A cache of another app of the origin, such as
+  whose styles and views must not mix with the old ones, then for the shape photos (GAR-14), then for the pointer density (DSV-7), then for the garment editor of the desktop, then for the section paths (SW-7), then for the Close sign of the toast (DSV-8), then for the confirm dialog (NAV-15). A cache of another app of the origin, such as
   `shopping-shell-v29`, stays.
 - **SW-5** The worker answers only `GET` requests of its own origin, and the images of other
   origins (SW-14). The proxy of the links (LNK-1) goes to the network.

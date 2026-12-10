@@ -1,6 +1,6 @@
 import { $, ui, off, shortcuts, state, storage, t, family, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
 import { bind as bindNav, renderNav, syncHistory, setView } from '#ui/nav';
-import { bind as bindWardrobe, renderWardrobe, closeGarmentSheet, addNewGarment, stepEditor, escEditor } from '#ui/wardrobe';
+import { bind as bindWardrobe, renderWardrobe, leaveGarmentSheet, addNewGarment, stepEditor, escEditor } from '#ui/wardrobe';
 import { keyAction, titleOf } from '#sections';
 import { visibleSections } from '#modules';
 import { bind as bindCombinations, renderCombinations } from '#ui/combinations';
@@ -11,6 +11,7 @@ import { readVersion, renderVersion, offerUpdate } from '#ui/update';
 import { bind as bindOnboarding, closeOnboarding, turnOnboarding } from '#ui/onboarding';
 import { bind as bindWhatsNew, startWhatsNew, isWhatsNewOpen, closeWhatsNew } from '#ui/whatsnew';
 import { bind as bindAccount, renderAccount, startAccount, goOnline, goOffline, goVisible, goStale, isAccountOpen, closeAccount, sessionNow } from '#ui/account';
+import { isAsking } from '#ui/dialog';
 import { readOAuthReturn } from '#session';
 import { familyOf } from '#families';
 import { findGarment } from '#garments';
@@ -53,6 +54,12 @@ const detailName = () => {
 
 const renderHeader = () => {
   // Below 840px an open garment shows with no title row: styles.css hides it (WAR-4).
+  if (ui.notFound) {
+    $('title').textContent = t('notFound.title');
+    document.title = `${t('notFound.title')} - ${t('app.name')}`;
+    $('subtitle').textContent = '';
+    return;
+  }
   $('title').textContent = t(`nav.${ui.view}`);
   document.title = titleOf({ view: ui.view, detail: detailName() }, t);
   $('subtitle').textContent = subtitle();
@@ -88,6 +95,8 @@ const renderAll = () => {
   renderVersion();
   renderInstall();
   renderAccount();
+  // The not-found view shows alone (NAV-14).
+  if (ui.notFound) document.querySelectorAll('main > section:not(#not-found), #header-add').forEach((node) => (node.hidden = true));
   syncHistory();
   moveFocus();
 };
@@ -117,6 +126,8 @@ document.addEventListener(
 );
 
 document.addEventListener('keydown', (event) => {
+  // The confirm dialog answers its own keys: Esc dismisses it (NAV-15).
+  if (isAsking()) return;
   // The account screens cover the app, the walkthrough too. Only Sign in over an open app closes (ACC-2).
   if (isAccountOpen()) {
     if (event.key === 'Escape') closeAccount();
@@ -158,7 +169,11 @@ document.addEventListener('keydown', (event) => {
     closeWhatsNew();
     return;
   }
-  if (ui.sheetOpen) closeGarmentSheet();
+  // The Esc that opens the confirm dialog must not also cancel it.
+  if (ui.sheetOpen) {
+    event.preventDefault();
+    leaveGarmentSheet();
+  }
   else if (ui.pane) escEditor();
   else if (ui.garmentId !== null || ui.combination !== null) {
     Object.assign(ui, { garmentId: null, combination: null });

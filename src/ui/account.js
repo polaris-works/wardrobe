@@ -8,6 +8,7 @@ import { apiUrl } from '#config';
 import { intlTag } from '#i18n';
 import { $, storage, state, stateLost, ui, t, lang, showToast, render, replaceDoc, setOnSave, exportDoc } from '#ui/context';
 import { openLayer, closeLayer } from '#ui/layer';
+import { ask } from '#ui/dialog';
 
 const SCREENS = ['login', 'waiting'];
 
@@ -151,7 +152,7 @@ const owner = () => {
 const enter = async (session) => {
   let result = await syncer.login(session);
   if (result === 'ask-export') {
-    if (window.confirm(t('account.exportAsk'))) exportDoc(state);
+    if (await ask({ title: t('account.exportAsk'), text: t('account.exportText'), confirm: t('settings.export'), cancel: t('action.skip') })) exportDoc(state);
     result = await syncer.login(session, { discard: true });
   }
   if (result === 'waiting') {
@@ -171,8 +172,8 @@ const logout = async () => {
   try {
     const result = await syncer.logout({ online: navigator.onLine });
     if (result === 'ask-export') {
-      if (!window.confirm(t('account.logoutAsk'))) return;
-      if (window.confirm(t('account.logoutExport'))) exportDoc(state);
+      if (!(await ask({ title: t('account.logoutAsk'), text: t('account.logoutText'), confirm: t('account.logout'), danger: true }))) return;
+      if (await ask({ title: t('account.logoutExport'), confirm: t('settings.export'), cancel: t('action.skip') })) exportDoc(state);
       await syncer.logout({ online: navigator.onLine, discard: true });
     }
     showError(null);

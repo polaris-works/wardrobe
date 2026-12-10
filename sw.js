@@ -1,4 +1,4 @@
-const CACHE = 'wardrobe-shell-v15';
+const CACHE = 'wardrobe-shell-v16';
 
 const SHELL = [
   './',
@@ -30,6 +30,7 @@ const SHELL = [
   './src/ui/whatsnew.js',
   './src/ui/account.js',
   './src/ui/layer.js',
+  './src/ui/dialog.js',
   './src/particles.js',
   './src/onboarding.js',
   './src/wada.js',

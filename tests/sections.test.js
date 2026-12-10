@@ -173,11 +173,12 @@ test('viewOf reads the last segment of the path, locally and under a deploy path
   assert.equal(viewOf('/wardrobe/fill-wardrobe'), 'fill');
   assert.equal(viewOf('/wardrobe/settings'), 'settings');
   assert.equal(viewOf('/settings/'), 'wardrobe');
+  assert.equal(viewOf('/wardrobe/index.html'), 'wardrobe');
 });
 
 test('viewOf is null for a path that is no section', () => {
   assert.equal(viewOf('/combinations'), null);
-  assert.equal(viewOf('/wardrobe/index.html'), null);
+  assert.equal(viewOf('/nope'), null);
 });
 
 test('pathOf and viewOf go both ways', () => {

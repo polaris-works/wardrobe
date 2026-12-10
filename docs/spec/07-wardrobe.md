@@ -309,7 +309,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   `toast.garmentDeleted` offers **Undo** until the user closes it (DSV-8). A doc that the sync puts in place hides an open **Undo** (SYNC-2).
 - **WAR-3** **Add garment** opens the sheet of a new garment; from 1024px in Wardrobe it opens the
   editor of WAR-13 in place of the sheet. Its head has the title and **Close**, its foot
-  **Save**, which Ctrl or ⌘+Enter also presses; **Close**, a tap on the veil or a drag down of the head closes it with no save. The
+  **Save**, which Ctrl or ⌘+Enter also presses; **Close**, Esc, a tap on the veil or a drag down of the head closes it with no save; when a field changed it first asks `editor.discardAsk` (NAV-15), and a no keeps the sheet. The
   sheet holds the name, the brand, the reference (GAR-13), the slot, the season, the formality
   (GAR-15) as a select of `formality.<level>` (`formality.unknown` for `''`), shown only while the
   rule `formality` is on (SET-4) and kept as it is in a save while it is hidden,

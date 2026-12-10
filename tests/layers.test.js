@@ -69,3 +69,8 @@ test('SHELL of sw.js has the style sheet and the icons', () => {
   const shell = read('sw.js');
   for (const file of ['./styles.css', './icons.svg']) assert.ok(shell.includes(`'${file}'`), file);
 });
+
+// The app asks in its own dialog (ui/dialog, UX TOUCH-10, TOUCH-11).
+test('no module calls window.confirm', () => {
+  assert.deepEqual(modules.filter((name) => /\bwindow\.confirm\b/.test(read(`src/${name}.js`))), []);
+});

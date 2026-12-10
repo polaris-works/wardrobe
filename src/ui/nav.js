@@ -18,10 +18,10 @@ const enter = (way) => {
 // `push` is false when the history already moved, on Back or Forward (NAV-10).
 export const setView = (view, push = true) => {
   // A draft of the editor is saved first; a failed save keeps it (WAR-13).
-  if (view === ui.view || !leaveEditor()) return;
-  const way = direction(ui.view, view, visibleSections(off));
+  if ((view === ui.view && !ui.notFound) || !leaveEditor()) return;
+  const way = ui.notFound ? 0 : direction(ui.view, view, visibleSections(off));
   if (ui.pane) closePane();
-  Object.assign(ui, { view, garmentId: null, combination: null });
+  Object.assign(ui, { view, garmentId: null, combination: null, notFound: false });
   if (push) history.pushState(null, '', pathOf(view));
   scroller.scrollTop = 0;
   render();
@@ -64,30 +64,42 @@ export const renderNav = () => {
   const sections = visibleSections(off);
   // A section of a module that went off sends the view to the first one that is on.
   if (!sections.includes(ui.view)) ui.view = sections[0];
-  // A path that is no section, or the section of a module that is off, shows the section shown (NAV-10).
-  if (viewOf(location.pathname) !== ui.view) history.replaceState(history.state, '', pathOf(ui.view));
+  // The section of a module that is off shows the section shown (NAV-10); a path that is no section
+  // keeps its URL and shows the not-found view (NAV-14).
+  if (!ui.notFound && viewOf(location.pathname) !== ui.view) history.replaceState(history.state, '', pathOf(ui.view));
+  $('not-found').hidden = !ui.notFound;
+  document.querySelectorAll('#not-found [data-view]').forEach((link) => {
+    link.closest('li').hidden = !sections.includes(link.dataset.view);
+  });
   document.querySelectorAll('.nav-item').forEach((button) => {
     showNavButton(button, sections.includes(button.dataset.view));
-    if (button.dataset.view === ui.view) button.setAttribute('aria-current', 'page');
+    if (button.dataset.view === ui.view && !ui.notFound) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
 };
 
 export const bind = () => {
-  // The path opens its section at start (NAV-10).
+  // The path opens its section at start (NAV-10), or the not-found view (NAV-14).
+  ui.notFound = viewOf(location.pathname) === null;
   ui.view = viewOf(location.pathname) ?? ui.view;
   // A detail of the URL opens over its section: the section is the root entry, and the first render
   // pushes the detail when it exists (NAV-10). An unknown id leaves only the section.
   const { garmentId, combination } = detailOf(location.search);
-  if (location.search) history.replaceState(null, '', pathOf(ui.view));
+  if (location.search && !ui.notFound) history.replaceState(null, '', pathOf(ui.view));
   if (ui.view === 'wardrobe') ui.garmentId = garmentId;
   if (ui.view === 'combinations') ui.combination = combination;
   // A child of the content that shows later must not come in from a side.
   scroller.addEventListener('animationend', (event) => {
     if (event.animationName === 'enter') scroller.classList.remove('enter-next', 'enter-previous');
   });
-  document.querySelectorAll('.nav-item').forEach((button) => {
-    button.addEventListener('click', () => setView(button.dataset.view));
+  // The items are links (NAV-1): a plain click changes the section in place; Ctrl, Shift, ⌘ or the
+  // middle button open the path in a new tab or window, as any link.
+  document.querySelectorAll('.nav-item, #not-found [data-view]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setView(link.dataset.view);
+    });
   });
   // A horizontal slide of a touch or a pen changes the section (NAV-2); a mouse drag selects. A text
   // field keeps its drag for the selection, and the image slider for its own swipe.
@@ -125,6 +137,11 @@ export const bind = () => {
       // A detail that opened before the `popstate` gets its entry after the handler: no push inside it.
       setTimeout(syncHistory);
     } else if (detailOpen()) closeDetail();
-    else setView(viewOf(location.pathname) ?? 'wardrobe', false);
+    else if (viewOf(location.pathname) === null) {
+      // Back to a path that is no section shows the not-found view again (NAV-14).
+      ui.notFound = true;
+      render();
+      $('title').focus();
+    } else setView(viewOf(location.pathname), false);
   });
 };

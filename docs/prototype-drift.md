@@ -18,30 +18,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 
 ## Entries
 
-## Not found · page — not-found view
-
-- **Direction:** → unbuilt
-- **Prototype:** 4b8f864, `prototype/not-found.html:6`
-- **Live:** `404.html`, `src/ui/nav.js`
-- **What changed:** An unknown path shows "Page not found", one sentence and links to the four sections; no "404" (UX NAV-8, NAV-9). Port: Task 12.
-- **Also needs:** catalogs; spec rule
-
-## Settings, garment sheet · dialog — in-app confirm
-
-- **Direction:** → unbuilt
-- **Prototype:** 4b8f864, `prototype/settings.html:5799`
-- **Live:** `index.html`, `src/ui/dialog.js`, `src/ui/account.js`, `src/ui/settings.js`, `src/ui/wardrobe.js`
-- **What changed:** One modal dialog with a question title, one confirm and one dismiss button replaces the five `window.confirm`; closing the garment sheet with a draft asks "Discard changes?" (UX TOUCH-10, TOUCH-11, FORM-12). Port: Task 12.
-- **Also needs:** catalogs; spec rule; a source test with no `window.confirm`
-
-## Palettes · combination — back label names Palettes
-
-- **Direction:** → unbuilt
-- **Prototype:** 4b8f864, `prototype/palettes.html:4975`
-- **Live:** `index.html`
-- **What changed:** The back control of an open combination says "Palettes", not "Back" (UX NAV-5). Port: Task 12.
-- **Also needs:** nothing
-
 ## All pages · forms — 16px controls below 840px
 
 - **Direction:** → unbuilt

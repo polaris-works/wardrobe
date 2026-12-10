@@ -80,7 +80,7 @@ the storage, the clock and the timer as parameters.
   owner goes on with the queue and the state. A login starts a run of its own; a run in progress
   with the token of before the login becomes stale, so its auth error cannot stop this sync.
 - **SYNC-9** An import replaces the garments of the account, so on every device. With a session
-  its question is `import.confirmAccount`, which says so. It is an explicit save: the next run
+  the text of its question `import.ask` (NAV-15) is `import.confirmAccount`, which says so. It is an explicit save: the next run
   sends a tombstone for each garment of the account that the device knows and the import does not
   hold, and an upsert for the others, with no regard to the guard of SYNC-2. A garment that another
   device added after the last sync, or a pulled record that the check dropped (SYNC-7), is not

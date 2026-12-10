@@ -18,7 +18,9 @@ Combinations says `combinations.pick`.
 
 - **NAV-1** The sections are `wardrobe`, `fill`, `combinations` and `settings`, in the order of
   `SECTIONS`. The navigation shows one item for each section that is on (MOD-1). The current one
-  has `aria-current="page"`, and its title is the title of the header.
+  has `aria-current="page"`, and its title is the title of the header. Each item is a link to the
+  path of its section (`pathOf`, NAV-10): a plain click changes the section in place; Ctrl, Shift,
+  ⌘ or the middle button open the path in a new tab or window.
 - **NAV-2** A horizontal slide of a touch or a pen (`slides`) of at least 60 px that starts in the
   header or the content, out of a row and of a field, goes to the next section (slide left) or the
   previous one (slide right). A mouse drag selects and changes no section. It stops at the first
@@ -26,7 +28,8 @@ Combinations says `combinations.pick`.
 - **NAV-3** Where a detail shows alone (`detailAlone`: a garment or a combination below 840px), a slide to the right of NAV-2, of a touch or a pen, closes it and shows its list again, which comes in
   from the left. A slide to the left still goes to the next section. A slide that starts on the image slider
   (WAR-4) moves the slider only. The **Back** of a detail
-  starts with an arrow that lines up with the content edge.
+  starts with an arrow that lines up with the content edge, and names the list it goes back to: the
+  **Back** of a combination reads `nav.combinations`.
 - **NAV-4** Below 600px the navigation is the bottom bar, `--nav-height` (56px) high, with the
   name of each section as text, no icon and no pill; the current one is in `--text` at
   `--weight-book`. No bar is above the title row: it is the first thing on the screen, clears
@@ -68,8 +71,9 @@ Combinations says `combinations.pick`.
 - **NAV-10** Each section has a path relative to the deploy (`pathOf`, `viewOf`): Wardrobe the
   deploy path itself and `wardrobe`, Fill `fill-wardrobe`, Palettes `palettes`, Settings
   `settings`. A change of section adds an entry of the history; Back and Forward show the section
-  of the entry, after NAV-7 closes an open detail. At start the path opens its section; a path that
-  is no section, or a section that is off (MOD-1), opens the section shown and replaces the URL.
+  of the entry, after NAV-7 closes an open detail. At start the path opens its section; a section
+  that is off (MOD-1) opens the section shown and replaces the URL; a path that is no section shows
+  the not-found view (NAV-14) and keeps its URL. `index.html` is a path of Wardrobe.
   A query of a detail that exists (NAV-7) opens it at start over its section: the URL of the section
   replaces the first entry and the detail gets its own entry, so **Back** shows the list. A garment
   or palette that does not exist, or a palette that is no integer, opens the section only, with
@@ -87,6 +91,16 @@ Combinations says `combinations.pick`.
 - **NAV-13** The first element of the body is **Skip to content** (`nav.skip`), a link to
   `main#main` (`tabindex="-1"`) out of sight until it has the focus, then at the top start over the
   header. It is the first stop of Tab.
+- **NAV-14** A path that is no section shows the not-found view alone, with its URL: the title
+  `notFound.title`, no summary, the sentence `notFound.text` and a link to each section that is on,
+  which opens it as an item of the navigation. No item is current. Back to such a path shows the
+  view again. Pages answers an unknown path with `404.html`, the copy of `index.html` that the
+  deploy writes.
+- **NAV-15** A question before an action is the app's own dialog (`ask` of `src/ui/dialog.js`), never
+  `window.confirm`: a native modal `dialog` held as a layer (NAV-12), with a title that asks the
+  question, an optional line on what happens, then the dismiss (`action.cancel` unless named) and
+  the action by name, in the colour of danger when it destroys data. Only the action answers yes;
+  the dismiss, Esc and a tap on the backdrop answer no. While it asks, the keys of the app wait.
 
 ## Modules
 
@@ -117,7 +131,7 @@ Combinations says `combinations.pick`.
   its head and its help in a column of `--panel-width` at the left, its rows at the right, the
   groups split by a line.
 - **SET-3** **Delete all data** is the last row of Backup, in the colour of danger at normal
-  weight, with a chevron. It asks `reset.confirm`, or `reset.confirmLocal` with a session, which also says that
+  weight, with a chevron. It asks `reset.ask` with `reset.confirm` (NAV-15), or `reset.askLocal` with `reset.confirmLocal` with a session, which also says that
   the session closes and that the garments of the account stay on the server. A yes first stops the
   sync (SYNC-10), then removes each `localStorage` key of the app, `wardrobe.*` (`resetAll`),
   and no key of another app of the origin, then loads the page again: the app starts as a new
