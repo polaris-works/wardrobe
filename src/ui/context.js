@@ -180,8 +180,16 @@ export const setOnSave = (fn) => {
   onSave = fn;
 };
 
+// True once the app asked for persistent storage (SW-15).
+let persistAsked = false;
+
 // `explicit` marks an import (SYNC-9): its save deletes the garments of the account that it lacks.
+// It is also a gesture of the user, so the app asks there for persistent storage, once (SW-15).
 export const commit = (next, { explicit = false } = {}) => {
+  if (explicit && !persistAsked) {
+    persistAsked = true;
+    navigator.storage?.persist?.().catch(() => {});
+  }
   state = next;
   const saved = storage !== null && saveDoc(storage, GARMENTS_KEY, state);
   render();

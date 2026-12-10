@@ -184,7 +184,10 @@ document.addEventListener('visibilitychange', goVisible);
 // SYNC-12: a change of the stored garments or sync by another tab loads this tab again.
 window.addEventListener('storage', goStale);
 if (!storage) showToast(t('error.noStorage'));
-navigator.storage?.persist?.().catch(() => {});
+// SW-16: the first worker to take control of a page with none makes the app work offline.
+if (navigator.serviceWorker && !navigator.serviceWorker.controller) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => showToast(t('toast.offlineReady')), { once: true });
+}
 navigator.serviceWorker?.register('./sw.js').catch(() => {});
 // The worker drops the cached images that no garment keeps any more (SW-14).
 navigator.serviceWorker?.ready

@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- The first time the app is ready to work with no connection, it says so. It no longer asks for storage permission when it starts.
 - An open garment or palette has its own address: a reload opens it again, and Back goes to its list.
 - **Settings > Preferences** has a **Keyboard shortcuts** switch. Turn it off if the number keys and N change the screen when you do not want them to.
 - On a narrow phone no screen is cut at the side, and a setting puts its value under its name when there is no room.

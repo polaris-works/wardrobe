@@ -49,6 +49,10 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
   opaque since it comes from another origin, is stored. At each start `src/app.js` sends
   `{ type: 'images', urls }` with the images of every garment, and the worker deletes each cached
   image that is not in `urls`. An image seen once with a connection shows with no connection.
+- **SW-15** The app asks for persistent storage (`navigator.storage.persist`) once in the life of
+  the page, at the first explicit save of `commit` (an import, SYNC-9), and never at start (UX PWA-5).
+- **SW-16** When a start has no controlling worker, the first `controllerchange` shows the status
+  toast `toast.offlineReady`, with no action (UX PWA-3). A start that has a worker shows nothing.
 
 ### Result for the user
 

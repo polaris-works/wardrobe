@@ -26,14 +26,6 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 - **What changed:** `--control: light-dark(#8a8985, #6b6b67)` reaches 3:1 on `--surface` and `--bg` in both themes (UX VIS-1, VIS-2). The dark `--muted` keeps #b4b4b4 (8.49:1). Port: Task 11, through the design system.
 - **Also needs:** a `pwa-design-system` release and sync; remove the prototype override
 
-## All pages · toast — Ready to use offline
-
-- **Direction:** → unbuilt
-- **Prototype:** 2ab66f4, `prototype/css/styles.css:2173`
-- **Live:** `src/app.js`
-- **What changed:** After the first install of the worker, one status toast with no action (UX PWA-3). Port: Task 10.
-- **Also needs:** `toast.offlineReady` in every catalog; `docs/spec/02-offline-version.md`
-
 ## Not found · page — not-found view
 
 - **Direction:** → unbuilt

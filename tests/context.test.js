@@ -23,6 +23,18 @@ const context = await import('#ui/context');
 
 const withGarments = (...ids) => ({ ...context.state, garments: ids.map((id) => ({ id, name: id })) });
 
+// First: the request is once for the life of the module.
+test('only an explicit save asks once for persistent storage (UX PWA-5)', () => {
+  let calls = 0;
+  globalThis.navigator.storage = { persist: async () => (calls += 1) };
+  context.commit(withGarments());
+  assert.equal(calls, 0);
+  context.commit(withGarments(), { explicit: true });
+  context.commit(withGarments(), { explicit: true });
+  assert.equal(calls, 1);
+  delete globalThis.navigator.storage;
+});
+
 test('commit calls the save hook only when the save succeeded, with explicit', () => {
   const calls = [];
   context.setOnSave((doc, options) => calls.push([doc, options]));

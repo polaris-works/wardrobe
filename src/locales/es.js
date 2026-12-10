@@ -172,6 +172,7 @@ export default {
   'version.unknown': 'Sin conexión',
   'toast.close': 'Cerrar',
   'toast.undo': 'Deshacer',
+  'toast.offlineReady': 'Lista para usar sin conexión.',
   'toast.update': 'Hay una versión nueva.',
   'toast.imported': 'Copia importada.',
   'import.confirm': '¿Sustituir los datos por la copia ({items})?',

@@ -172,6 +172,7 @@ export default {
   'version.unknown': 'Offline',
   'toast.close': 'Close',
   'toast.undo': 'Undo',
+  'toast.offlineReady': 'Ready to use offline.',
   'toast.update': 'A new version is ready.',
   'toast.imported': 'Backup imported.',
   'import.confirm': 'Replace the data with the backup ({items})?',
