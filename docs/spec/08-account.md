@@ -74,8 +74,8 @@ with `fetch`, with no SDK. The garments of an approved account sync between its 
 ## Set-up outside the app
 
 - The server has a row in `apps`: slug `wardrobe`, url `https://attire.polarisworks.duckdns.org/`.
-- The Google OAuth client has the redirect URIs `https://attire.polarisworks.duckdns.org/`,
+- The Google OAuth client `artisandevs-auth` (Google Cloud project Polaris Works) has the
+  redirect URIs `https://attire.polarisworks.duckdns.org/`,
   `https://attire.artisandevs.duckdns.org/` (legacy),
-  `https://polaris-works.github.io/wardrobe/`,
-  `http://localhost:4890/` (`docker compose up -d` or `npm run serve`) and
-  `http://localhost:8081/` (legacy).
+  `https://polaris-works.github.io/wardrobe/` and
+  `http://localhost:4890/` (`docker compose up -d` or `npm run serve`).
