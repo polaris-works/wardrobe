@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.4.0 - 2026-12-11
+
 - En el móvil, tocar un campo de texto ya no amplía la pantalla. Las flechas de las fotos de una prenda salen también en una pantalla táctil. La barra del móvil toma el color del tema que elegiste.
 - Las opciones del menú son enlaces: Ctrl+clic o un clic con la rueda abre una sección en una pestaña nueva.
 - Una dirección que la app no conoce muestra **Página no encontrada** con un enlace a cada sección.
