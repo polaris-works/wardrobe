@@ -46,3 +46,10 @@ test('the components of the app are documented in styles.css (DSV-3)', () => {
 test('styles.css has the versions of a shared component: switch, nav-bar, app-header, pane in Wardrobe, segmented in wardrobe-cards and fit-pick, list-group in settings (DSV-3)', () => {
   assert.deepEqual([...read('styles.css').matchAll(/\/\*\s*@extends\s+([\w-]+)/g)].map(([, name]) => name), ['switch', 'nav-bar', 'app-header', 'pane', 'segmented', 'segmented', 'list-group']);
 });
+
+test('below 600px the random outfit comes before the grid, in the reading order of the DOM (WAR-9)', () => {
+  const css = read('styles.css');
+  assert.match(css, /\.pane\.single:not\(\[data-detail\]\) > \.pane-list:has\(> \.wardrobe-side\) \{\s*display: flex;\s*flex-direction: column;/);
+  assert.match(css, /\.wardrobe-side \{\s*order: -1;/);
+  assert.match(css, /@media \(min-width: 600px\) \{\s*\.pane\.single:not\(\[data-detail\]\) > \.pane-list:has\(> \.wardrobe-side\) \{\s*display: revert-layer;\s*\}\s*\.wardrobe-side \{\s*order: 0;/);
+});

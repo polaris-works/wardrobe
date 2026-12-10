@@ -1233,13 +1233,12 @@
 
   /* @component wardrobe-side
      @scope wardrobe
-     @summary The side of the wardrobe: the random outfit. After the grid or the empty state, and from 1024px a column beside it that stays in sight.
+     @summary The side of the wardrobe: the random outfit. Before the grid below 600px, after the grid or the empty state up to 1024px, and from 1024px a column beside it that stays in sight.
      @example <div class="wardrobe-side" style="width: 360px"><aside class="random-panel"><div class="random-panel-head"><h2 class="random-panel-title">Random outfit</h2></div><p class="empty-state inline">No outfit with these garments.</p></aside></div> */
   .wardrobe-side {
     display: flex;
     flex-direction: column;
     gap: var(--space-7);
-    margin-top: var(--space-7);
   }
 
   .wardrobe-side:not(:has(> :not([hidden]))) {
@@ -1250,6 +1249,31 @@
   @media (min-width: 840px) {
     [data-detail] .wardrobe-side {
       display: none;
+    }
+  }
+
+  /* On a phone the random outfit comes first, above the grid; the DOM keeps it after, for reading order. */
+  .pane.single:not([data-detail]) > .pane-list:has(> .wardrobe-side) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wardrobe-side {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: var(--space-7);
+  }
+
+  /* From 600px it follows the grid; the pane-list takes back the display of the layouts layer. */
+  @media (min-width: 600px) {
+    .pane.single:not([data-detail]) > .pane-list:has(> .wardrobe-side) {
+      display: revert-layer;
+    }
+
+    .wardrobe-side {
+      order: 0;
+      margin-top: var(--space-7);
+      margin-bottom: 0;
     }
   }
 

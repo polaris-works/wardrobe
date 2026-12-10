@@ -372,8 +372,9 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **WAR-8** While a new garment has no measure line with a name or a value, the lines are the
   measures of its slot (GAR-10), with their units and no value; a change of the slot changes
   them.
-- **WAR-9** With one garment or more, the panel **Random outfit** follows the grid, and from
-  1024px is in a column of `--panel-width` beside it that stays in sight. It holds its title, the
+- **WAR-9** With one garment or more, the panel **Random outfit** comes before the grid below
+  600px, as the first part of Wardrobe (the DOM keeps it after the grid), follows the grid up to
+  1024px, and from 1024px is in a column of `--panel-width` beside it that stays in sight. It holds its title, the
   season filter, one outfit of OUT-9 as a card of WAR-5 (its pictures follow WAR-11), and **Another**, which takes another
   outfit (OUT-9 `except`). With no outfit it shows `wardrobe.noRandom` and no **Another**. The
   first render takes an outfit, and a change of the season filter, of the matching choice, of the family or of the garments takes a new
