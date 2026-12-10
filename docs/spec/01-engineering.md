@@ -41,12 +41,13 @@
 | `src/ui/combinations.js` | The Combinations section, its family, its filters, its list and its detail, and the choice of the family | `families`, `outfits`, `ui/context`, `ui/outfit` |
 | `src/ui/fill.js` | The Fill tab: its season filter, its ranked rows and the tap that opens a filled garment | `fill`, `outfits`, `palette`, `families`, `ui/context`, `ui/outfit`, `ui/wardrobe` |
 | `src/ui/outfit.js` | The swatch, the image and the picture of a garment, the colour band, the strip, the colour fields, the looks, the season filter and the outfits of each combination, cached | `garments`, `palette`, `outfits`, `matching`, `ui/context`, `ui/controls` |
-| `src/ui/wardrobe.js` | The Wardrobe section, its rows, its detail, its sheet, the editor of the detail pane and the missing basics | `ds/sheet`, `garments`, `brands`, `links`, `palette`, `outfits`, `basics`, `measures`, `editor`, `device`, `ui/context`, `ui/controls`, `ui/outfit` |
+| `src/ui/wardrobe.js` | The Wardrobe section, its rows, its detail, its sheet, the editor of the detail pane and the missing basics | `ds/sheet`, `garments`, `brands`, `links`, `palette`, `outfits`, `basics`, `measures`, `editor`, `device`, `ui/context`, `ui/layer`, `ui/controls`, `ui/outfit` |
 | `src/ui/settings.js` | Settings, Delete all data (SET-3), the matching rules (SET-4), and the text of the page in its language | `garments`, `storage`, `i18n`, `modules`, `matching`, `families`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/combinations` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
-| `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
-| `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context` |
-| `src/ui/account.js` | The account screens, the group Account of Settings, and the sync of the app: the login, the logout, the auth stop, the window events and the offline note (ACC-1 to ACC-12, SYNC-3, SYNC-10 to SYNC-12) | `pocketbase`, `syncer`, `session`, `config`, `i18n`, `ui/context` |
+| `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/layer`, `ui/controls` |
+| `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context`, `ui/layer` |
+| `src/ui/account.js` | The account screens, the group Account of Settings, and the sync of the app: the login, the logout, the auth stop, the window events and the offline note (ACC-1 to ACC-12, SYNC-3, SYNC-10 to SYNC-12) | `pocketbase`, `syncer`, `session`, `config`, `i18n`, `ui/context`, `ui/layer` |
+| `src/ui/layer.js` | The modal layer: the app below it inert, Tab held inside it, and the focus back on close (NAV-12) | nothing |
 | `src/app.js` | Wires the views, the global keys, the service worker and the update check | all of the above |
 
 ## Code rules
@@ -136,6 +137,7 @@ in [09-sync.md](09-sync.md).
 | `tests/markup.test.js` | `index.html` holds no text of its own; the sheet, the walkthrough and the account markup |
 | `tests/aliases.test.js` | The import map against `package.json`; each `#ds/` alias names a vendored module; each named import of a module of src is an export of its target |
 | `tests/layers.test.js` | The layer rules and `SHELL` (ENG-16) |
+| `tests/layer.test.js` | The Tab step of a modal layer and the control that takes the focus back on its close (NAV-12) |
 | `tests/context.test.js` | The save hook after the render, and the Undo that a merged doc hides (SYNC-2) |
 | `tests/design.test.js` | Each rule of `vendor/design-system/rules.js` over the two stylesheets, `index.html`, `icons.svg`, `src/ui/` and `designs/`; the components of the app |
 | `tests/vendor.test.js` | The copy of the design system: its files and hashes, its place in `index.html`, `designs/index.html` and `SHELL`, no copied rule in `styles.css` (DSV-1 to DSV-3) |

@@ -46,6 +46,11 @@ test('the imports among the views have no cycle', () => {
   for (const name of views) assert.equal(visit(name, []), null);
 });
 
+// tests/layer.test.js runs ui/layer under node, with no DOM to import.
+test('ui/layer imports no module', () => {
+  assert.deepEqual(importsOf('ui/layer'), []);
+});
+
 test('only the owner assigns a shared value', () => {
   for (const [owner, names] of Object.entries(OWNED)) {
     const assignment = new RegExp(`^\\s*(?:${names.join('|')})\\s*=(?!=)`, 'm');

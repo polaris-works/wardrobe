@@ -7,6 +7,7 @@ import { loadSession, dropSession, routeAtStart, savePending, takePending, loadO
 import { apiUrl } from '#config';
 import { intlTag } from '#i18n';
 import { $, storage, state, stateLost, ui, t, lang, showToast, render, replaceDoc, setOnSave, exportDoc } from '#ui/context';
+import { openLayer, closeLayer } from '#ui/layer';
 
 const SCREENS = ['login', 'waiting'];
 
@@ -70,6 +71,8 @@ const show = (name, { canClose = false } = {}) => {
   closable = name === 'login' && canClose;
   $('auth').hidden = name === null;
   for (const id of SCREENS) $(id).hidden = id !== name;
+  if (name) openLayer($('auth'), document.activeElement);
+  else closeLayer($('title'), $('auth'));
   if (name) {
     $('auth').setAttribute('aria-labelledby', `${name}-title`);
     $(`${name}-title`).focus();

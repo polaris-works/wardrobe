@@ -29,6 +29,7 @@ const SHELL = [
   './src/ui/onboarding.js',
   './src/ui/whatsnew.js',
   './src/ui/account.js',
+  './src/ui/layer.js',
   './src/particles.js',
   './src/onboarding.js',
   './src/wada.js',

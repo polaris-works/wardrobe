@@ -3,6 +3,7 @@ import { slideDirection } from '#sections';
 import { saveOnboarded } from '#storage';
 import { $, el, storage, ui, t, guardClick } from '#ui/context';
 import { icon } from '#ui/controls';
+import { openLayer, closeLayer } from '#ui/layer';
 
 // A part of a page text: plain text, or a key with an optional icon. A key with an icon and no
 // text gets the name of its control (`onboarding.icon.<name>`). A bold part is in a <strong>.
@@ -21,11 +22,12 @@ const keyNode = ({ text, key, icon: name, strong }) => {
 export const renderOnboarding = () => {
   const open = ui.onboarding !== null;
   $('onboarding').hidden = !open;
-  // The walkthrough covers the app: no tap, no slide and no focus goes below it.
-  document.querySelectorAll('.app-header, main, .nav-bar').forEach((node) => {
-    node.inert = open;
-  });
-  if (!open) return;
+  // The walkthrough covers the app: no tap, no slide and no focus goes below it (NAV-12).
+  if (!open) {
+    closeLayer($('title'), $('onboarding'));
+    return;
+  }
+  openLayer($('onboarding'), document.activeElement);
   const page = PAGES[ui.onboarding];
   // An SVG element has no `hidden` property, so the attribute is set.
   document.querySelectorAll('#onboarding svg[data-page]').forEach((drawing) => {
@@ -46,12 +48,12 @@ const openOnboarding = () => {
   $('onboarding-next').focus();
 };
 
-// A close marks the walkthrough as seen. With no storage it shows only from Settings.
+// A close marks the walkthrough as seen. With no storage it shows only from Settings. The focus goes
+// back to Show walkthrough, else to the title of the view (NAV-12).
 export const closeOnboarding = () => {
   ui.onboarding = null;
   if (storage) saveOnboarded(storage);
   renderOnboarding();
-  if (ui.view === 'settings') $('show-onboarding').focus();
 };
 
 // Shows the next page for 1 and the previous one for -1. The page comes in from its side.

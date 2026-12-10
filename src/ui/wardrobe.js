@@ -6,6 +6,7 @@ import { outfitsWith, outfitKey, randomOutfit, countKey } from '#outfits';
 import { FITS, measuresOf } from '#measures';
 import { suggestBrands } from '#brands';
 import { $, el, ui, state, t, lang, textOf, apply, render, showToast, cards, matching, family } from '#ui/context';
+import { openLayer, closeLayer } from '#ui/layer';
 import { icon } from '#ui/controls';
 import { swatch, remoteImage, renderOutfits, picture, smallPicture, colorBand, seasonFilter, outfitList } from '#ui/outfit';
 import { neighbour, leaveAction, escAction, syncAction } from '#editor';
@@ -571,6 +572,9 @@ export const renderWardrobe = () => {
   $('garment-previous').disabled = neighbour(ui.order, ui.garmentId, -1) === null;
   $('garment-next').disabled = neighbour(ui.order, ui.garmentId, 1) === null;
   $('garment-sheet').hidden = !ui.sheetOpen;
+  // Every open and close of the sheet passes here, also the move across 1024px (NAV-12).
+  if (ui.sheetOpen) openLayer($('garment-sheet'), document.activeElement);
+  else closeLayer($('title'), $('garment-sheet'));
 };
 
 export const bind = () => {

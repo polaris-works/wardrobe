@@ -72,6 +72,11 @@ Combinations says `combinations.pick`.
   Forward too, moves the focus to the title of the view. A detail that opens moves the focus to its
   heading; a detail that closes gives it back to the card or the row that opened it, else to the
   title of the view. The editor of the pane keeps its own focus (WAR-13).
+- **NAV-12** A modal layer (the garment sheet, What's new, the walkthrough, the account screens)
+  holds the focus (`src/ui/layer.js`): while it is open the header, the content and the navigation
+  are `inert`, and Tab and Shift+Tab wrap among its controls (`trapStep`). Its close gives the focus
+  back to the control that opened it while that control is on the page, else to the title of the
+  view (`returnTarget`).
 
 ## Modules
 
