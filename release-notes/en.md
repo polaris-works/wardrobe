@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.5.0 - 2026-12-11
+
 - **Settings > Matching** has **Colour tolerance**: how close a garment must be to a colour of a palette. **Normal**, the new default, accepts nearer shades than before, so you get more outfits. **Strict** works as before, and **Loose** gives the most outfits.
 
 ## 0.4.0 - 2026-12-11

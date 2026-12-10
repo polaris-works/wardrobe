@@ -4,6 +4,10 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+No change.
+
+## 0.5.0 - 2026-12-11
+
 - **Colour tolerance** (MAT-1, MAT-7, OUT-1, OUT-2, OUT-11, BAS-2, FIL-3, FIL-4, FIL-7, FAM-4, SET-4): the matching choice gets `tolerance`, a key of `TOLERANCES` (`strict` 10, `normal` 15, `loose` 20; default `normal`), and `matchMax(match)` gives its limit. The fixed limit of 10 left 63 of the 159 palette colours with no other colour in reach, so most garments matched only their exact colour. `outfitsFor`, `outfitsWith`, `whyNone`, `missingBasics`/`covers` and `fillSuggestions` read the limit from `match`; `MATCH_MAX` is now the default limit, 15. The Fill caches of near pairs key on the limit. `DISTINCT_MIN` of the generated families stays 10, now tied to `strict`. Settings > Matching starts with the select row **Colour tolerance**. The module table lets `basics` and `ui/fill` import `matching`.
 
 ## 0.4.0 - 2026-12-11
