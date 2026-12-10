@@ -16,10 +16,10 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
   never a mix of two deploys. It then takes control at once (`skipWaiting`, `clients.claim`).
 - **SW-4** At its activation the worker deletes each `wardrobe-` cache that is not the current one,
   `wardrobe-manifest` (SW-13) or `wardrobe-images` (SW-14). The cache name is
-  `wardrobe-shell-v13`; it went up for version 2 of the garments doc (GAR-5), then for design
+  `wardrobe-shell-v14`; it went up for version 2 of the garments doc (GAR-5), then for design
   system 0.7.1 and 0.7.2, then for the release notes, then for versions 3 and 4 of the doc, then
   for the sync (09-sync.md), then for the move to the new address (10-address.md), then for the tablet and desktop layout,
-  whose styles and views must not mix with the old ones, then for the shape photos (GAR-14), then for the pointer density (DSV-7), then for the garment editor of the desktop. A cache of another app of the origin, such as
+  whose styles and views must not mix with the old ones, then for the shape photos (GAR-14), then for the pointer density (DSV-7), then for the garment editor of the desktop, then for the section paths (SW-7). A cache of another app of the origin, such as
   `shopping-shell-v29`, stays.
 - **SW-5** The worker answers only `GET` requests of its own origin, and the images of other
   origins (SW-14). The proxy of the links (LNK-1) goes to the network.
@@ -27,7 +27,9 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
   goes into the cache in the background for the next start. The query of the URL is ignored for
   the match.
 - **SW-7** A request with no cached copy goes to the network. If a navigation fails, the worker
-  answers with the cached `index.html`.
+  answers with the cached `index.html`. A navigation to a path whose last segment has no dot (a
+  section, NAV-10) is answered as `index.html` of its directory (`pageKey`), from the cache when it
+  has one.
 - **SW-8** A request with the `latest` parameter goes to the network only (VER-5).
 - **SW-9** The message `{ type: 'refresh' }` downloads the full shell again and answers `{ ok }`
   on the message port.

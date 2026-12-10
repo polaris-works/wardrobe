@@ -121,7 +121,7 @@ in [09-sync.md](09-sync.md).
 | `tests/pocketbase.test.js` | The client of the account server and its URL (ACC-3, ACC-4, ACC-6, SYNC-4) |
 | `tests/session.test.js` | The session, the start route, the pending sign-in and the return URL (ACC-1, ACC-4, ACC-5) |
 | `tests/install.test.js` | The install offer states (INS-1) |
-| `tests/sw.test.js` | The manifest text that the worker puts in place (SW-13), the images (SW-14) and the release notes in `SHELL` (VER-21) |
+| `tests/sw.test.js` | The manifest text that the worker puts in place (SW-13), the images (SW-14), the release notes in `SHELL` (VER-21) and the page of a navigation (SW-7) |
 | `tests/device.test.js` | The width classes, the pointer class and the media widths of `styles.css` (DSV-5, DSV-7) |
 | `tests/editor.test.js` | The state rules of the garment editor |
 | `tests/sections.test.js` | The slide between sections and the path of each section |

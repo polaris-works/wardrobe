@@ -7,8 +7,9 @@ import { SHAPES } from '#garments';
 
 // sw.js is a classic script: run it with a stub `self` and return its pure functions.
 const source = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-const { localizeManifest, SHELL, staleCaches } = vm.runInNewContext(`${source}\n;({ localizeManifest, SHELL, staleCaches })`, {
+const { localizeManifest, pageKey, SHELL, staleCaches } = vm.runInNewContext(`${source}\n;({ localizeManifest, pageKey, SHELL, staleCaches })`, {
   self: { addEventListener: () => {} },
+  URL,
 });
 
 // An object of the vm realm has another Object.prototype: compare a plain copy.
@@ -86,10 +87,21 @@ test('SHELL has the release notes of each language, so they show offline (VER-21
 
 // A shared origin holds the caches of every app there.
 test('the activate deletes only the old caches of this app, never those of another app (SW-4)', () => {
-  const keys = ['wardrobe-shell-v12', 'wardrobe-shell-v13', 'wardrobe-manifest', 'wardrobe-images', 'shopping-shell-v29', 'shopping-manifest', 'lists-shell-v1'];
-  assert.deepEqual(plain(staleCaches(keys)), ['wardrobe-shell-v12']);
+  const keys = ['wardrobe-shell-v13', 'wardrobe-shell-v14', 'wardrobe-manifest', 'wardrobe-images', 'shopping-shell-v29', 'shopping-manifest', 'lists-shell-v1'];
+  assert.deepEqual(plain(staleCaches(keys)), ['wardrobe-shell-v13']);
 });
 
 test('SHELL has the photo of each shape, so a garment with no image shows one offline (GAR-14)', () => {
   for (const shape of SHAPES) assert.ok(SHELL.includes(`./icons/shapes/${shape}.png`), shape);
+});
+
+test('pageKey answers a navigation to a section with the index.html of its directory', () => {
+  assert.equal(pageKey('https://x.io/wardrobe/palettes', true), 'https://x.io/wardrobe/index.html');
+  assert.equal(pageKey('https://x.io/wardrobe/', true), 'https://x.io/wardrobe/index.html');
+  assert.equal(pageKey('http://localhost:4890/settings?code=1', true), 'http://localhost:4890/index.html');
+});
+
+test('pageKey keeps a file and a request that is no navigation', () => {
+  assert.equal(pageKey('https://x.io/wardrobe/form-landing.html', true), 'https://x.io/wardrobe/form-landing.html');
+  assert.equal(pageKey('https://x.io/wardrobe/palettes', false), 'https://x.io/wardrobe/palettes');
 });

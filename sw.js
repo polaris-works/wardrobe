@@ -1,4 +1,4 @@
-const CACHE = 'wardrobe-shell-v13';
+const CACHE = 'wardrobe-shell-v14';
 
 const SHELL = [
   './',
@@ -143,19 +143,26 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// SW-7: a navigation to a section path (no dot in its last segment, NAV-10) is the app shell.
+const pageKey = (url, navigate) => {
+  if (!navigate || new URL(url).pathname.split('/').pop().includes('.')) return url;
+  return new URL('index.html', url).href;
+};
+
 // Fetches a fresh copy past the HTTP cache and stores it for the next launch.
-const refresh = async (cache, request) => {
-  const response = await fetch(request.url, { cache: 'no-cache' });
-  if (response.ok) await cache.put(request.url, response.clone());
+const refresh = async (cache, url) => {
+  const response = await fetch(url, { cache: 'no-cache' });
+  if (response.ok) await cache.put(url, response.clone());
   return response;
 };
 
 // Stale-while-revalidate: answer from the cache at once, refresh in the background.
 const respond = async (event) => {
   const { request } = event;
+  const url = pageKey(request.url, request.mode === 'navigate');
   const cache = await caches.open(CACHE);
-  const cached = await cache.match(request.url, { ignoreSearch: true });
-  const fresh = refresh(cache, request);
+  const cached = await cache.match(url, { ignoreSearch: true });
+  const fresh = refresh(cache, url);
   if (cached) {
     event.waitUntil(fresh.catch(() => {}));
     return cached;
