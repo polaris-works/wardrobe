@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- On a phone, tapping a text field no longer zooms the screen. The arrows of a garment's photos show on a touch screen too. The bar of the phone takes the colour of the theme you chose.
 - The menu items are links: Ctrl+click or a middle click opens a section in a new tab.
 - An address that the app does not know shows **Page not found** with a link to each section.
 - Questions such as **Delete all data?** show in the app's own window. Closing the garment form after a change asks before it discards it.

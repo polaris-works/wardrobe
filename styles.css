@@ -14,6 +14,8 @@
     --grid-gap-wide: 16px;
     --grid-row-gap-wide: 24px;
     --section-title: 1rem;
+    /* The text of a field on a phone: 16px, so the phone does not zoom in on focus (UX FORM-9). */
+    --field-text: 1rem;
     /* The compact chips of the filters (Blanco): under --tap, as a second way to a choice. */
     --chip-compact: 36px;
     --title-row-space: 40px;
@@ -410,6 +412,9 @@
       transform: scaleX(-1);
     }
 
+    /* A touch screen has no hover: there the arrows always show (UX TOUCH-20). */
+    [data-pointer="coarse"] .image-slider > .image-slider-prev,
+    [data-pointer="coarse"] .image-slider > .image-slider-next,
     .image-slider:hover > .image-slider-prev,
     .image-slider:hover > .image-slider-next,
     .image-slider-prev:focus-visible,
@@ -2520,6 +2525,48 @@
 
     [data-pointer="fine"] .settings .settings-row:has(> .select):hover {
       background: none;
+    }
+  }
+}
+
+@layer screens {
+  /* A field under 16px makes a phone zoom in on focus (UX FORM-9): below 840px the text of every
+     input, select and text area is --field-text; from 840px each takes its size of the components again. */
+  input,
+  select,
+  textarea {
+    font-size: var(--field-text);
+  }
+
+  @media (min-width: 840px) {
+    input,
+    select,
+    textarea {
+      font-size: revert-layer;
+    }
+  }
+
+  /* The end of a sheet's scroll does not scroll or reload the page under it (UX PWA-7). */
+  .sheet-body {
+    overscroll-behavior: contain;
+  }
+
+  /* The bars and the buttons are the app's own controls, not text to copy (UX PWA-8): a long press
+     does not select them. */
+  .app-header,
+  .nav-bar,
+  .button,
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Installed (UX PWA-6): a pull at the top must not reload the app under an open form. Install the
+     app already hides there (INS-*, src/ui/install.js). */
+  @media (display-mode: standalone) {
+    body {
+      overscroll-behavior-y: none;
     }
   }
 }

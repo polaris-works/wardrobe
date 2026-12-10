@@ -60,3 +60,13 @@ test('no screen has a wordmark bar on a phone, and the header clears the status 
   }
   assert.match(read('styles.css'), /\.app-header \{[^}]*padding-top: calc\(var\(--space-5\) \+ env\(safe-area-inset-top\)\);/);
 });
+
+test('a sheet body keeps its scroll, the installed app has its own rules, and phone fields are 16px (UX FORM-9, PWA-6, PWA-7, PWA-8)', () => {
+  const app = read('styles.css');
+  assert.match(app, /\.sheet-body\s*\{[^}]*overscroll-behavior:\s*contain/);
+  assert.match(app, /@media \(display-mode: standalone\)/);
+  assert.match(app, /--field-text: 1rem;/);
+  assert.match(app, /\n  input,\s*select,\s*textarea\s*\{\s*font-size: var\(--field-text\)/);
+  assert.match(app, /@media \(min-width: 840px\)\s*\{\s*input,\s*select,\s*textarea\s*\{\s*font-size: revert-layer/);
+  assert.match(app, /\[data-pointer="coarse"\] \.image-slider > \.image-slider-prev/);
+});

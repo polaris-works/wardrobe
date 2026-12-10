@@ -65,7 +65,15 @@ export let t = translator(lang);
 
 // The colours: `light` or `dark` override the phone, in styles.css; `system` follows it.
 export let theme = storage ? loadTheme(storage) : 'system';
-document.documentElement.dataset.theme = theme;
+
+// The bar colour of the phone follows the chosen theme: both metas take its --bg, or each its own with `system`.
+const themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')];
+const themeBg = Object.fromEntries(themeMetas.map((meta) => [meta.media.includes('dark') ? 'dark' : 'light', meta.content]));
+const applyTheme = () => {
+  document.documentElement.dataset.theme = theme;
+  for (const meta of themeMetas) meta.content = themeBg[theme] ?? themeBg[meta.media.includes('dark') ? 'dark' : 'light'];
+};
+applyTheme();
 
 // The pictures of the wardrobe cards: `photos` or `color` (WAR-11).
 export let cards = storage ? loadCards(storage) : 'photos';
@@ -257,7 +265,7 @@ export const setLanguage = (code) => {
 export const setTheme = (value) => {
   theme = ['light', 'dark'].includes(value) ? value : 'system';
   if (storage) saveTheme(storage, theme);
-  document.documentElement.dataset.theme = theme;
+  applyTheme();
 };
 
 export const setCards = (value) => {

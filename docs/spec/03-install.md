@@ -10,6 +10,8 @@ Rules of `src/install.js` and `src/ui/install.js`.
   makes it `idle`.
 - **INS-3** An app that starts in `display-mode: standalone` starts `installed`. The event
   `appinstalled` also makes it `installed`, whoever started the install.
+- **INS-4** In `display-mode: standalone` the body has `overscroll-behavior-y: none`, so a pull at the
+  top does not reload the app under an open form (UX PWA-6).
 
 ## Limits
 

@@ -57,6 +57,13 @@ This document holds the rules of the app only.
 - **DSV-8** A toast with **Undo** or another action has no timer (UX FORM-11): it stays until the
   user takes the action, presses its Close sign `#toast-close` (`toast.close`, icon `close`) or a new toast
   replaces it. A toast with no action is a status and hides after `MESSAGE_MS`, 3 seconds.
+- **DSV-9** Below 840px every input, select and text area has text of `--field-text` (1rem), so a phone
+  does not zoom in on focus (UX FORM-9); from 840px each takes its size of the components again
+  (`revert-layer`). A `.sheet-body` has `overscroll-behavior: contain` (UX PWA-7). The header, the
+  navigation and the buttons have `user-select: none`, so a long press selects no text (UX PWA-8).
+- **DSV-10** The two `meta[name=theme-color]` of `index.html` hold the `--bg` of the light and of the
+  dark theme. With the theme `light` or `dark` both take the `--bg` of that theme; with `system` each
+  takes its own again (`applyTheme` of `src/ui/context.js`, at start and on each change).
 
 ## Parts of the app
 

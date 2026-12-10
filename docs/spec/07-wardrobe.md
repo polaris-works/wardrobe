@@ -338,7 +338,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   picture of the garment, 4:5 (WAR-1), with the image shown large; under it a band of its colour
   with the colour name and its hex, in dark or light text (`inkOn`, PAL-5). With two or more
   images the picture is a slider of all of them, one at a time: a swipe, or from 600px an arrow
-  that shows on hover or focus, shows the one before or after, and the band ends with
+  that shows on hover or focus, and always under a coarse pointer (UX TOUCH-20), shows the one before or after, and the band ends with
   `wardrobe.imageCount` ("2 / 3"). An image that does not load shows the photo of its shape (WAR-1).
   The shown image stays while the detail is open. The info: the name at
   `--screen-title`, a line of slot, brand and season, then the facts in two columns, each a label
