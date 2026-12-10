@@ -2,24 +2,24 @@ import { BASICS, covers, missingBasics } from '#basics';
 import { SLOTS } from '#garments';
 import { COLORS, colorsNear, distance } from '#palette';
 import { familyOf } from '#families';
-import { MATCH_MAX, fitsSeason, outfitsFor, outfitsWith } from '#outfits';
-import { MATCHING, suits } from '#matching';
+import { fitsSeason, outfitsFor, outfitsWith } from '#outfits';
+import { MATCHING, matchMax, suits } from '#matching';
 
 // The rows of the Fill tab (FIL-1).
 export const MAX_FILL = 12;
 
-// Whether two palette colours are within MATCH_MAX, and the palettes of the colours near one
-// colour: both are data of the palette, so they are kept once computed.
+// Whether two palette colours are within the limit `max` of a tolerance, and the palettes of the
+// colours near one colour: both are data of the palette, so they are kept once computed.
 const nearPairs = new Map();
-const near = (a, b) => {
-  const key = a < b ? a * COLORS.length + b : b * COLORS.length + a;
-  if (!nearPairs.has(key)) nearPairs.set(key, distance(a, b) <= MATCH_MAX);
+const nearWithin = (a, b, max) => {
+  const key = `${max}:${a < b ? a * COLORS.length + b : b * COLORS.length + a}`;
+  if (!nearPairs.has(key)) nearPairs.set(key, distance(a, b) <= max);
   return nearPairs.get(key);
 };
 const palettesNear = new Map();
-const palettesNearOf = (fam, color) => {
-  const key = `${fam.id}:${color}`;
-  if (!palettesNear.has(key)) palettesNear.set(key, [...new Set(colorsNear(color, MATCH_MAX).flatMap((id) => fam.numbersOf(id)))]);
+const palettesNearOf = (fam, color, max) => {
+  const key = `${fam.id}:${color}:${max}`;
+  if (!palettesNear.has(key)) palettesNear.set(key, [...new Set(colorsNear(color, max).flatMap((id) => fam.numbersOf(id)))]);
   return palettesNear.get(key);
 };
 
@@ -42,8 +42,10 @@ const candidate = (color, slot) => ({ id: `set:${color}:${slot}`, name: '', slot
 // A palette with a colour that no garment and not the candidate is near stays open: it is not
 // searched.
 const completesOf = (cand, open, fit, garments, season, match, fam) => {
+  const max = matchMax(match);
+  const near = (a, b) => nearWithin(a, b, max);
   const covered = (color) => near(cand.color, color) || fit.some((garment) => near(garment.color, color));
-  return palettesNearOf(fam, cand.color)
+  return palettesNearOf(fam, cand.color, max)
     .filter((n) => open.has(n) && fam.combination(n).every(covered) && outfitsFor(n, [...garments, cand], { season, match, family: fam.id }).length > 0)
     .sort((a, b) => a - b);
 };
@@ -53,6 +55,8 @@ const completesOf = (cand, open, fit, garments, season, match, fam) => {
 // give a cached reader. With a colour type, a row whose colour does not suit it leaves (FIL-8).
 export const fillSuggestions = (garments, { season = 'any', max = MAX_FILL, of = outfitsFor, match = MATCHING, family = 'wada' } = {}) => {
   const fam = familyOf(family);
+  const limit = matchMax(match);
+  const near = (a, b) => nearWithin(a, b, limit);
   const basics = missingBasics(garments, { season, max: Infinity, match, family }).map(({ basic, gain }) => ({
     kind: 'basic', basic: basic.id, slot: basic.slot, season: basic.season, color: basic.color, gain, completes: [],
   }));
@@ -66,13 +70,13 @@ export const fillSuggestions = (garments, { season = 'any', max = MAX_FILL, of =
   }))];
   const found = colors.flatMap((color) => SLOTS.flatMap((slot) => {
     const cand = candidate(color, slot);
-    if (fit.some((garment) => covers(garment, cand))) return [];
+    if (fit.some((garment) => covers(garment, cand, limit))) return [];
     if (basics.some((basic) => basic.slot === slot && fitsSeason(basic, season) && near(basic.color, color))) return [];
     const completes = completesOf(cand, open, fit, garments, season, match, fam);
     if (completes.length === 0) return [];
     return [{ kind: 'set', basic: null, slot, season: 'all', color, gain: outfitsWith(cand, garments, { season, match, family }).length, completes }];
   }));
-  // Of two candidates of one slot within MATCH_MAX, the better one stays (FIL-4).
+  // Of two candidates of one slot within the limit, the better one stays (FIL-4).
   const kept = [];
   for (const s of [...found].sort(byGain)) {
     if (!kept.some((other) => other.slot === s.slot && near(other.color, s.color))) kept.push(s);

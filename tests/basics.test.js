@@ -33,6 +33,15 @@ test('a garment of the slot near the colour, in an overlapping season, covers a 
   assert.equal(covers(garment('a', 'top', tee.color, 'warm'), tee), true, 'a basic of all seasons');
 });
 
+test('the limit of covers is the tolerance given, the default one without (BAS-2, MAT-7)', () => {
+  const inRing = (basic) => COLORS.findIndex((_, id) => distance(id, basic.color) > 10 && distance(id, basic.color) <= 15);
+  const basic = BASICS.find((one) => inRing(one) !== -1);
+  assert.ok(basic);
+  const between = garment('a', basic.slot, inRing(basic));
+  assert.equal(covers(between, basic), true);
+  assert.equal(covers(between, basic, 10), false);
+});
+
 test('an empty wardrobe misses the first basics of the list, with no gain (BAS-3)', () => {
   const missing = missingBasics([]);
   assert.deepEqual(missing.map(({ basic }) => basic.id), BASICS.slice(0, MAX_BASICS).map((basic) => basic.id));

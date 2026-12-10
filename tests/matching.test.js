@@ -8,6 +8,8 @@ import {
   NEUTRAL_CHROMA,
   CONTRAST_HIGH,
   CONTRAST_SOFT,
+  TOLERANCES,
+  matchMax,
   normalizeMatching,
   isNeutral,
   contrastOf,
@@ -32,8 +34,8 @@ test('lchOf gives the lightness, the chroma and the hue in degrees of a colour (
   assert.equal(lchOf(-1), null);
 });
 
-test('the defaults turn every rule off (MAT-1)', () => {
-  assert.deepEqual(MATCHING, { neutrals: false, contrast: 'off', colorType: 'off', formality: false });
+test('the defaults turn every rule off and the tolerance normal (MAT-1)', () => {
+  assert.deepEqual(MATCHING, { neutrals: false, contrast: 'off', colorType: 'off', formality: false, tolerance: 'normal' });
   assert.deepEqual(CONTRASTS, ['off', 'high', 'soft']);
   assert.deepEqual(COLOR_TYPES, ['off', 'spring', 'summer', 'autumn', 'winter']);
   assert.deepEqual(FORMALITIES, ['', 'sport', 'casual', 'smart', 'formal']);
@@ -45,10 +47,21 @@ test('normalizeMatching keeps the known values and gives the default for the oth
   assert.deepEqual(normalizeMatching('x'), MATCHING);
   assert.deepEqual(normalizeMatching([]), MATCHING);
   assert.deepEqual(
-    normalizeMatching({ neutrals: true, contrast: 'soft', colorType: 'autumn', formality: true, other: 1 }),
-    { neutrals: true, contrast: 'soft', colorType: 'autumn', formality: true },
+    normalizeMatching({ neutrals: true, contrast: 'soft', colorType: 'autumn', formality: true, tolerance: 'loose', other: 1 }),
+    { neutrals: true, contrast: 'soft', colorType: 'autumn', formality: true, tolerance: 'loose' },
   );
-  assert.deepEqual(normalizeMatching({ neutrals: 'yes', contrast: 'max', colorType: 'fall', formality: 1 }), MATCHING);
+  assert.deepEqual(normalizeMatching({ neutrals: 'yes', contrast: 'max', colorType: 'fall', formality: 1, tolerance: 'wide' }), MATCHING);
+});
+
+test('the tolerance gives the largest colour distance of a match (MAT-7)', () => {
+  assert.deepEqual(TOLERANCES, { strict: 10, normal: 15, loose: 20 });
+  assert.ok(Object.isFrozen(TOLERANCES));
+  assert.equal(matchMax(), 15);
+  assert.equal(matchMax(MATCHING), 15);
+  assert.equal(matchMax({ ...MATCHING, tolerance: 'strict' }), 10);
+  assert.equal(matchMax({ ...MATCHING, tolerance: 'loose' }), 20);
+  assert.equal(matchMax({ tolerance: 'wide' }), 15);
+  assert.equal(matchMax({ tolerance: 'toString' }), 15);
 });
 
 test('a colour of chroma at most NEUTRAL_CHROMA is neutral (MAT-2)', () => {

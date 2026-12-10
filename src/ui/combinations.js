@@ -1,6 +1,6 @@
 import { whyNone, countKey } from '#outfits';
 import { FAMILIES, familyOf } from '#families';
-import { $, el, ui, state, t, textOf, render, family, familiesOff, setFamily } from '#ui/context';
+import { $, el, ui, state, t, textOf, render, matching, family, familiesOff, setFamily } from '#ui/context';
 import { strip, colorFields, renderOutfits, outfitsOf } from '#ui/outfit';
 
 const SIZES = [null, 2, 3, 4];
@@ -74,7 +74,7 @@ export const renderCombinations = () => {
   $('combination-outfits').hidden = !colors;
   if (colors) {
     const outfits = outfitsOf(ui.combination);
-    const empty = outfits.length ? '' : textOf(whyNone(ui.combination, state.garments, { season: ui.season, family }));
+    const empty = outfits.length ? '' : textOf(whyNone(ui.combination, state.garments, { season: ui.season, match: matching, family }));
     renderOutfits($('combination-outfits'), t('combinations.outfits'), outfits, empty, { inline: true });
   }
 };

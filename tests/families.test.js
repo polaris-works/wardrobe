@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FAMILIES, FAMILY_MAX, DISTINCT_MIN, MONO_STEP_MIN, familyOf, switchFamily, activeFamily } from '#families';
-import { MATCH_MAX } from '#outfits';
+import { TOLERANCES } from '#matching';
 import { COLORS, COMBINATIONS, deltaE, labOf, lchOf } from '#palette';
 import { isNeutral } from '#matching';
 
@@ -114,8 +114,8 @@ test('activeFamily falls back to the first family that is on (FAM-5)', () => {
   assert.equal(activeFamily('nope', []), 'wada');
 });
 
-test('no two colours of a generated set are within DISTINCT_MIN, the MATCH_MAX of the outfits (FAM-4)', () => {
-  assert.equal(DISTINCT_MIN, MATCH_MAX);
+test('no two colours of a generated set are within DISTINCT_MIN, the strict tolerance (FAM-4)', () => {
+  assert.equal(DISTINCT_MIN, TOLERANCES.strict);
   for (const id of FAMILIES.slice(1)) {
     for (const { number, colors } of familyOf(id).combinations) {
       colors.forEach((a, i) => colors.slice(i + 1).forEach((b) => {

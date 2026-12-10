@@ -121,9 +121,10 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 
 ## Outfits
 
-- **OUT-1** `MATCH_MAX` is 10, `MAX_OUTFITS` is 20 and `MAX_CANDIDATES` is 8.
+- **OUT-1** `MATCH_MAX` is 15, the limit of the default tolerance (MAT-7); `MAX_OUTFITS` is 20
+  and `MAX_CANDIDATES` is 8.
 - **OUT-2** A garment matches a colour of a combination when the distance of their colours
-  (PAL-3) is at most `MATCH_MAX`.
+  (PAL-3) is at most the limit of the tolerance of the matching choice (MAT-7).
 - **OUT-3** An outfit of a combination of `k` colours has `k` garments: a different garment for
   each colour, in the order of the colours.
 - **OUT-4** No two garments of an outfit share a slot, except `accessory`. An outfit holds a
@@ -148,7 +149,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   `MAX_OUTFITS`. Its option `of` reads the outfits of one combination in place of `outfitsFor`;
   the header and Combinations give `outfitsOf` of `src/ui/outfit.js`, which computes the
   outfits of each combination once for each doc, season filter, matching choice and family.
-- **OUT-11** `outfitsFor`, `outfitsWith`, `countOutfits` and `randomOutfit` take the matching
+- **OUT-11** `outfitsFor`, `outfitsWith`, `countOutfits`, `whyNone` and `randomOutfit` take the matching
   choice (MAT-1) as the option `match`, `MATCHING` when it is not given. With every rule off, the
   outfits are those of OUT-3 to OUT-10.
 - **OUT-12** With `formality` on, a set of garments is wearable (OUT-4) only when it fits the
@@ -170,10 +171,11 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   family, and an outfit of OUT-3 to OUT-14 is an outfit of one of its sets.
 ## Matching
 
-- **MAT-1** `src/matching.js` holds the optional matching rules. `MATCHING` is the default choice
-  `{ neutrals: false, contrast: 'off', colorType: 'off', formality: false }`: every rule is off.
-  `contrast` is one of `CONTRASTS` (`off`, `high`, `soft`), `colorType` one of `COLOR_TYPES`
-  (`off`, `spring`, `summer`, `autumn`, `winter`). `normalizeMatching` keeps a known value of each
+- **MAT-1** `src/matching.js` holds the matching rules. `MATCHING` is the default choice
+  `{ neutrals: false, contrast: 'off', colorType: 'off', formality: false, tolerance: 'normal' }`:
+  every optional rule is off and the tolerance is normal. `contrast` is one of `CONTRASTS` (`off`,
+  `high`, `soft`), `colorType` one of `COLOR_TYPES` (`off`, `spring`, `summer`, `autumn`,
+  `winter`), `tolerance` a key of `TOLERANCES` (MAT-7). `normalizeMatching` keeps a known value of each
   field and gives the default for any other value and for a value that is not an object.
 - **MAT-2** A colour is neutral when its chroma (PAL-6) is at most `NEUTRAL_CHROMA`, 28: white,
   black, grey, beige, navy, denim, brown and stone.
@@ -191,6 +193,12 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **MAT-6** The choice is a preference of the device under `wardrobe.matching` (ENG-8), not part
   of the doc: a JSON object of the fields that differ from `MATCHING`. The defaults remove the
   key. A value that cannot be read reads as `normalizeMatching` of it (MAT-1).
+- **MAT-7** `TOLERANCES` gives the limit of each tolerance, the largest distance (PAL-3) of a
+  garment colour to a colour of a combination: `strict` 10, `normal` 15, `loose` 20. `matchMax`
+  gives the limit of a choice, that of `normal` for an unknown tolerance. The limit applies to the
+  matches of OUT-2, the cover of a basic (BAS-2) and the nearness of colours in Fill (FIL-3, FIL-4,
+  FIL-7). At 10, 63 of the 159 palette colours have no other colour within it; at 15, 11; at 20,
+  none.
 
 ## Families
 
@@ -209,7 +217,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   split, 103 accent and 57 mono.
 - **FAM-4** Each target of a base is the palette colour nearest (PAL-3) to an ideal Lab colour,
   out of the colours already in the set and of the colours within `DISTINCT_MIN`, 10 (the
-  `MATCH_MAX` of OUT-1), of one of them: each colour of a set needs a garment of its own. The set is dropped when a target is more than
+  limit of the tolerance `strict` of MAT-7), of one of them: the colours of a set stay apart. The set is dropped when a target is more than
   `FAMILY_MAX` from its ideal. With the L\*, the chroma and the hue h of the base (PAL-6), the
   ideals have the L\* and the chroma of the base and the hue: h + 180° (`complementary`), h − 30°
   and h + 30° (`analogous`), h + 120° and h + 240° (`triadic`), h + 150° and h + 210° (`split`).
@@ -235,7 +243,8 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   needed first: `{ id, slot, season, color }`, with a slot and a season of GAR-2 and the id of a
   palette colour. The name of a basic is the catalog key `basic.<id>`. `MAX_BASICS` is 4.
 - **BAS-2** A garment covers a basic when it has the slot of the basic, the distance of their
-  colours (PAL-3) is at most `MATCH_MAX`, and their seasons overlap: they are equal, or one of
+  colours (PAL-3) is at most the limit of the tolerance in use (MAT-7; `MATCH_MAX` when `covers`
+  is given none), and their seasons overlap: they are equal, or one of
   them is `all`.
 - **BAS-3** `missingBasics` gives the basics that no garment of the wardrobe covers, at most
   `MAX_BASICS` (option `max`).
@@ -256,13 +265,13 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   each colour of an open palette with no gap, in each slot of GAR-2, is a set candidate: a
   garment of season `all`. A palette two gaps short gives no candidate. Its
   `completes` is the sorted numbers of the open palettes of its colour and of the colours within
-  `MATCH_MAX` that `outfitsFor` gives an outfit with the candidate added; a palette with a colour
+  the limit (MAT-7) that `outfitsFor` gives an outfit with the candidate added; a palette with a colour
   that neither a garment nor the candidate is near is not searched. A candidate with no
   `completes` is dropped. Its gain is the count of `outfitsWith` (OUT-8) of the candidate.
 - **FIL-4** A candidate is dropped when a garment that fits the season filter (OUT-7) covers it
-  (BAS-2), or when a missing basic of its slot that fits the season filter is within `MATCH_MAX`
+  (BAS-2), or when a missing basic of its slot that fits the season filter is within the limit (MAT-7)
   of its colour. Of two
-  candidates of one slot within `MATCH_MAX`, the higher gain stays, then the lower colour id.
+  candidates of one slot within the limit, the higher gain stays, then the lower colour id.
 - **FIL-5** After the drops, each colour keeps one slot: the higher gain, then the slot order of
   GAR-2.
 - **FIL-6** The list is sorted by the higher gain, then basics before set colours, then the order
@@ -275,7 +284,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   season; with a gain above 0, its gain, `fill.gain` (`fill.gainMax` at `MAX_OUTFITS`), on the end; the tag
   `fill.basic` or `fill.completes` with the count of `completes`; and for a set colour the first
   three palettes of `completes`, each `outfit.number` and its strip, the colours within
-  `MATCH_MAX` of the row outlined. A tap opens the sheet of a new garment (WAR-3) with the name,
+  the limit (MAT-7) of the row outlined. A tap opens the sheet of a new garment (WAR-3) with the name,
   the slot, the season and the colour of the row; **Save** adds it, and the view stays. With no
   row it shows `fill.empty`. The rows take the full width of the frame: one column below 1024px,
   two from 1024px.

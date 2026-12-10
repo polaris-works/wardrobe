@@ -1,10 +1,11 @@
 import { colorOf, colorsNear, distance } from '#palette';
 import { familyOf } from '#families';
-import { MATCHING, contrastOf, formalityFits, inBand, isNeutral } from '#matching';
+import { MATCHING, contrastOf, formalityFits, inBand, isNeutral, matchMax } from '#matching';
 
-// The largest colour distance of a match, the outfits of one search, and the garments that one
-// colour keeps: the cap bounds the search to MAX_CANDIDATES ** 4 for a combination of 4 colours.
-export const MATCH_MAX = 10;
+// The largest colour distance of a match under the default tolerance (MAT-7), the outfits of one
+// search, and the garments that one colour keeps: the cap bounds the search to
+// MAX_CANDIDATES ** 4 for a combination of 4 colours.
+export const MATCH_MAX = matchMax();
 export const MAX_OUTFITS = 20;
 export const MAX_CANDIDATES = 8;
 export const SEASON_FILTERS = ['any', 'warm', 'cold'];
@@ -15,12 +16,12 @@ const byId = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 const nearest = (a, b) => a.distance - b.distance || byId(a.garment.id, b.garment.id);
 
-// The picks of one colour: the garments near it, nearest first, at most MAX_CANDIDATES. The
-// nearest garment of each slot is kept first, so that many garments of one slot hide no other.
-const candidates = (color, garments) => {
+// The picks of one colour: the garments within `max` of it, nearest first, at most MAX_CANDIDATES.
+// The nearest garment of each slot is kept first, so that many garments of one slot hide no other.
+const candidates = (color, garments, max) => {
   const near = garments
     .map((garment) => ({ color, garment, distance: distance(color, garment.color) }))
-    .filter((pick) => pick.distance <= MATCH_MAX)
+    .filter((pick) => pick.distance <= max)
     .sort(nearest);
   const firsts = near.filter((pick, i) => near.findIndex((other) => other.garment.slot === pick.garment.slot) === i);
   const rest = near.filter((pick) => !firsts.includes(pick));
@@ -95,7 +96,7 @@ export const outfitsFor = (number, garments, { season = 'any', match = MATCHING,
   const colors = familyOf(family).combination(number);
   if (!colors) return [];
   const fit = garments.filter((garment) => fitsSeason(garment, season));
-  return best(search(colors.map((color) => candidates(color, fit)), match).map((picks) => outfitOf(number, picks)), { pool: fit, season, match });
+  return best(search(colors.map((color) => candidates(color, fit, matchMax(match))), match).map((picks) => outfitOf(number, picks)), { pool: fit, season, match });
 };
 
 // The catalog key of a count of outfits: a full count reads `combinations.countMax` (20+).
@@ -112,13 +113,14 @@ export const outfitsWith = (garment, garments, { season = 'any', match = MATCHIN
   const fam = familyOf(family);
   if (!fitsSeason(garment, season)) return [];
   const others = garments.filter((other) => other.id !== garment.id && fitsSeason(other, season));
-  const numbers = [...new Set(colorsNear(garment.color, MATCH_MAX).flatMap((id) => fam.numbersOf(id)))];
+  const max = matchMax(match);
+  const numbers = [...new Set(colorsNear(garment.color, max).flatMap((id) => fam.numbersOf(id)))];
   const outfits = numbers.flatMap((number) => {
     const colors = fam.combination(number);
     return colors.flatMap((color, place) => {
       const d = distance(color, garment.color);
-      if (d > MATCH_MAX) return [];
-      const lists = colors.map((other, i) => (i === place ? [{ color, garment, distance: d }] : candidates(other, others)));
+      if (d > max) return [];
+      const lists = colors.map((other, i) => (i === place ? [{ color, garment, distance: d }] : candidates(other, others, max)));
       return search(lists, match).map((picks) => outfitOf(number, picks));
     });
   });
@@ -127,10 +129,10 @@ export const outfitsWith = (garment, garments, { season = 'any', match = MATCHIN
 
 // Why a combination gives no outfit: the first colour with no garment near it, or no set of
 // candidates that is wearable.
-export const whyNone = (number, garments, { season = 'any', family = 'wada' } = {}) => {
+export const whyNone = (number, garments, { season = 'any', match = MATCHING, family = 'wada' } = {}) => {
   const colors = familyOf(family).combination(number) ?? [];
   const fit = garments.filter((garment) => fitsSeason(garment, season));
-  const empty = colors.find((color) => candidates(color, fit).length === 0);
+  const empty = colors.find((color) => candidates(color, fit, matchMax(match)).length === 0);
   return empty === undefined ? { key: 'outfits.noSet' } : { key: 'outfits.noColor', params: { color: colorOf(empty).name } };
 };
 

@@ -222,6 +222,12 @@
           <h2 class="list-group-head" data-i18n="settings.matching"></h2>
           <p class="settings-hint" data-i18n="settings.matchingHint"></p>
           <div class="list-group">
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="matching.tolerance"></span>
+              <span id="matching-tolerance-value" class="settings-row-value"></span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select id="matching-tolerance" class="select" data-i18n-attr="aria-label:matching.tolerance"></select>
+            </div>
             <label class="switch"><span data-i18n="matching.neutrals"></span><input class="switch-input" type="checkbox" role="switch" data-matching="neutrals"></label>
             <div class="settings-row">
               <span class="settings-row-label" data-i18n="matching.contrast"></span>

@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- **Ajustes > Combinar** tiene **Tolerancia de color**: cuánto se debe parecer una prenda a un color de una paleta. **Normal**, la nueva opción por defecto, acepta tonos más cercanos que antes, así tienes más conjuntos. **Estricta** funciona como antes, y **Amplia** da más conjuntos todavía.
 
 ## 0.4.0 - 2026-12-11
 

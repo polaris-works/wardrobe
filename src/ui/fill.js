@@ -1,5 +1,6 @@
 import { fillSuggestions } from '#fill';
-import { MATCH_MAX, MAX_OUTFITS } from '#outfits';
+import { MAX_OUTFITS } from '#outfits';
+import { matchMax } from '#matching';
 import { colorOf, distance } from '#palette';
 import { familyOf } from '#families';
 import { $, el, ui, state, t, matching, family } from '#ui/context';
@@ -27,7 +28,7 @@ const nameOf = (s) => (s.kind === 'basic'
 const palette = (number, color) => {
   const colors = familyOf(family).combination(number);
   const bar = strip(colors);
-  [...bar.children].forEach((block, i) => block.classList.toggle('new', distance(colors[i], color) <= MATCH_MAX));
+  [...bar.children].forEach((block, i) => block.classList.toggle('new', distance(colors[i], color) <= matchMax(matching)));
   return el('span', { className: 'fill-palette' }, [el('span', { textContent: t('outfit.number', { number }) }), bar]);
 };
 

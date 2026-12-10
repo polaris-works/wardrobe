@@ -31,7 +31,7 @@ test('the fixtures exist in the palette', () => {
 });
 
 test('the constants (OUT-1)', () => {
-  assert.equal(MATCH_MAX, 10);
+  assert.equal(MATCH_MAX, 15, 'the limit of the default tolerance');
   assert.equal(MAX_OUTFITS, 20);
   assert.equal(MAX_CANDIDATES, 8);
   assert.deepEqual(SEASON_FILTERS, ['any', 'warm', 'cold']);
@@ -78,6 +78,18 @@ test('a garment matches a colour up to MATCH_MAX, and not beyond (OUT-2)', () =>
   assert.equal(near[0].exact, false);
   assert.equal(near[0].score, distance(a, inside));
   assert.deepEqual(outfitsFor(two.number, [g(outside, 'top'), g(b, 'bottom')]), []);
+});
+
+test('the tolerance of the choice sets the limit of a match (OUT-2, MAT-7)', () => {
+  const [a, b] = two.colors;
+  const between = colourAt(a, 10, 15);
+  assert.notEqual(between, null);
+  const garments = [g(between, 'top'), g(b, 'bottom')];
+  assert.equal(outfitsFor(two.number, garments).length, 1, 'normal');
+  assert.deepEqual(outfitsFor(two.number, garments, { match: { ...MATCHING, tolerance: 'strict' } }), []);
+  assert.equal(outfitsWith(garments[0], garments).length > 0, true);
+  assert.deepEqual(outfitsWith(garments[0], garments, { match: { ...MATCHING, tolerance: 'strict' } }), []);
+  assert.equal(whyNone(two.number, [garments[0]], { match: { ...MATCHING, tolerance: 'strict' } }).params.color, colorOf(a).name);
 });
 
 test('exact outfits come first, then the lower score (OUT-5)', () => {

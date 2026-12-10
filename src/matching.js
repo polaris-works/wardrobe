@@ -1,11 +1,15 @@
 import { lchOf } from '#palette';
 import { FORMALITIES } from '#garments';
 
-// The optional matching rules of Settings, all off by default (MAT-1).
-export const MATCHING = Object.freeze({ neutrals: false, contrast: 'off', colorType: 'off', formality: false });
+// The matching rules of Settings: the optional ones off by default, the tolerance normal (MAT-1).
+export const MATCHING = Object.freeze({ neutrals: false, contrast: 'off', colorType: 'off', formality: false, tolerance: 'normal' });
 export const CONTRASTS = ['off', 'high', 'soft'];
 export const COLOR_TYPES = ['off', 'spring', 'summer', 'autumn', 'winter'];
 export { FORMALITIES };
+
+// The largest colour distance (PAL-3) of a garment to a colour of a combination, by tolerance (MAT-7).
+export const TOLERANCES = Object.freeze({ strict: 10, normal: 15, loose: 20 });
+export const matchMax = (match = MATCHING) => (Object.hasOwn(TOLERANCES, match?.tolerance) ? TOLERANCES[match.tolerance] : TOLERANCES.normal);
 
 export const NEUTRAL_CHROMA = 28;
 export const CONTRAST_HIGH = 40;
@@ -19,6 +23,7 @@ export const normalizeMatching = (value) => {
     contrast: CONTRASTS.includes(v.contrast) ? v.contrast : 'off',
     colorType: COLOR_TYPES.includes(v.colorType) ? v.colorType : 'off',
     formality: v.formality === true,
+    tolerance: Object.hasOwn(TOLERANCES, v.tolerance) ? v.tolerance : 'normal',
   };
 };
 

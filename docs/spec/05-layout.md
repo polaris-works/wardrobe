@@ -141,7 +141,8 @@ Combinations says `combinations.pick`.
   place, as far as the storage let it (SYNC-10). A key that `resetAll` did not reach stays. The
   caches of the worker stay, the images of the garments (SW-14) too.
 - **SET-4** **Matching** (`settings.matching`) holds the controls of the matching rules (MAT-1),
-  in this order: the switch `matching.neutrals` (OUT-14), the row `matching.contrast` with a
+  in this order: the row `matching.tolerance` with a select of the keys of `TOLERANCES` (MAT-7), the
+  switch `matching.neutrals` (OUT-14), the row `matching.contrast` with a
   select of `CONTRASTS` (OUT-13), the row `matching.colorType` with a select of `COLOR_TYPES`
   (FIL-8), and the switch `matching.formality` (OUT-12, WAR-3). A row with a select is drawn as a
   row of Preferences (SET-1). A change stores the choice (MAT-6) and builds the screen again: the

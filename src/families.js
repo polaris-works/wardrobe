@@ -7,8 +7,8 @@ export const FAMILIES = ['wada', 'complementary', 'analogous', 'triadic', 'split
 
 // The largest CIE76 distance of a target colour from its ideal (FAM-4).
 export const FAMILY_MAX = 25;
-// No two colours of a set are this near: the MATCH_MAX of the outfits, so that each colour of a
-// set needs a garment of its own (FAM-4).
+// No two colours of a set are this near: the limit of the strict tolerance (MAT-7), so that the
+// colours of a set stay apart whatever the tolerance in use (FAM-4).
 export const DISTINCT_MIN = 10;
 // The least step of L* of the darker and the lighter colour of a monochrome set from its base.
 export const MONO_STEP_MIN = 12;
