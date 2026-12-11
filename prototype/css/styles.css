@@ -1489,6 +1489,9 @@
      @part fill-palettes  The palettes that it completes.
      @part fill-palette   One palette: its number and its colours.
      @part fill-detail-tags  The tag of a candidate page, under its meta line (FIL-10).
+     @part fill-tools     The season filter and the Photos / Colour switch, on one line.
+     @part fill-show      The Photos / Colour switch of the rows (a segmented control).
+     @part fill-picture   The placeholder picture of a row in its colour, in Photos.
      @state set           On fill-tag: the tag of a colour that completes sets.
      @state new           On a strip-block of fill-palette: the colour that the row adds.
      @example <ul class="basics-panel-list fill-list" style="width: 360px"><li class="basics-panel-row"><button class="basics-panel-item fill-item" type="button"><span class="swatch" style="background: #ebd3a2"></span><span class="basics-panel-name">Top Ivory Buff</span><span class="fill-gain">+9</span><span class="basics-panel-meta">Top · All year</span><span class="fill-tag set">Completes 2 palettes</span><span class="fill-palettes"><span class="fill-palette"><span>Nº 11</span><span class="strip"><span class="strip-block new" style="background: #ebd3a2"></span><span class="strip-block" style="background: #12354e"></span></span></span><span class="fill-palette"><span>Nº 94</span><span class="strip"><span class="strip-block" style="background: #2b3a4a"></span><span class="strip-block new" style="background: #ebd3a2"></span></span></span></span></button></li><li class="basics-panel-row"><button class="basics-panel-item fill-item" type="button"><span class="swatch" style="background: #12354e"></span><span class="basics-panel-name">Jeans</span><span class="fill-gain">+7</span><span class="basics-panel-meta">Bottom · All year</span><span class="fill-tag">Basic</span></button></li></ul> */
@@ -1533,9 +1536,34 @@
     padding-block: var(--space-3);
   }
 
-  .fill-item > .swatch {
+  .fill-item > .swatch,
+  .fill-item > .fill-picture {
     grid-row: 1 / 4;
     align-self: start;
+  }
+
+  /* Photos shows the placeholder picture of each row in its colour, Colour its swatch (FIL-7). */
+  .fill-picture {
+    width: 48px;
+    border-radius: var(--radius-m);
+  }
+
+  .fill-list[data-show="photos"] .fill-item > .swatch,
+  .fill-list[data-show="color"] .fill-item > .fill-picture {
+    display: none;
+  }
+
+  /* The season filter and the Photos / Colour switch share one line, the switch at the end. */
+  .fill-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .fill-show {
+    flex: 0 1 auto;
   }
 
   .fill-item > .basics-panel-name {
@@ -1571,8 +1599,9 @@
     color: var(--primary);
   }
 
-  /* The tags of a candidate page, under its meta line. */
-  .fill-detail-tags {
+  /* The tags of a candidate page, under its meta line, and the palettes that it completes under them. */
+  .fill-detail-tags,
+  .garment-detail-info > .fill-palettes {
     margin-top: var(--space-3);
   }
 

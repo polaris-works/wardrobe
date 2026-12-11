@@ -110,6 +110,12 @@ document.addEventListener('click', (event) => {
   const nav = event.target.closest('.nav-item[data-view]');
   if (nav) return location.assign(PAGES[nav.dataset.view]);
   if (event.target.closest('.garment-card-open')) return location.assign('wardrobe--garment.html');
+  const show = event.target.closest('#fill-show .segment');
+  if (show) {
+    document.querySelectorAll('#fill-show .segment').forEach((b) => b.setAttribute('aria-pressed', String(b === show)));
+    document.getElementById('fill-list').dataset.show = show.textContent === 'Photos' ? 'photos' : 'color';
+    return;
+  }
   if (event.target.closest('.fill-item')) return location.assign('fill--candidate.html');
   if (event.target.closest('#fill-back')) return location.assign('fill.html');
   if (event.target.closest('#fill-add')) return (document.getElementById('garment-sheet').hidden = false);
