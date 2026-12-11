@@ -186,6 +186,8 @@ const showFit = () => {
       segment.addEventListener('click', () => {
         ui.draftFit = fit;
         showFit();
+        // The redraw drops the pressed button: the focus goes to its new one.
+        $('garment-fit').children[FITS.indexOf(fit)].focus();
       });
       return segment;
     }),
@@ -204,6 +206,7 @@ const showSlot = () => {
       segment.addEventListener('click', () => {
         ui.draftSlot = slot;
         showSlot();
+        $('garment-slot').children[SLOTS.indexOf(slot)].focus();
         offerMeasures();
       });
       return segment;
