@@ -458,6 +458,14 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   resize below 1024px moves the form, its draft too, into the sheet of WAR-3; a resize to 1024px
   with a garment open and no sheet opens the editor. The Fill tab opens the sheet at every width
   (FIL-7). Below 1024px the flow of WAR-3 and WAR-4 is unchanged.
+- **WAR-14** A favourite is a look of the random panel (WAR-9) kept under an alias of 1 to 40
+  characters, trimmed. It is stored on this device only, at `wardrobe.favourites` as
+  `{ version: 1, favourites: [] }`, newest first; it does not sync and is not exported, and
+  **Delete all data** (SET-3) clears it. Each favourite keeps `outfitKey`, the combination and,
+  for each pick, the garment id, its distance and whether it was `added`; one look has one
+  favourite, and a second save replaces its alias. A favourite shows the garments of the doc
+  with the saved distances, so its marks stay those of the save. A favourite with a garment that
+  is no longer in the doc is hidden, not deleted, so the Undo of that delete brings it back.
 
 ## Combinations section
 

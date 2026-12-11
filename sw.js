@@ -43,6 +43,7 @@ const SHELL = [
   './src/measures.js',
   './src/links.js',
   './src/outfits.js',
+  './src/favourites.js',
   './src/matching.js',
   './src/families.js',
   './src/basics.js',

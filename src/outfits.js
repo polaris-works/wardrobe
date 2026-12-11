@@ -52,7 +52,7 @@ const search = (lists, match = MATCHING, picks = [], found = []) => {
   return found;
 };
 
-const outfitOf = (number, picks) => ({
+export const outfitOf = (number, picks) => ({
   combination: number,
   picks,
   score: picks.reduce((sum, pick) => sum + pick.distance, 0),

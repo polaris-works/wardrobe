@@ -26,6 +26,7 @@
 | `src/measures.js` | The size, the fit and the measures of a garment, and the measures of a slot | nothing |
 | `src/links.js` | The images of a shop page, read through a public proxy | `garments` |
 | `src/outfits.js` | The outfits of a combination, the outfits with one garment, and why there is none, under the matching rules, in the family in use | `palette`, `matching`, `families` |
+| `src/favourites.js` | The favourite outfits of this device: their doc, its validation, the save under an alias, the removal and the outfits they show (WAR-14) | `storage`, `outfits` |
 | `src/matching.js` | The optional matching rules: their defaults, neutral colours, value contrast, formality and colour type | `palette`, `garments` |
 | `src/families.js` | The palette families: Sanzo Wada and the sets that colour theories build from the same colours, and the families in use and off | `palette`, `matching` |
 | `src/basics.js` | The seed list of basics, the basics that the wardrobe misses and the outfits that each one adds | `palette`, `outfits`, `matching` |
@@ -115,6 +116,7 @@ in [09-sync.md](09-sync.md).
 | `tests/measures.test.js` | The size, the fit and the measures of a garment, the parse of a value, the measures of a slot |
 | `tests/links.test.js` | The images of a shop page and their load through the proxy (LNK-1 to LNK-3) |
 | `tests/outfits.test.js` | The outfit rules: match distance, slots, order, cap, season and the hero garment |
+| `tests/favourites.test.js` | The favourite outfits: the doc, the alias, one favourite for each look, the removal and the hidden favourite of a missing garment (WAR-14) |
 | `tests/basics.test.js` | The basics, when a garment covers one, the missing ones and their order (BAS-1 to BAS-4) |
 | `tests/matching.test.js` | LCh, the defaults of the matching rules, neutral colours, contrast, formality and colour type (PAL-6, MAT-1 to MAT-5) |
 | `tests/families.test.js` | The palette families: Wada, the generated sets, their targets and counts, the switch and the family in use (FAM-1 to FAM-5) |
