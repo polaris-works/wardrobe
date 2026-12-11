@@ -28,6 +28,7 @@ import {
   makeMain,
   MISSING,
   missingOf,
+  detailBlocks,
 } from '#garments';
 
 const shirt = { name: 'Shirt', slot: 'top', season: 'all', color: 3 };
@@ -376,4 +377,20 @@ test('the missing data of a garment, in MISSING order (WAR-12)', () => {
   assert.deepEqual(missingOf({ ...full, measures: [{ name: 'Chest', value: '', unit: 'cm' }] }), ['measures']);
   assert.deepEqual(missingOf({ ...full, measures: [{ name: 'Chest', value: null, unit: 'cm' }] }), ['measures']);
   assert.deepEqual(missingOf({ ...full, link: '  ', size: ' ' }), ['link', 'size']);
+});
+
+test('the facts of a detail in the cards Product, Fit and Style, a card with no fact left out (WAR-4)', () => {
+  const bare = { ...shirt, ...extra, creation_date: '' };
+  assert.deepEqual(detailBlocks(bare), [['style', ['season']]]);
+  const full = {
+    ...bare, brand: 'Sfera', reference: '12/34', price: 0, buy_date: '2026-11-02', link: 'https://shop.test/a',
+    size: 'M', fit: 'fits', measures: [{ name: 'Chest', value: 52, unit: 'cm' }], formality: 'casual', creation_date: NOW,
+  };
+  assert.deepEqual(detailBlocks(full), [
+    ['product', ['brand', 'reference', 'price', 'buy_date', 'link']],
+    ['fit', ['size', 'fit', 'measures']],
+    ['style', ['formality', 'season', 'creation_date']],
+  ]);
+  assert.deepEqual(detailBlocks({ ...bare, size: ' ', measures: [{ name: 'Chest', value: '', unit: 'cm' }] }), [['style', ['season']]], 'blank size and measure');
+  assert.deepEqual(detailBlocks({ ...bare, measures: [{ name: 'Chest', value: '', unit: 'cm' }, { name: 'Waist', value: 80, unit: 'cm' }] })[0], ['fit', ['measures']]);
 });

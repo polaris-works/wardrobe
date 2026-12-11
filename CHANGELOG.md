@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- **Garment detail cards** (WAR-4): `detailBlocks(garment)` in `src/garments.js` gives the cards `product`, `fit` and `style` with their set fields; a card with none is left out. `measuresSet` gives the measures with a value (also used by `missingOf`). The detail renders each card as `section.garment-block` with `h3.garment-block-title` (`wardrobe.block.*`) and its own `dl.garment-facts`; the link is a fact with its host name. `.garment-detail-meta` shows the slot only. `#garment-actions` moves into `.garment-detail-head` as `garment-detail-tools`: Edit, Open link and Delete are `button icon` named by `aria-label`, with the new `edit` and `external` symbols of `icons.svg`. The editor form goes after `#garment-info`; from 1024px the editor hides `.garment-block`.
 
 ## 0.7.0 - 2026-12-11
 

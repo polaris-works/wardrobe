@@ -135,12 +135,17 @@ test('Wardrobe has the grid of groups, the empty state, then the side with the r
   assert.doesNotMatch(body, /id="wardrobe-random"|id="random-outfit"|id="garment-list"|id="garment-detail-empty"|id="basics-panel"/);
 });
 
-test('the garment detail holds Back, the media, the info, the actions and the outfits, in that order (WAR-4)', () => {
+test('the garment detail holds Back, the actions, the media, the info and the outfits, in that order (WAR-4)', () => {
   const detail = body.slice(body.indexOf('<article id="garment-detail"'), body.indexOf('</article>', body.indexOf('<article id="garment-detail"')));
-  const order = ['garment-back', 'garment-media', 'garment-info', 'garment-actions', 'garment-outfits'].map((id) => detail.indexOf(`id="${id}"`));
+  const order = ['garment-back', 'garment-steps', 'garment-actions', 'garment-media', 'garment-info', 'garment-outfits'].map((id) => detail.indexOf(`id="${id}"`));
   assert.ok(order.every((at) => at > 0), String(order));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(detail, /id="garment-back"[^>]*>.*data-i18n="nav.wardrobe"/);
+  const head = detail.slice(detail.indexOf('<div class="garment-detail-head">'), detail.indexOf('id="garment-media"'));
+  assert.match(head, /<div id="garment-actions" class="cluster garment-detail-tools">/, 'the actions are in the head');
+  assert.match(head, /<button id="garment-edit" class="button icon" type="button" data-i18n-attr="aria-label:action.edit"><svg class="icon" aria-hidden="true"><use href="icons.svg#edit"\/><\/svg><\/button>/);
+  assert.match(head, /<a id="garment-open" class="button icon" target="_blank" rel="noopener noreferrer" data-i18n-attr="aria-label:wardrobe.openLink" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#external"\/><\/svg><\/a>/);
+  assert.match(head, /<button id="garment-delete" class="button icon danger" type="button" data-i18n-attr="aria-label:action.delete"><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"\/><\/svg><\/button>/);
 });
 
 test('the first element of the body is the skip link to main (UX NAV-13)', () => {

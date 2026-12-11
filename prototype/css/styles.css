@@ -1737,7 +1737,8 @@
   /* @component garment-facts
      @scope garment-detail
      @summary The size, the fit, the measures and the dates of a garment in its detail: two columns, each fact a muted label over its value.
-     @part garment-facts-item  One fact: its term and its value.
+     @part garment-facts-item  One fact: its term and its value; wide spans both columns.
+     @part garment-facts-link  The link of a garment, by its host name.
      @example <dl class="garment-facts" style="width: 100%"><div class="garment-facts-item"><dt>Size</dt><dd>32</dd></div><div class="garment-facts-item"><dt>Waist</dt><dd>84 cm</dd></div></dl> */
   .garment-facts {
     display: grid;
@@ -1776,7 +1777,7 @@
     font-weight: var(--weight-medium);
   }
 
-  .garment-facts dd > a {
+  .garment-facts-link {
     color: inherit;
     text-underline-offset: 3px;
   }
@@ -2527,7 +2528,7 @@
       gap: var(--space-2);
     }
 
-    .garment-detail[data-editor] #garment-edit,
+    .garment-detail[data-editor] .garment-detail-tools > .button:first-child,
     .garment-detail[data-editor] .garment-block {
       display: none;
     }

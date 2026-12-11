@@ -363,22 +363,28 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **WAR-4** A tap on a card opens its detail (LAY-3, `pane single`). Below 840px it shows alone, in
   place of the grid and the panel, and with no title row. From 840px it stands beside the grid,
   in the shares 5 to 7 and in sight while the grid scrolls, under the title row; the grid keeps
-  cards of at least `--card-min`. Where the pane is at least 1000px wide, the name, the facts and
-  the actions stand beside the picture, and the outfits under both. **Back** reads `nav.wardrobe`. The media: the
+  cards of at least `--card-min`. Where the pane is at least 1000px wide, the name and the cards
+  stand beside the picture, and the outfits under both. The head holds **Back**, which reads
+  `nav.wardrobe`, and at its end the actions as icon buttons, each named by its `aria-label`:
+  **Edit** (`edit`, `action.edit`), which opens the sheet of WAR-3, **Open link** (`external`,
+  `wardrobe.openLink`) when the garment has a link, which opens it in a new tab, and **Delete**
+  (`trash`, `action.delete`, in `--danger`). The media: the
   picture of the garment, 4:5 (WAR-1), with the image shown large; under it a band of its colour
   with the colour name and its hex, in dark or light text (`inkOn`, PAL-5). With two or more
   images the picture is a slider of all of them, one at a time: a swipe, or from 600px an arrow
   that shows on hover or focus, and always under a coarse pointer (UX TOUCH-20), shows the one before or after, and the band ends with
   `wardrobe.imageCount` ("2 / 3"). An image that does not load shows the photo of its shape (WAR-1).
   The shown image stays while the detail is open. The info: the name at
-  `--screen-title`, a line of slot, brand and season, then the facts in two columns, each a label
-  over its value as plain text: the size, the reference, the fit, the formality, each measure, the price in euros, the buy
-  date and `wardrobe.added` with the creation date, in the formats of the language, each one only
-  when it is set. Then **Edit** (primary), which opens the sheet of WAR-3, **Open link** (outline) when the garment has a link,
-  which opens it in a new tab, and **Delete** (an underlined danger text button), and the outfits that
+  `--screen-title`, a line with the slot, then the facts in up to three cards on `--surface`
+  (`detailBlocks`), each with its title and its facts in two columns, a label over its value as
+  plain text, in the formats of the language: `wardrobe.block.product` (the brand, the reference,
+  the price in euros, the buy date, and the link by its host name across both columns),
+  `wardrobe.block.fit` (the size, the fit, each measure with a value) and `wardrobe.block.style`
+  (the formality, the season and `wardrobe.added` with the creation date). A fact shows only when
+  it is set, and a card with no fact is left out. Then the outfits that
   contain it (OUT-8) under the season filter, or `wardrobe.noOutfits`. From 1024px the media and
   the rest are two columns, 7 to 5, and the media stays in sight; below, they stack. From 1024px
-  the detail is the editor of WAR-13: the facts and **Edit** are hidden.
+  the detail is the editor of WAR-13: the cards and **Edit** are hidden.
 - **WAR-5** An outfit is a look on a `--surface` card: `outfit.number`, `outfit.exact` for an
   exact outfit and `outfit.contrast.<band>` for an outfit in the band of the rule `contrast`
   (OUT-13), then its garments side by side, each with its picture (WAR-1, 3:4), its name and

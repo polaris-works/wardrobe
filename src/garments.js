@@ -84,10 +84,28 @@ export const missingOf = (garment) => {
     link: blank(garment.link),
     price: garment.price == null,
     size: blank(garment.size),
-    measures: !(garment.measures ?? []).some(({ value }) => !blank(value)),
+    measures: !measuresSet(garment).length,
   };
   return MISSING.filter((field) => lacks[field]);
 };
+
+// The measures of a garment that have a value.
+export const measuresSet = (garment) => (garment.measures ?? []).filter(({ value }) => !blank(value));
+
+// The cards of the detail of a garment and the fields of each that are set; a card with none is left out (WAR-4).
+const DETAIL_BLOCKS = [
+  ['product', ['brand', 'reference', 'price', 'buy_date', 'link']],
+  ['fit', ['size', 'fit', 'measures']],
+  ['style', ['formality', 'season', 'creation_date']],
+];
+const isSet = (garment, field) => {
+  if (field === 'price') return garment.price != null;
+  if (field === 'measures') return measuresSet(garment).length > 0;
+  return !blank(garment[field]);
+};
+export const detailBlocks = (garment) => DETAIL_BLOCKS
+  .map(([block, fields]) => [block, fields.filter((field) => isSet(garment, field))])
+  .filter(([, fields]) => fields.length);
 
 export const findGarment = (state, id) => state.garments.find((garment) => garment.id === id) ?? null;
 

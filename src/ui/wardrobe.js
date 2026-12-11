@@ -1,4 +1,4 @@
-import { addGarment, editGarment, deleteGarment, findGarment, sortGarments, brandsOf, toggleImage, makeMain, missingOf, isWebUrl, SLOTS, SEASONS, FORMALITIES } from '#garments';
+import { addGarment, editGarment, deleteGarment, findGarment, sortGarments, brandsOf, toggleImage, makeMain, missingOf, measuresSet, detailBlocks, isWebUrl, SLOTS, SEASONS, FORMALITIES } from '#garments';
 import { bindSheetDrag } from '#ds/sheet';
 import { loadPageImages } from '#links';
 import { COLORS, colorOf, nearestColor, parseColor } from '#palette';
@@ -279,7 +279,7 @@ const hostForm = (where) => {
   form.classList.toggle('garment-editor', pane);
   // The pane hides the head and its h2, so a part title ranks under the page h1.
   form.querySelectorAll('.sheet-title.part').forEach((title) => title.setAttribute('aria-level', pane ? '2' : '3'));
-  if (pane) $('garment-actions').after(form);
+  if (pane) $('garment-info').after(form);
   else $('garment-sheet').append(form);
 };
 
@@ -409,26 +409,36 @@ const remove = (id) => {
   apply(deleteGarment(state, id), { undoText: t('toast.garmentDeleted') });
 };
 
-// The slot, the brand and the season of a garment, under its name in the detail.
-const metaOf = (garment) => [t(`slot.${garment.slot}`), garment.brand, t(`season.${garment.season}`)].filter(Boolean).join(' · ');
+const fact = (term, value, className = 'garment-facts-item') => [el('div', { className }, [el('dt', { textContent: term }), el('dd', {}, [value])])];
 
-const fact = (term, value) => [el('div', { className: 'garment-facts-item' }, [el('dt', { textContent: term }), el('dd', {}, [value])])];
+// The link of a garment as its host name, opened in a new tab.
+const linkOf = (url) => el('a', { className: 'garment-facts-link', href: url, target: '_blank', rel: 'noopener noreferrer', textContent: URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, '') : url });
 
-// The size, the reference, the fit, each measure, the price, the buy date and the creation date of a
-// garment, when it has one (WAR-4).
-const facts = (garment) => {
-  const list = [
-    ...(garment.size ? fact(t('wardrobe.size'), garment.size) : []),
-    ...(garment.reference ? fact(t('wardrobe.reference'), garment.reference) : []),
-    ...(garment.fit ? fact(t('wardrobe.fit'), t(`fit.${garment.fit}`)) : []),
-    ...(garment.formality ? fact(t('wardrobe.formality'), t(`formality.${garment.formality}`)) : []),
-    ...garment.measures.flatMap(({ name, value, unit }) => fact(name, `${number(value)}${unit ? ` ${unit}` : ''}`)),
-    ...(garment.price != null ? fact(t('wardrobe.price'), money(garment.price)) : []),
-    ...(garment.buy_date ? fact(t('wardrobe.buyDate'), day(new Date(`${garment.buy_date}T12:00:00`))) : []),
-    ...(garment.creation_date ? fact(t('wardrobe.added'), day(new Date(garment.creation_date))) : []),
-  ];
-  return list.length ? [el('dl', { className: 'garment-facts' }, list)] : [];
+// The facts of each field of a card of the detail, in the formats of the language (WAR-4).
+const FACTS = {
+  brand: (garment) => fact(t('wardrobe.brand'), garment.brand),
+  reference: (garment) => fact(t('wardrobe.reference'), garment.reference),
+  price: (garment) => fact(t('wardrobe.price'), money(garment.price)),
+  buy_date: (garment) => fact(t('wardrobe.buyDate'), day(new Date(`${garment.buy_date}T12:00:00`))),
+  link: (garment) => fact(t('wardrobe.link'), linkOf(garment.link), 'garment-facts-item wide'),
+  size: (garment) => fact(t('wardrobe.size'), garment.size),
+  fit: (garment) => fact(t('wardrobe.fit'), t(`fit.${garment.fit}`)),
+  measures: (garment) => measuresSet(garment).flatMap(({ name, value, unit }) => fact(name, `${number(value)}${unit ? ` ${unit}` : ''}`)),
+  formality: (garment) => fact(t('wardrobe.formality'), t(`formality.${garment.formality}`)),
+  season: (garment) => fact(t('wardrobe.season'), t(`season.${garment.season}`)),
+  creation_date: (garment) => fact(t('wardrobe.added'), day(new Date(garment.creation_date))),
 };
+
+// The cards Product, Fit and Style of a detail, each with the facts that are set (WAR-4).
+const blocks = (garment) => detailBlocks(garment).map(([block, fields]) => {
+  const id = `garment-block-${block}`;
+  const section = el('section', { className: 'garment-block' }, [
+    el('h3', { id, className: 'garment-block-title', textContent: t(`wardrobe.block.${block}`) }),
+    el('dl', { className: 'garment-facts' }, fields.flatMap((field) => FACTS[field](garment))),
+  ]);
+  section.setAttribute('aria-labelledby', id);
+  return section;
+});
 
 // The outfits of a garment under the season and style filters: none when it does not fit the style (OUT-16).
 const outfitsNow = (garment) => (fitsStyle(garment, ui.style) ? outfitsWith(garment, garmentsNow(), { season: ui.season, match: matching, family }) : []);
@@ -539,8 +549,8 @@ const media = (garment) => {
 
 const info = (garment) => [
   el('h2', { className: 'garment-detail-title', tabIndex: -1, textContent: garment.name }),
-  el('p', { className: 'garment-detail-meta', textContent: metaOf(garment) }),
-  ...facts(garment),
+  el('p', { className: 'garment-detail-meta', textContent: t(`slot.${garment.slot}`) }),
+  ...blocks(garment),
 ];
 
 export const renderWardrobe = () => {
