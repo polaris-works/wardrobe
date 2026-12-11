@@ -1410,6 +1410,14 @@
     margin: 0;
   }
 
+  /* The style filter takes a line of its own under the title and the season filter, or under the
+     season filter and the Photos / Colour switch of Fill. */
+  .random-panel-head > .style-filter,
+  .fill-tools > .style-filter {
+    flex-basis: 100%;
+    order: 1;
+  }
+
   .random-panel-title {
     margin: 0;
     font-size: var(--section-title);
