@@ -40,10 +40,11 @@ Combinations says `combinations.pick`.
   `--text` and the others in `--muted`, and with no session (ACC-10) the text `nav.local` at the
   end. From 1024px the sidebar shows the same parts from top to bottom, with `nav.local` in
   `--muted` at its foot and a `--line` rule on its end side.
-- **NAV-6** The add of Wardrobe is the button **Add garment** of the header, a text button with
-  no icon, at every width: below 600px it is full width under the summary, from 600px at the end
-  of the title row. The app has no floating `+`. While the empty state shows its own **Add
-  garment**, the header has no add. Below 1024px the add opens the sheet of WAR-3; from 1024px it
+- **NAV-6** Below 600px the add of Wardrobe is the floating `+` of the design system (`.fab`), an
+  icon-only button named **Add garment** at the bottom right above the bottom bar; the header has
+  no add there. From 600px it is the button **Add garment** of the header, a text button with no
+  icon at the end of the title row, and the fab does not show. An open garment hides the fab.
+  While the empty state shows its own **Add garment**, neither shows. Below 1024px the add opens the sheet of WAR-3; from 1024px it
   opens an empty editor in the detail pane (WAR-13).
 - **NAV-7** An open detail of a garment, of a combination or of a Fill candidate has its own entry
   of the history. The **Back** of the phone, also the slide from the edge of the screen, closes the

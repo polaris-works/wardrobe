@@ -558,8 +558,10 @@ export const renderWardrobe = () => {
   $('wardrobe').hidden = !visible;
   const some = state.garments.length > 0;
   $('wardrobe-empty').hidden = some;
-  // The add is the button of the header at every width (NAV-6). The add of the empty state replaces it.
+  // The add is the fab below 600px and the button of the header from 600px (NAV-6). The add of the
+  // empty state replaces both.
   $('header-add').hidden = !visible || ui.sheetOpen || !some;
+  $('fab').hidden = $('header-add').hidden;
   let garment = ui.garmentId === null ? null : findGarment(state, ui.garmentId);
   // A sync never drops a draft of the editor (WAR-13, syncAction).
   if (ui.pane && ui.garmentId !== null) {
@@ -611,6 +613,7 @@ export const renderWardrobe = () => {
 
 export const bind = () => {
   $('header-add').addEventListener('click', addNewGarment);
+  $('fab').addEventListener('click', addNewGarment);
   $('wardrobe-add').addEventListener('click', addNewGarment);
   $('garment-previous').addEventListener('click', () => stepEditor(-1));
   $('garment-next').addEventListener('click', () => stepEditor(1));

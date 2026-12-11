@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- **Wardrobe**: on a phone, **Add garment** is a round **+** button at the bottom right, always at hand while you scroll. On a tablet or a computer it stays at the top.
 
 ## 0.7.1 - 2026-12-11
 

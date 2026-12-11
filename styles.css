@@ -844,7 +844,7 @@
     letter-spacing: var(--screen-title-track);
   }
 
-  /* Below 600px the title row is a column: the title, the summary, then Add garment at full width
+  /* Below 600px the title row is a column: the title, then the summary. Add garment is the fab there
      (NAV-6). */
   .app-header {
     flex-direction: column;
@@ -855,10 +855,15 @@
     border-bottom: 0;
   }
 
-  .app-header > .header-add:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  /* The add button draws an icon, not the text +: a glyph sits on the font baseline, low in the button. */
+  .fab .icon {
+    display: block;
+    margin: auto;
+  }
+
+  /* An open garment covers the list below 840px, so its add does not float over it. */
+  body:has(main .pane.single[data-detail]) .fab {
+    display: none;
   }
 
   .app-header-subtitle {

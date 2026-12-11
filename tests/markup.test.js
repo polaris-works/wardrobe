@@ -188,3 +188,20 @@ test('the confirm dialog has its question, its text, then Cancel and the action 
   assert.match(dialog, /<form method="dialog"/);
   assert.match(dialog, /id="confirm-title"[\s\S]*id="confirm-text"[\s\S]*id="confirm-no"[^>]*value="no"[\s\S]*id="confirm-yes"[^>]*value="yes"/);
 });
+
+test('the add of Wardrobe floats as an icon-only fab with the name Add garment (NAV-6)', () => {
+  const fab = body.match(/<button id="fab"[^>]*>[\s\S]*?<\/button>/)?.[0];
+  assert.ok(fab, 'index.html has a #fab');
+  assert.match(fab, /class="fab"/);
+  assert.match(fab, /data-i18n-attr="aria-label:wardrobe\.add"/);
+  assert.match(fab, /<use href="icons\.svg#plus"\/>/);
+  assert.ok(body.indexOf('id="fab"') > body.indexOf('</main>'), 'the fab follows main');
+  const sprite = readFileSync(new URL('../icons.svg', import.meta.url), 'utf8');
+  assert.match(sprite, /<symbol id="plus"/);
+});
+
+test('below 600px the header shows no add: the fab is the add there (NAV-6)', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.app-header > \.header-add:not\(\[hidden\]\)/);
+  assert.match(css, /body:has\(main \.pane\.single\[data-detail\]\) \.fab \{\s*display: none;/);
+});

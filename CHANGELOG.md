@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- **Floating add** (NAV-6): `#fab` (the `.fab` of the design system, icon `icons.svg#plus`, named by `wardrobe.add`) follows `main` and calls `addNewGarment`; `renderWardrobe` hides it as `#header-add`. Below 600px the header has no add (the `.header-add` override is gone); from 600px the design system hides the fab beside a `.header-add`. `body:has(main .pane.single[data-detail]) .fab` hides it on an open garment; `layer.js` covers `.fab` under a modal layer.
 
 ## 0.7.1 - 2026-12-11
 

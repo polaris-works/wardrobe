@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- **Armario**: en el móvil, **Añadir prenda** es un botón **+** abajo a la derecha, siempre a mano mientras te desplazas. En una tableta o un ordenador sigue arriba.
 
 ## 0.7.1 - 2026-12-11
 

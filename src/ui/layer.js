@@ -2,7 +2,7 @@
 // below it is inert, Tab stays inside it, and its close gives the focus back (NAV-12). It imports
 // nothing, so that its pure helpers run under node.
 
-const COVERED = '.app-header, main, .nav-bar';
+const COVERED = '.app-header, main, .fab, .nav-bar';
 const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 // The open layers, the last one on top: { node, trigger }.
