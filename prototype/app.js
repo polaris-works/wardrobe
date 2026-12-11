@@ -1,5 +1,5 @@
 // Mockup only: just enough behaviour to click through the pages. Each nav item opens its page,
-// a garment card opens the garment page, Back returns to the wardrobe, Add garment opens the sheet,
+// a garment card opens the garment page, a Fill row its candidate page, Back returns to the list, Add garment opens the sheet,
 // Delete shows the Undo toast. The mockup panel's "offline ready" shows the toast of a first install.
 // Delete all data, Import and closing the garment sheet with a draft ask in the confirm dialog.
 const PAGES = { wardrobe: 'wardrobe.html', fill: 'fill.html', combinations: 'palettes.html', settings: 'settings.html' };
@@ -110,6 +110,9 @@ document.addEventListener('click', (event) => {
   const nav = event.target.closest('.nav-item[data-view]');
   if (nav) return location.assign(PAGES[nav.dataset.view]);
   if (event.target.closest('.garment-card-open')) return location.assign('wardrobe--garment.html');
+  if (event.target.closest('.fill-item')) return location.assign('fill--candidate.html');
+  if (event.target.closest('#fill-back')) return location.assign('fill.html');
+  if (event.target.closest('#fill-add')) return (document.getElementById('garment-sheet').hidden = false);
   if (event.target.closest('.pane-back')) return location.assign('wardrobe.html');
   if (event.target.closest('#garment-edit')) return (document.getElementById('garment-sheet').hidden = false);
   if (event.target.closest('#header-add, #wardrobe-add')) return (document.getElementById('garment-sheet').hidden = false);

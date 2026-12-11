@@ -659,6 +659,12 @@
     font-style: italic;
   }
 
+  /* The garment of a Fill candidate, not in the wardrobe yet: its picture outlined in dashes. */
+  .look-item.candidate > .garment-picture {
+    outline: 2px dashed var(--primary);
+    outline-offset: 2px;
+  }
+
   /* @component color-band
      @summary The colour of a garment under its picture: the colour name and its hex, in dark or light text by the luminance of the colour (data-ink, PAL-5).
      @part color-band-hex  The hex of the colour.
@@ -1023,6 +1029,10 @@
 
     .pane.single[data-detail] > .pane-list {
       display: block;
+    }
+
+    .pane.single[data-detail] > .fill-page {
+      display: flex;
     }
 
     /* The detail stays in sight while the grid scrolls, as the shared pane does. */
@@ -1480,8 +1490,11 @@
      @state set           On fill-tag: the tag of a colour that completes sets.
      @state new           On a strip-block of fill-palette: the colour that the row adds.
      @example <ul class="basics-panel-list fill-list" style="width: 360px"><li class="basics-panel-row"><button class="basics-panel-item fill-item" type="button"><span class="swatch" style="background: #ebd3a2"></span><span class="basics-panel-name">Top Ivory Buff</span><span class="fill-gain">+9</span><span class="basics-panel-meta">Top · All year</span><span class="fill-tag set">Completes 2 palettes</span><span class="fill-palettes"><span class="fill-palette"><span>Nº 11</span><span class="strip"><span class="strip-block new" style="background: #ebd3a2"></span><span class="strip-block" style="background: #12354e"></span></span></span><span class="fill-palette"><span>Nº 94</span><span class="strip"><span class="strip-block" style="background: #2b3a4a"></span><span class="strip-block new" style="background: #ebd3a2"></span></span></span></span></button></li><li class="basics-panel-row"><button class="basics-panel-item fill-item" type="button"><span class="swatch" style="background: #12354e"></span><span class="basics-panel-name">Jeans</span><span class="fill-gain">+7</span><span class="basics-panel-meta">Bottom · All year</span><span class="fill-tag">Basic</span></button></li></ul> */
-  .fill-page {
+  .pane.single:not([data-detail]) > .fill-page {
     display: flex;
+  }
+
+  .fill-page {
     flex-direction: column;
     gap: var(--space-4);
   }
@@ -1498,14 +1511,15 @@
       align-items: stretch;
     }
 
-    .fill-list {
+    /* Beside an open candidate the list keeps one column. */
+    .pane.single:not([data-detail]) .fill-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--space-7);
     }
 
     /* The rule between rows starts at the second row of each column. */
-    .fill-list > .basics-panel-row:nth-child(2) {
+    .pane.single:not([data-detail]) .fill-list > .basics-panel-row:nth-child(2) {
       border-top: 0;
     }
   }
@@ -1553,6 +1567,11 @@
   .fill-tag.set {
     background: color-mix(in srgb, var(--primary) 14%, transparent);
     color: var(--primary);
+  }
+
+  /* The tags of a candidate page, under its meta line. */
+  .fill-detail-tags {
+    margin-top: var(--space-3);
   }
 
   .fill-palettes {

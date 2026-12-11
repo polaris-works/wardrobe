@@ -17,6 +17,7 @@ your human partner, written down, and only then built.
 | `prototype/wardrobe.html` | `src/ui/wardrobe.js`, `src/ui/outfit.js`, the shell in `index.html` |
 | `prototype/wardrobe--garment.html` | the garment detail in `src/ui/wardrobe.js`, `src/ui/outfit.js` |
 | `prototype/fill.html` | `src/ui/fill.js` |
+| `prototype/fill--candidate.html` | the candidate page in `src/ui/fill.js`, `src/ui/outfit.js` |
 | `prototype/palettes.html` | `src/ui/combinations.js` |
 | `prototype/settings.html` | `src/ui/settings.js`, `src/ui/account.js` |
 | `prototype/shapes.html` | the shape photo of `picture()` in `src/ui/outfit.js` (test page) |

@@ -1,7 +1,7 @@
 # Prototype
 
 Static HTML design of the app, to iterate on the design without the app, its data or its storage.
-One page per screen: `wardrobe.html`, `wardrobe--garment.html`, `fill.html`, `palettes.html`, `settings.html`,
+One page per screen: `wardrobe.html`, `wardrobe--garment.html`, `fill.html`, `fill--candidate.html`, `palettes.html`, `settings.html`,
 `not-found.html` (the view of an unknown address).
 
 ```bash
