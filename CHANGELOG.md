@@ -4,6 +4,10 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+No change.
+
+## 0.7.5 - 2026-12-11
+
 - **Season picker** (WAR-3): `#garment-season` is a `segmented season-pick` in place of the select: one segment per `SEASONS`, the icon `season-<value>` (new `icons.svg` symbols `season-all`, `season-warm`, `season-cold`) over `season.<value>`. `showSeason` draws it from `ui.draftSeason`, which `formFields` reads; a pick keeps the focus on the new pressed segment.
 
 ## 0.7.4 - 2026-12-11
