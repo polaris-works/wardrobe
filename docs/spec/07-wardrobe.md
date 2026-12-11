@@ -358,8 +358,8 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   `hsl()` (PAL-4), and a code that is not a colour marks its field invalid; a tap on a
   swatch of the grid of the 159 colours takes that colour. The sheet shows the name of the chosen
   colour, or `wardrobe.colorNone`. A new garment starts with no colour, and **Save** without one
-  is `error.colorInvalid`. The slot, the season and the formality are selects in a `.field`, with
-  their name above them as the text fields have. A save with no name or a name that is too long
+  is `error.colorInvalid`. The slot, the season and the formality are in a `.field`, with their
+  name above them as the text fields have. A save with no name or a name that is too long
   (an error with `field: 'name'`) shows the error under the name field (`#garment-name-error`),
   marks the field `aria-invalid` and gives it the focus; a change of the name clears it. Any other
   error of a save is a toast.

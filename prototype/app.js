@@ -110,7 +110,7 @@ document.addEventListener('click', (event) => {
   const nav = event.target.closest('.nav-item[data-view]');
   if (nav) return location.assign(PAGES[nav.dataset.view]);
   if (event.target.closest('.garment-card-open')) return location.assign('wardrobe--garment.html');
-  const chip = event.target.closest('.season-filter > .segment, .slot-pick > .segment');
+  const chip = event.target.closest('.season-filter > .segment, .slot-pick > .segment, .season-pick > .segment');
   if (chip) return chip.parentElement.querySelectorAll('.segment').forEach((b) => b.setAttribute('aria-pressed', String(b === chip)));
   const show = event.target.closest('#fill-show .segment');
   if (show) {
