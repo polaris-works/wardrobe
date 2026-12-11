@@ -610,6 +610,8 @@
      @summary One outfit as a look on a card: its number and the exact mark, then its garments side by side, each with its picture, name and colour.
      @part look-head    The number and the exact mark.
      @part look-number  The number of the combination.
+     @part look-alias   The alias of a favourite, before the number (WAR-14).
+     @part look-remove  Remove of a favourite, at the end of the head.
      @part look-row     The garments, side by side in equal columns.
      @part look-item    One garment.
      @part look-name    The name of the garment.
@@ -632,6 +634,21 @@
 
   .look-number {
     font-weight: var(--weight-book);
+  }
+
+  .look-alias {
+    min-width: 0;
+    font-weight: var(--weight-book);
+    overflow-wrap: anywhere;
+  }
+
+  .look-alias ~ .look-number {
+    color: var(--muted);
+    font-weight: inherit;
+  }
+
+  .look-remove {
+    margin-inline-start: auto;
   }
 
   .look-row {
@@ -1402,10 +1419,14 @@
   }
 
   @media (min-width: 1024px) {
+    /* The favourites make the side taller than the screen: it scrolls on its own, so none is out of reach. */
     .wardrobe-side {
       position: sticky;
       top: var(--space-4);
+      max-height: calc(100dvh - 2 * var(--space-4));
       margin-top: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
   }
 
@@ -1414,6 +1435,8 @@
      @summary The random outfit of the wardrobe: its head with the season filter, one outfit and Another. The first part of wardrobe-side.
      @part random-panel-head   The title and the season filter.
      @part random-panel-title  The title.
+     @part random-panel-actions  Another, and Save or the alias of a saved look (WAR-14).
+     @part random-panel-saved  The star and the alias of the look in view when it is a favourite.
      @example <aside class="random-panel" style="width: 360px"><div class="random-panel-head"><h2 class="random-panel-title">Random outfit</h2></div><p class="empty-state inline">No outfit with these garments.</p></aside> */
   .random-panel:not([hidden]) {
     display: flex;
@@ -1446,6 +1469,43 @@
     margin: 0;
     font-size: var(--section-title);
     font-weight: var(--weight-book);
+  }
+
+  .random-panel-actions {
+    align-items: center;
+    margin: 0;
+  }
+
+  .random-panel-saved:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    padding-inline: var(--space-3);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  /* @component favourite-form
+     @scope wardrobe
+     @summary The alias of a look of the random panel before it is saved as a favourite (WAR-14): one field, its error, Save and Cancel.
+     @example <form class="favourite-form" style="width: 360px"><label class="field"><input class="input field-input" type="text" placeholder="Name of the outfit"><span class="field-label">Name of the outfit</span></label><div class="cluster"><button class="button primary" type="submit">Save</button><button class="button quiet" type="button">Cancel</button></div></form> */
+  .favourite-form > .field {
+    margin-top: 0;
+  }
+
+  .favourite-form > .cluster {
+    margin-bottom: 0;
+  }
+
+  /* @component favourites
+     @scope wardrobe
+     @summary The favourite outfits under the random panel, newest first, each a look with its alias and Remove (WAR-14). Hidden with none.
+     @example <section class="favourites" style="width: 360px"><h2 class="random-panel-title">Favourites</h2><ul class="outfits-list"><li class="look"><div class="look-head"><span class="look-alias">Office</span><span class="look-number">No. 87</span></div></li></ul></section> */
+  .favourites:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   /* @component basics-panel

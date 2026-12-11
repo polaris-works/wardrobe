@@ -126,3 +126,48 @@ document.addEventListener('click', (event) => {
   if (event.target.closest('#header-add, #fab, #wardrobe-add')) return (document.getElementById('garment-sheet').hidden = false);
   if (event.target.closest('#garment-close, #garment-veil')) return closeSheet();
 });
+
+// The favourites of the random panel (WAR-14): Save opens the alias form, an empty alias shows its
+// error, a saved alias takes the place of Save, and Remove takes a favourite out of the list.
+const favouriteForm = document.getElementById('favourite-form');
+if (favouriteForm) {
+  const alias = document.getElementById('favourite-alias');
+  const error = document.getElementById('favourite-alias-error');
+  const save = document.getElementById('favourite-save');
+  const saved = document.getElementById('favourite-saved');
+  const showForm = (open) => {
+    favouriteForm.hidden = !open;
+    save.hidden = open;
+    error.hidden = true;
+    alias.removeAttribute('aria-invalid');
+    if (open) alias.focus();
+    else save.focus();
+  };
+  save.addEventListener('click', () => showForm(true));
+  document.getElementById('favourite-cancel').addEventListener('click', () => showForm(false));
+  favouriteForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = alias.value.trim();
+    if (!name) {
+      error.hidden = false;
+      alias.setAttribute('aria-invalid', 'true');
+      alias.focus();
+      return;
+    }
+    favouriteForm.hidden = true;
+    saved.lastElementChild.textContent = name;
+    saved.hidden = false;
+    const list = document.querySelector('#favourites .outfits-list');
+    const copy = list.firstElementChild.cloneNode(true);
+    copy.querySelector('.look-alias').textContent = name;
+    copy.querySelector('.look-remove').setAttribute('aria-label', `Remove ${name}`);
+    list.prepend(copy);
+  });
+  document.getElementById('favourites').addEventListener('click', (event) => {
+    const remove = event.target.closest('.look-remove');
+    if (!remove) return;
+    remove.closest('.look').remove();
+    const section = document.getElementById('favourites');
+    section.hidden = !section.querySelector('.look');
+  });
+}

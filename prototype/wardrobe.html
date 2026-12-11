@@ -367,8 +367,86 @@
 </ul>
 </li>
 </ul>
+<div class="cluster random-panel-actions">
 <button class="button outline" type="button">Another</button>
+<button id="favourite-save" class="button quiet" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#star"></use></svg><span data-i18n="favourites.save">Save</span></button>
+<span id="favourite-saved" class="random-panel-saved" hidden=""><svg class="icon" aria-hidden="true"><use href="icons.svg#star"></use></svg><span></span></span>
+</div>
+<form id="favourite-form" class="favourite-form" novalidate="" hidden="">
+<label class="field">
+<input id="favourite-alias" class="input field-input" type="text" maxlength="40" required="" aria-describedby="favourite-alias-error" data-i18n-attr="placeholder:favourites.alias" placeholder="Name of the outfit">
+<span class="field-label" data-i18n="favourites.alias">Name of the outfit</span>
+</label>
+<p id="favourite-alias-error" class="input-help danger" data-i18n="favourites.aliasMissing" hidden="">Write a name.</p>
+<div class="cluster">
+<button class="button primary" type="submit" data-i18n="favourites.save">Save</button>
+<button id="favourite-cancel" class="button quiet" type="button" data-i18n="action.cancel">Cancel</button>
+</div>
+</form>
 </aside>
+<section id="favourites" class="favourites" aria-labelledby="favourites-title">
+<h2 id="favourites-title" class="random-panel-title" data-i18n="favourites.title">Favourites</h2>
+<ul class="outfits-list">
+<li class="look">
+<div class="look-head">
+<span class="look-alias">Office Monday</span>
+<span class="look-number">No. 87</span>
+<button class="button icon look-remove" type="button" aria-label="Remove Office Monday"><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"></use></svg></button>
+</div>
+<ul class="look-row">
+<li class="look-item">
+<span class="garment-picture worn" aria-hidden="true">
+<span class="garment-shape-photo" style="color: rgb(224, 179, 182); --shape: url(/icons/shapes/shirt.png)"></span>
+<span class="garment-picture-tag">Auto-generated</span>
+</span>
+<span class="look-name">Oxford shirt</span>
+<span class="look-color">
+<span class="swatch dot" style="background: rgb(224, 179, 182);">
+</span>Cameo Pink</span>
+</li>
+<li class="look-item">
+<span class="garment-picture worn" aria-hidden="true">
+<span class="garment-shape-photo" style="color: rgb(178, 183, 62); --shape: url(/icons/shapes/trousers.png)"></span>
+<span class="garment-picture-tag">Auto-generated</span>
+</span>
+<span class="look-name">Dark jeans</span>
+<span class="look-color">
+<span class="swatch dot" style="background: rgb(178, 183, 62);">
+</span>Citron Yellow</span>
+</li>
+</ul>
+</li>
+<li class="look">
+<div class="look-head">
+<span class="look-alias">Sunday lunch</span>
+<span class="look-number">No. 112</span>
+<button class="button icon look-remove" type="button" aria-label="Remove Sunday lunch"><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"></use></svg></button>
+</div>
+<ul class="look-row">
+<li class="look-item">
+<span class="garment-picture worn" aria-hidden="true">
+<span class="garment-shape-photo" style="color: rgb(224, 179, 182); --shape: url(/icons/shapes/shirt.png)"></span>
+<span class="garment-picture-tag">Auto-generated</span>
+</span>
+<span class="look-name">Oxford shirt</span>
+<span class="look-color">
+<span class="swatch dot" style="background: rgb(224, 179, 182);">
+</span>Cameo Pink</span>
+</li>
+<li class="look-item">
+<span class="garment-picture worn" aria-hidden="true">
+<span class="garment-shape-photo" style="color: rgb(178, 183, 62); --shape: url(/icons/shapes/trousers.png)"></span>
+<span class="garment-picture-tag">Auto-generated</span>
+</span>
+<span class="look-name">Dark jeans</span>
+<span class="look-color">
+<span class="swatch dot" style="background: rgb(178, 183, 62);">
+</span>Citron Yellow</span>
+</li>
+</ul>
+</li>
+</ul>
+</section>
           </div>
         </div>
         <article id="garment-detail" class="pane-detail garment-detail">
