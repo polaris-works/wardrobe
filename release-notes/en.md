@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.3 - 2026-12-11
+
 - **Wardrobe**: keep an outfit of **Random outfit** you like. Tap **Save**, give it a name, and find it under **Favourites**. Favourites stay on this device.
 
 ## 0.7.2 - 2026-12-11

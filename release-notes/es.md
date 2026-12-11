@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.7.3 - 2026-12-11
+
 - **Armario**: guarda un conjunto de **Conjunto al azar** que te guste. Toca **Guardar**, ponle un nombre y encuéntralo en **Favoritos**. Los favoritos se quedan en este dispositivo.
 
 ## 0.7.2 - 2026-12-11
