@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.1 - 2026-12-11
+
 - **Wardrobe**: the page of a garment groups its data in cards: **Product** (brand, reference, price, buy date, link), **Fit** (size, fit, measures) and **Style** (formality, season, added). Edit, Open link and Delete are icons at the top of the page.
 
 ## 0.7.0 - 2026-12-11

@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.7.1 - 2026-12-11
+
 - **Armario**: la página de una prenda agrupa sus datos en tarjetas: **Producto** (marca, referencia, precio, fecha de compra, enlace), **Ajuste** (talla, cómo queda, medidas) y **Estilo** (formalidad, temporada, añadida). Editar, Abrir enlace y Borrar son iconos arriba de la página.
 
 ## 0.7.0 - 2026-12-11
