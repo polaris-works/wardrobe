@@ -18,4 +18,10 @@ commit as its port. The workflow is the `prototype-first` skill (`.claude/skills
 
 ## Entries
 
-None.
+## wardrobe--garment · garment-season — the season is a segmented picker of icons, not a select
+
+- **Direction:** → unbuilt
+- **Prototype:** 9b9e790, `prototype/wardrobe--garment.html:771`, `prototype/css/styles.css` (`season-pick`)
+- **Live:** `index.html` (`#garment-season`), `styles.css`, `src/ui/wardrobe.js` (`fillForm`, `formFields`), `src/ui/context.js`
+- **What changed:** the season of the garment form is a `segmented season-pick` of three segments, one per `SEASONS` value, each the icon `season-<value>` over `season.<value>`, under a visible `wardrobe.season` field label, like `#garment-slot`. State `ui.draftSeason`; a click keeps the focus on the new pressed segment.
+- **Also needs:** the symbols `season-all`, `season-warm`, `season-cold` in `icons.svg` (uncommitted in the working tree; DS-5 fails until the app uses them); WAR-3 and DSV-3 in `docs/spec/`; `tests/markup.test.js` and `tests/design.test.js`.
