@@ -502,8 +502,9 @@ const groups = () => {
   return list;
 };
 
-// The alias form of the random outfit (WAR-14). The field keeps its text in `ui.favouriteForm`, so
-// a render while it is open (a sync, a toast) loses nothing.
+// The alias form of the random outfit (WAR-14). The field keeps its text in `ui.favouriteForm`, and
+// renderWardrobe gives the focus and the caret back, so a render while it is open (a sync status)
+// does not close the keyboard. A new pick closes the form.
 const showFavouriteForm = (open) => {
   ui.favouriteForm = open ? { alias: '', error: null } : null;
   render();
@@ -567,6 +568,8 @@ const randomPanel = () => {
 const removeSaved = async (key, alias) => {
   if (!(await ask({ title: t('favourites.removeTitle', { alias }), confirm: t('favourites.remove'), danger: true }))) return;
   if (!setFavourites(removeFavourite(favourites, key))) showToast(t('error.notSaved'));
+  // The trash button is gone with its look.
+  $('random-again')?.focus();
 };
 
 // The favourites under the random panel, newest first (WAR-14).
@@ -652,7 +655,12 @@ export const renderWardrobe = () => {
   $('garment-groups').hidden = !some;
   $('garment-groups').replaceChildren(...(some && visible ? groups() : []));
   $('random-panel').hidden = !some;
+  const typing = document.activeElement?.id === 'favourite-alias' ? document.activeElement : null;
   $('random-panel').replaceChildren(...(some && visible && !garment ? randomPanel() : []));
+  if (typing && $('favourite-alias')) {
+    $('favourite-alias').focus();
+    $('favourite-alias').setSelectionRange(typing.selectionStart, typing.selectionEnd);
+  }
   const shown = some && visible && !garment ? favouriteOutfits(favourites, state.garments) : [];
   $('favourites').hidden = !shown.length;
   $('favourites').replaceChildren(...(shown.length ? favouritesBlock(shown) : []));

@@ -8,6 +8,7 @@ import { enqueue, mergePulled, validRecords, cursorOf } from '#sync';
 import { loadSession, saveSession, SESSION_KEY } from '#session';
 import { PocketBaseError } from '#pocketbase';
 import { normalizeGarments, emptyGarments, GARMENTS_KEY } from '#garments';
+import { FAVOURITES_KEY } from '#favourites';
 import { keyOf } from '#storage';
 
 export const SYNC_KEY = keyOf('sync');
@@ -115,11 +116,11 @@ const sessionFacts = (value) => {
 };
 
 // SYNC-12: true when a `storage` event of another tab (its `key`, `oldValue` and `newValue`) changed
-// what this tab holds in memory: the garments, the queue, the sync state or the session. A `key` of
+// what this tab holds in memory: the garments, the favourites (WAR-14), the queue, the sync state or the session. A `key` of
 // null is a clear of the storage. Pure: the app reloads the tab when it is true.
 export const reloadsOn = ({ key, oldValue, newValue }) => {
   if (key === null) return true;
-  if (key === GARMENTS_KEY || key === QUEUE_KEY) return oldValue !== newValue;
+  if (key === GARMENTS_KEY || key === FAVOURITES_KEY || key === QUEUE_KEY) return oldValue !== newValue;
   if (key === SYNC_KEY) return syncFacts(oldValue) !== syncFacts(newValue);
   if (key === SESSION_KEY) return sessionFacts(oldValue) !== sessionFacts(newValue);
   return false;

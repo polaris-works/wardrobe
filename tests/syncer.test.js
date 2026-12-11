@@ -742,11 +742,13 @@ test('a merged doc that the app cannot save keeps the base and the cursor, so th
 const syncOf = (fields) => JSON.stringify({ owner: 'u1', cursor: 'c1', server: [], local: [['garment:a', { kind: 'garment', key: 'a', data: {} }]], lastSync: null, added: [], ...fields });
 const sessionText = (id, approved = true, n = 0) => JSON.stringify({ ...sessionOf(id, approved), token: tokenOf(id, n) });
 
-test('a change by another tab of the garments, the queue or a clear of the storage reloads this tab (SYNC-12)', () => {
+test('a change by another tab of the garments, the favourites, the queue or a clear of the storage reloads this tab (SYNC-12)', () => {
   assert.equal(reloadsOn({ key: GARMENTS_KEY, oldValue: '{"a":1}', newValue: '{"a":2}' }), true);
   assert.equal(reloadsOn({ key: GARMENTS_KEY, oldValue: null, newValue: '{}' }), true);
   assert.equal(reloadsOn({ key: QUEUE_KEY, oldValue: '[]', newValue: '[{}]' }), true);
   assert.equal(reloadsOn({ key: QUEUE_KEY, oldValue: '[]', newValue: null }), true);
+  assert.equal(reloadsOn({ key: 'wardrobe.favourites', oldValue: null, newValue: '{}' }), true);
+  assert.equal(reloadsOn({ key: 'wardrobe.favourites', oldValue: '{}', newValue: '{}' }), false);
   assert.equal(reloadsOn({ key: null, oldValue: null, newValue: null }), true);
 });
 

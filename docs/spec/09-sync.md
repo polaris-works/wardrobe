@@ -104,7 +104,7 @@ the storage, the clock and the timer as parameters.
 
 ## Tabs
 
-- **SYNC-12** A change of the stored garments, sync state, queue or session by another tab reloads
+- **SYNC-12** A change of the stored garments, favourites (WAR-14), sync state, queue or session by another tab reloads
   this tab, so two tabs never mix their state. The app listens to the `storage` event. It reloads
   for a change of `wardrobe.garments` or `wardrobe.queue`, for a clear of the storage, for a change
   of `wardrobe.sync` other than the time of the last sync and the server copy, and for a change of

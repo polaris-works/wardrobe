@@ -8,6 +8,7 @@ const bottom = { id: 'b', name: 'Jeans', slot: 'bottom', season: 'all', color: 2
 const shoes = { id: 'c', name: 'Shoes', slot: 'shoes', season: 'all', color: 0 };
 const outfit = {
   combination: 7,
+  contrast: 5,
   picks: [{ garment: top, distance: 0 }, { garment: bottom, distance: 2 }, { garment: shoes, distance: 0, added: true }],
 };
 const garments = [top, bottom, shoes];
@@ -25,6 +26,7 @@ test('saveFavourite trims the alias and keeps the picks by id', () => {
     alias: 'Office',
     combination: 7,
     picks: [{ id: 'a', distance: 0, added: false }, { id: 'b', distance: 2, added: false }, { id: 'c', distance: 0, added: true }],
+    contrast: 5,
     created: '2026-12-11T10:00:00.000Z',
   }]);
 });
@@ -89,4 +91,16 @@ test('favouriteOutfits keeps the saved marks after a colour change', () => {
   const [entry] = favouriteOutfits(saved(), [top, { ...bottom, color: 99 }, shoes]);
   assert.equal(entry.outfit.score, 2);
   assert.equal(entry.outfit.picks[1].garment.color, 99);
+});
+
+test('favouriteOutfits keeps the saved contrast, which leaves out an added neutral', () => {
+  const doc = saveFavourite(emptyFavourites(), { ...outfit, contrast: 12 }, 'Office').doc;
+  assert.equal(doc.favourites[0].contrast, 12);
+  const [entry] = favouriteOutfits(doc, [top, { ...bottom, color: 99 }, shoes]);
+  assert.equal(entry.outfit.contrast, 12);
+});
+
+test('normalizeFavourites refuses a favourite with no contrast', () => {
+  const { contrast, ...rest } = saveFavourite(emptyFavourites(), { ...outfit, contrast: 12 }, 'Office').doc.favourites[0];
+  assert.equal(normalizeFavourites({ version: 1, favourites: [rest] }), null);
 });

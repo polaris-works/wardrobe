@@ -462,9 +462,11 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   characters, trimmed. It is stored on this device only, at `wardrobe.favourites` as
   `{ version: 1, favourites: [] }`, newest first; it does not sync and is not exported, and
   **Delete all data** (SET-3) clears it. Each favourite keeps `outfitKey`, the combination and,
-  for each pick, the garment id, its distance and whether it was `added`; one look has one
-  favourite, and a second save replaces its alias. A favourite shows the garments of the doc
-  with the saved distances, so its marks stay those of the save. A favourite with a garment that
+  for each pick, the garment id, its distance and whether it was `added`, and the contrast of the
+  look as shown (OUT-14); one look has one
+  favourite, and a second save replaces its alias. A change of the favourites by another tab
+  reloads this one (SYNC-12). A favourite shows the garments of the doc
+  with the saved distances and contrast, so its marks stay those of the save. A favourite with a garment that
   is no longer in the doc is hidden, not deleted, so the Undo of that delete brings it back.
   Under the look of the random panel, **Another** and **Save** (`favourites.save`, a star) share
   one row. **Save** opens a form under the row: the field `favourites.alias`, its error

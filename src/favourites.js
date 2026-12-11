@@ -14,6 +14,7 @@ const validFavourite = (favourite) =>
   && typeof favourite.alias === 'string' && favourite.alias.trim() !== '' && favourite.alias.length <= ALIAS_MAX
   && Number.isInteger(favourite.combination)
   && Array.isArray(favourite.picks) && favourite.picks.length > 0 && favourite.picks.every(validPick)
+  && Number.isFinite(favourite.contrast)
   && typeof favourite.created === 'string';
 
 // A clean version 1 doc, or null.
@@ -22,8 +23,8 @@ export const normalizeFavourites = (data) => {
   if (!data.favourites.every(validFavourite)) return null;
   return {
     version: 1,
-    favourites: data.favourites.map(({ key, alias, combination, picks, created }) => ({
-      key, alias, combination, picks: picks.map(({ id, distance, added }) => ({ id, distance, added })), created,
+    favourites: data.favourites.map(({ key, alias, combination, picks, contrast, created }) => ({
+      key, alias, combination, picks: picks.map(({ id, distance, added }) => ({ id, distance, added })), contrast, created,
     })),
   };
 };
@@ -37,21 +38,22 @@ export const saveFavourite = (doc, outfit, alias, created = new Date().toISOStri
   if (name.length > ALIAS_MAX) return { error: { key: 'favourites.aliasLong' } };
   const key = outfitKey(outfit);
   const picks = outfit.picks.map(({ garment, distance, added }) => ({ id: garment.id, distance, added: Boolean(added) }));
-  const favourite = { key, alias: name, combination: outfit.combination, picks, created };
+  // The contrast of the look as shown: an added neutral is not in it (OUT-14).
+  const favourite = { key, alias: name, combination: outfit.combination, picks, contrast: outfit.contrast, created };
   return { doc: { ...doc, favourites: [favourite, ...doc.favourites.filter((other) => other.key !== key)] } };
 };
 
 export const removeFavourite = (doc, key) => ({ ...doc, favourites: doc.favourites.filter((favourite) => favourite.key !== key) });
 
 // Each favourite as an outfit of the garments in `garments`; one with a missing garment is hidden,
-// so the Undo of a garment delete brings it back. The saved distances keep the saved marks.
+// so the Undo of a garment delete brings it back. The saved distances and contrast keep the saved marks.
 export const favouriteOutfits = (doc, garments) => {
   const byId = new Map(garments.map((garment) => [garment.id, garment]));
   return doc.favourites
     .filter((favourite) => favourite.picks.every((pick) => byId.has(pick.id)))
-    .map(({ key, alias, combination, picks }) => ({
+    .map(({ key, alias, combination, picks, contrast }) => ({
       key,
       alias,
-      outfit: outfitOf(combination, picks.map(({ id, distance, added }) => ({ garment: byId.get(id), distance, ...(added ? { added } : {}) }))),
+      outfit: { ...outfitOf(combination, picks.map(({ id, distance, added }) => ({ garment: byId.get(id), distance, ...(added ? { added } : {}) }))), contrast },
     }));
 };

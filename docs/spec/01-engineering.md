@@ -22,7 +22,7 @@
 | `src/brands.js` | The seed list of brands and the brands that the brand field suggests | nothing |
 | `src/records.js` | The garments as server records, their order and the diff of two sets of records | nothing |
 | `src/sync.js` | The queue of changes, the merge of pulled records and the check of each record | `records`, `garments` |
-| `src/syncer.js` | The sync driver: the queue of each save, the run, the retries, the token refresh, the stream, the status and the check of a change by another tab (SYNC-2 to SYNC-4, SYNC-11, SYNC-12) | `records`, `sync`, `session`, `pocketbase`, `garments`, `storage` |
+| `src/syncer.js` | The sync driver: the queue of each save, the run, the retries, the token refresh, the stream, the status and the check of a change by another tab (SYNC-2 to SYNC-4, SYNC-11, SYNC-12) | `records`, `sync`, `session`, `pocketbase`, `garments`, `favourites`, `storage` |
 | `src/measures.js` | The size, the fit and the measures of a garment, and the measures of a slot | nothing |
 | `src/links.js` | The images of a shop page, read through a public proxy | `garments` |
 | `src/outfits.js` | The outfits of a combination, the outfits with one garment, and why there is none, under the matching rules, in the family in use | `palette`, `matching`, `families` |
