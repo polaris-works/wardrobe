@@ -123,6 +123,6 @@ document.addEventListener('click', (event) => {
   if (event.target.closest('#fill-add')) return (document.getElementById('garment-sheet').hidden = false);
   if (event.target.closest('.pane-back')) return location.assign('wardrobe.html');
   if (event.target.closest('#garment-edit')) return (document.getElementById('garment-sheet').hidden = false);
-  if (event.target.closest('#header-add, #wardrobe-add')) return (document.getElementById('garment-sheet').hidden = false);
+  if (event.target.closest('#header-add, #fab, #wardrobe-add')) return (document.getElementById('garment-sheet').hidden = false);
   if (event.target.closest('#garment-close, #garment-veil')) return closeSheet();
 });
