@@ -1743,7 +1743,55 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4) var(--space-6);
-    margin: var(--space-6) 0;
+    margin: 0;
+  }
+
+  .garment-facts-item.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* @component garment-block
+     @scope garment-detail
+     @summary One group of facts of a garment in its detail (Product, Fit, Style), on its own --surface card. A group with no fact is left out.
+     @part garment-block-title  The name of the group.
+     @example <section class="garment-block" style="width: 100%"><h3 class="garment-block-title">Fit</h3><dl class="garment-facts"><div class="garment-facts-item"><dt>Size</dt><dd>M</dd></div><div class="garment-facts-item"><dt>Chest</dt><dd>104 cm</dd></div></dl></section> */
+  .garment-block {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+  }
+
+  .garment-detail-meta + .garment-block {
+    margin-top: var(--space-6);
+  }
+
+  .garment-block:last-child {
+    margin-bottom: var(--space-7);
+  }
+
+  .garment-block-title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+  }
+
+  .garment-facts dd > a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  /* @component garment-detail-tools
+     @scope garment-detail
+     @summary Edit, Open link and Delete of a garment: icon buttons at the end of the head of its detail, Delete in --danger. Open link shows only when the garment has a link.
+     @example <div class="cluster garment-detail-tools"><button class="button icon" type="button" aria-label="Edit"><svg class="icon" aria-hidden="true"><use href="icons.svg#edit"></use></svg></button><button class="button icon danger" type="button" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"></use></svg></button></div> */
+  .garment-detail-tools {
+    gap: var(--space-1);
+    margin-inline-start: auto;
+  }
+
+  .garment-detail-tools > .button.icon.danger {
+    color: var(--danger);
   }
 
   .garment-facts dt {
@@ -1761,10 +1809,10 @@
      @scope wardrobe
      @summary The detail of a garment, alone: Back, then the media (its picture, colour band and image strip) and the info, actions and outfits. From 1024px two columns, 7 to 5, the media in sight while the rest scrolls.
      @part garment-detail-media     The picture or the image slider, and the colour band.
-     @part garment-detail-info      The name, the meta line and the facts.
+     @part garment-detail-info      The name, the meta line and the groups of facts.
      @part garment-detail-title     The name of the garment.
-     @part garment-detail-meta      The slot, the brand and the season.
-     @part garment-detail-actions   Edit, Open link and Delete.
+     @part garment-detail-meta      The slot.
+     @part garment-detail-actions   The actions of a Fill candidate.
      @part garment-detail-outfits   The outfits that contain the garment.
      @example <article class="garment-detail" style="width: 100%"><div class="garment-detail-media"><span class="garment-picture hero" style="background: #4b3317" role="img" aria-label="Chinos, Vandyke Brown"></span><div class="color-band" data-ink="light" style="background: #4b3317"><span>Vandyke Brown</span><span class="color-band-hex">#4b3317</span></div></div><div class="garment-detail-info"><h2 class="garment-detail-title">Chinos</h2><p class="garment-detail-meta">Bottom · Sfera · All year</p></div><div class="cluster garment-detail-actions"><button class="button primary" type="button">Edit</button><button class="button quiet danger" type="button">Delete</button></div></article> */
   .garment-detail-media {
@@ -2465,19 +2513,13 @@
 
     .garment-detail[data-editor] > .garment-detail-media {
       grid-column: 1;
-      grid-row: 2 / span 2;
+      grid-row: 2;
       max-width: none;
       margin-bottom: 0;
     }
 
-    .garment-detail[data-editor] > .garment-detail-info,
-    .garment-detail[data-editor] > .garment-detail-actions {
+    .garment-detail[data-editor] > .garment-detail-info {
       grid-column: 2;
-    }
-
-    .garment-detail[data-editor] > .garment-detail-actions {
-      align-self: end;
-      margin-bottom: 0;
     }
 
     .garment-detail[data-editor] .garment-steps {
@@ -2486,7 +2528,7 @@
     }
 
     .garment-detail[data-editor] #garment-edit,
-    .garment-detail[data-editor] .garment-facts {
+    .garment-detail[data-editor] .garment-block {
       display: none;
     }
 

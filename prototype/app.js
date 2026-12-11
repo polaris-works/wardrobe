@@ -19,7 +19,7 @@ const hostForm = () => {
   if (pane) {
     form.removeAttribute('role');
     form.removeAttribute('aria-modal');
-    document.getElementById('garment-actions').after(form);
+    document.getElementById('garment-info').after(form);
   } else {
     form.setAttribute('role', 'dialog');
     form.setAttribute('aria-modal', 'true');
