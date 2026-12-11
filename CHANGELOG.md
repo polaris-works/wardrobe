@@ -4,6 +4,10 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+No change.
+
+## 0.7.2 - 2026-12-11
+
 - **Floating add** (NAV-6): `#fab` (the `.fab` of the design system, icon `icons.svg#plus`, named by `wardrobe.add`) follows `main` and calls `addNewGarment`; `renderWardrobe` hides it as `#header-add`. Below 600px the header has no add (the `.header-add` override is gone); from 600px the design system hides the fab beside a `.header-add`. `body:has(main .pane.single[data-detail]) .fab` hides it on an open garment; `layer.js` covers `.fab` under a modal layer.
 - **Segmented filters** (OUT-16, WAR-5, WAR-9, FIL-7): `seasonFilter()` and `styleFilter()` build the design system `segmented` (`segmented season-filter`, `segmented season-filter style-filter`, buttons `.segment`) in place of `cluster` chip rows; `.season-filter` declares `@extends segmented`. Three rules extend the knob of `.style-filter` to five segments (`--segment-count: 5`, indexes 3 and 4); its segments have no inline padding. `.random-panel-head > .season-filter` takes a full line, as the style filter. The compact chip rules stay for `.size-filter` only. `season.any` in `es.js` is `Todos`: `Cualquiera` does not fit a fifth of 360px.
 

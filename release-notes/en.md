@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.2 - 2026-12-11
+
 - **Wardrobe**: on a phone, **Add garment** is a round **+** button at the bottom right, always at hand while you scroll. On a tablet or a computer it stays at the top.
 - **Wardrobe**, **Fill** and the page of a garment: the season and style filters are switches, like **Wardrobe cards** in Settings, each on a line of its own.
 
