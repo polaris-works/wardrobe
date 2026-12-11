@@ -25,11 +25,11 @@ Combinations says `combinations.pick`.
   header or the content, out of a row and of a field, goes to the next section (slide left) or the
   previous one (slide right). A mouse drag selects and changes no section. It stops at the first
   and the last section. Below 1024px the content comes in from its side; from 1024px it shows in place.
-- **NAV-3** Where a detail shows alone (`detailAlone`: a garment or a combination below 840px), a slide to the right of NAV-2, of a touch or a pen, closes it and shows its list again, which comes in
+- **NAV-3** Where a detail shows alone (`detailAlone`: a garment, a combination or a Fill candidate (FIL-10) below 840px), a slide to the right of NAV-2, of a touch or a pen, closes it and shows its list again, which comes in
   from the left. A slide to the left still goes to the next section. A slide that starts on the image slider
   (WAR-4) moves the slider only. The **Back** of a detail
   starts with an arrow that lines up with the content edge, and names the list it goes back to: the
-  **Back** of a combination reads `nav.combinations`.
+  **Back** of a combination reads `nav.combinations`, of a Fill candidate `nav.fill`.
 - **NAV-4** Below 600px the navigation is the bottom bar, `--nav-height` (56px) high, with the
   name of each section as text, no icon and no pill; the current one is in `--text` at
   `--weight-book`. No bar is above the title row: it is the first thing on the screen, clears
@@ -45,11 +45,11 @@ Combinations says `combinations.pick`.
   of the title row. The app has no floating `+`. While the empty state shows its own **Add
   garment**, the header has no add. Below 1024px the add opens the sheet of WAR-3; from 1024px it
   opens an empty editor in the detail pane (WAR-13).
-- **NAV-7** An open detail of a garment or of a combination has its own entry
+- **NAV-7** An open detail of a garment, of a combination or of a Fill candidate has its own entry
   of the history. The **Back** of the phone, also the slide from the edge of the screen, closes the
   detail and shows its list again; it does not close the app. A detail that the app closes leaves
   its entry, so the next **Back** acts as before the detail opened. The entry of a detail has the
-  URL of its section with `?garment=<id>` or `?palette=<n>` (`searchOf`, `detailOf`); a detail that
+  URL of its section with `?garment=<id>`, `?palette=<n>` or `?candidate=<key>` (`searchOf`, `detailOf`); a detail that
   changes in place replaces it. The `popstate` handler adds no entry: the entry of a detail that
   opened during a `history.back()` of the app is pushed after it. The editor of the detail pane
   (WAR-13), a new garment too, is a detail: **Next** and **Previous** keep its one entry in place
@@ -79,7 +79,7 @@ Combinations says `combinations.pick`.
   or palette that does not exist, or a palette that is no integer, opens the section only, with
   its URL and no entry added.
 - **NAV-11** The title of the page names the view (`titleOf`): `<section> - Attire`, and with an
-  open garment or combination `<detail> · <section> - Attire`. A change of section, Back and
+  open garment, combination or Fill candidate `<detail> · <section> - Attire`. A change of section, Back and
   Forward too, moves the focus to the title of the view. A detail that opens moves the focus to its
   heading; a detail that closes gives it back to the card or the row that opened it, else to the
   title of the view. The editor of the pane keeps its own focus (WAR-13).

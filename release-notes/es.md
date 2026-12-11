@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- **Rellenar**: toca una sugerencia para ver los conjuntos que completa, con la prenda nueva marcada. **Añadir prenda** en esa página la añade como antes.
 
 ## 0.5.0 - 2026-12-11
 

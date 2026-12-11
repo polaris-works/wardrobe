@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MAX_FILL, fillSuggestions } from '#fill';
+import { MAX_FILL, fillSuggestions, candidateKey } from '#fill';
 import { BASICS } from '#basics';
 import { SLOTS } from '#garments';
 import { COMBINATIONS, combination, distance } from '#palette';
@@ -191,4 +191,11 @@ test('Fill searches the family in use (FIL-9)', () => {
     }
   }
   assert.deepEqual(fillSuggestions(garments, { max: Infinity, family: 'wada' }), fillSuggestions(garments, { max: Infinity }));
+});
+
+test('candidateKey names a row by its slot and its colour, one key for each row (FIL-10)', () => {
+  assert.equal(candidateKey({ slot: 'bottom', color: 42 }), 'bottom-42');
+  const garments = [garment('t', 'top', 0), garment('b', 'bottom', 120)];
+  const keys = fillSuggestions(garments).map(candidateKey);
+  assert.equal(new Set(keys).size, keys.length);
 });

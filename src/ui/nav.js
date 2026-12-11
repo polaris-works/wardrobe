@@ -21,7 +21,7 @@ export const setView = (view, push = true) => {
   if ((view === ui.view && !ui.notFound) || !leaveEditor()) return;
   const way = ui.notFound ? 0 : direction(ui.view, view, visibleSections(off));
   if (ui.pane) closePane();
-  Object.assign(ui, { view, garmentId: null, combination: null, notFound: false });
+  Object.assign(ui, { view, garmentId: null, combination: null, candidate: null, notFound: false });
   if (push) history.pushState(null, '', pathOf(view));
   scroller.scrollTop = 0;
   render();
@@ -33,13 +33,13 @@ export const setView = (view, push = true) => {
 
 // The random panel of Wardrobe is no detail (WAR-9): it has no history entry.
 // The editor of a new garment (WAR-13) is a detail too.
-const detailOpen = () => ui.garmentId !== null || ui.combination !== null || ui.pane;
+const detailOpen = () => ui.garmentId !== null || ui.combination !== null || ui.candidate !== null || ui.pane;
 
 const closeDetail = () => {
   // A failed save of a draft keeps the editor, and its history entry comes back.
   if (!leaveEditor()) return syncHistory();
   if (ui.pane) closePane();
-  Object.assign(ui, { garmentId: null, detailImage: null, combination: null });
+  Object.assign(ui, { garmentId: null, detailImage: null, combination: null, candidate: null });
   render();
   enter(-1);
 };
@@ -84,10 +84,11 @@ export const bind = () => {
   ui.view = viewOf(location.pathname) ?? ui.view;
   // A detail of the URL opens over its section: the section is the root entry, and the first render
   // pushes the detail when it exists (NAV-10). An unknown id leaves only the section.
-  const { garmentId, combination } = detailOf(location.search);
+  const { garmentId, combination, candidate } = detailOf(location.search);
   if (location.search && !ui.notFound) history.replaceState(null, '', pathOf(ui.view));
   if (ui.view === 'wardrobe') ui.garmentId = garmentId;
   if (ui.view === 'combinations') ui.combination = combination;
+  if (ui.view === 'fill') ui.candidate = candidate;
   // A child of the content that shows later must not come in from a side.
   scroller.addEventListener('animationend', (event) => {
     if (event.animationName === 'enter') scroller.classList.remove('enter-next', 'enter-previous');
@@ -116,7 +117,7 @@ export const bind = () => {
     const [dx, dy] = [event.clientX - sectionSlide.x, event.clientY - sectionSlide.y];
     sectionSlide = null;
     // A detail that shows alone closes on a slide to the right (NAV-3).
-    const open = { garment: ui.garmentId !== null, combination: ui.combination !== null };
+    const open = { garment: ui.garmentId !== null, combination: ui.combination !== null, candidate: ui.candidate !== null };
     if (slideBack(dx, dy, detailAlone(open, matchMedia(atLeast('tablet')).matches))) {
       guardClick();
       closeDetail();

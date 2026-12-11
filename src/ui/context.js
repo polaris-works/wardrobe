@@ -117,6 +117,8 @@ export const ui = {
   random: null,
   // The number of the combination whose detail is open, or null.
   combination: null,
+  // The key of the Fill row whose page is open (`candidateKey`, FIL-10), or null.
+  candidate: null,
   sheetOpen: false,
   // The garment that the sheet edits, or null for a new garment.
   editing: null,

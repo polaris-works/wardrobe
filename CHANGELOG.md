@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- **Fill candidate page** (FIL-7, FIL-10, NAV-3, NAV-7, NAV-10, NAV-11): a tap on a Fill row opens the page of its candidate in place of the new-garment sheet. `candidateKey` (`<slot>-<colour id>`, unique by FIL-4 and FIL-5) is kept in `ui.candidate` and the query `?candidate=`; `searchOf`, `detailOf` and `detailAlone` carry it. The page reuses the garment detail layout: the shape photo, the colour band, the tag, **Add garment** (the sheet filled with the row, as FIL-7 did) and the looks of `outfitsWith` of the candidate, which `look()` outlines and marks `fill.toAdd` through the option `marked`. `renderOutfits` takes `filter: false`. A key that is no row closes the page. From 840px the list keeps one column beside it. The hint `fill.hint` changes.
 
 ## 0.5.0 - 2026-12-11
 

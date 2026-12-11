@@ -117,19 +117,21 @@ export const colorFields = (colors) =>
 
 // One outfit as a look: its number, the exact mark and the mark of the contrast band, then its
 // garments side by side, a neutral that completion added marked as such (WAR-5).
-// With `colorOnly`, each picture is the field of its colour (WAR-11).
-export const look = (outfit, { colorOnly = false } = {}) =>
+// With `colorOnly`, each picture is the field of its colour (WAR-11). The garment of id `marked`, a
+// Fill candidate, is outlined and marked as one to add (FIL-10).
+export const look = (outfit, { colorOnly = false, marked = null } = {}) =>
   el('li', { className: 'look' }, [
     el('div', { className: 'look-head' }, [
       el('span', { className: 'look-number', textContent: t('outfit.number', { number: outfit.combination }) }),
       ...(outfit.exact ? [el('span', { className: 'pill', textContent: t('outfit.exact') })] : []),
       ...(inBand(outfit.contrast, matching.contrast) ? [el('span', { className: 'pill', textContent: t(`outfit.contrast.${matching.contrast}`) })] : []),
     ]),
-    el('ul', { className: 'look-row' }, outfit.picks.map(({ garment, added }) => el('li', { className: 'look-item' }, [
+    el('ul', { className: 'look-row' }, outfit.picks.map(({ garment, added }) => el('li', { className: garment.id === marked ? 'look-item candidate' : 'look-item' }, [
       smallPicture(garment, 'worn', colorOnly),
       el('span', { className: 'look-name', textContent: garment.name }),
       el('span', { className: 'look-color' }, [swatch(garment.color, 'dot'), colorOf(garment.color).name]),
       ...(added ? [el('span', { className: 'look-added', textContent: t('outfit.neutral') })] : []),
+      ...(garment.id === marked ? [el('span', { className: 'look-added', textContent: t('fill.toAdd') })] : []),
     ]))),
   ]);
 
@@ -139,12 +141,13 @@ export const outfitList = (outfits, empty, options = {}) =>
 
 // The outfits of a detail, then the cards or the text of none (WAR-5). The head holds the title and
 // the count, with the season filter under it; with `inline`, the head holds the title and the filter.
-export const renderOutfits = (box, title, outfits, empty, { inline = false } = {}) => {
+// With `filter: false` there is no filter (the Fill list holds it); `marked` goes to each look.
+export const renderOutfits = (box, title, outfits, empty, { inline = false, filter = true, marked = null } = {}) => {
   const heading = el('h2', { className: 'outfits-title', textContent: title });
   if (inline) {
     box.replaceChildren(el('div', { className: 'outfits-head' }, [heading, seasonFilter()]), outfitList(outfits, empty));
     return;
   }
   const count = outfits.length ? [el('span', { className: 'outfits-count', textContent: t(countKey(outfits.length), { count: outfits.length }) })] : [];
-  box.replaceChildren(el('div', { className: 'outfits-head' }, [heading, ...count]), seasonFilter(), outfitList(outfits, empty));
+  box.replaceChildren(el('div', { className: 'outfits-head' }, [heading, ...count]), ...(filter ? [seasonFilter()] : []), outfitList(outfits, empty, { marked }));
 };

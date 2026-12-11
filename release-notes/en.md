@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- **Fill**: tap a suggestion to see the outfits that it completes, with the new garment outlined. **Add garment** on that page adds it as before.
 
 ## 0.5.0 - 2026-12-11
 

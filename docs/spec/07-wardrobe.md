@@ -284,8 +284,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   season; with a gain above 0, its gain, `fill.gain` (`fill.gainMax` at `MAX_OUTFITS`), on the end; the tag
   `fill.basic` or `fill.completes` with the count of `completes`; and for a set colour the first
   three palettes of `completes`, each `outfit.number` and its strip, the colours within
-  the limit (MAT-7) of the row outlined. A tap opens the sheet of a new garment (WAR-3) with the name,
-  the slot, the season and the colour of the row; **Save** adds it, and the view stays. With no
+  the limit (MAT-7) of the row outlined. A tap opens the page of the row (FIL-10). With no
   row it shows `fill.empty`. The rows take the full width of the frame: one column below 1024px,
   two from 1024px.
 - **FIL-8** `fillSuggestions` and `missingBasics` take the matching choice as the option `match`
@@ -295,6 +294,18 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **FIL-9** `fillSuggestions` and `missingBasics` take the family in use as the option `family`
   and give it to each outfit search (OUT-15). The open palettes of FIL-3 are the sets of that
   family with no outfit, and `completes` holds numbers of that family.
+
+- **FIL-10** A row of Fill has a page, keyed by `candidateKey` (`<slot>-<colour id>`) in `ui.candidate`
+  and in the query `?candidate=<key>` (NAV-7, NAV-10). It is the layout of a garment detail
+  (WAR-4): **Back** `nav.fill`; the shape photo of `picture()` of the candidate (no photo, the shape of
+  its name and slot, its colour) and its colour band; its name, its slot · season line and its tag
+  `fill.basic` or `fill.completes`; **Add garment** (`wardrobe.add`), which opens the sheet of a new
+  garment (WAR-3) with the name, the slot, the season and the colour of the row, and **Save** adds
+  it; and `wardrobe.outfits` with the count and the looks of `outfitsWith` of the candidate under
+  the season filter of the list, with no filter of its own, else `wardrobe.noOutfits`. In each look
+  the candidate is outlined in dashes and marked `fill.toAdd`. A key that is no row of the list (a
+  reload with another doc, the row gone after its garment was added) closes the page. Below 840px
+  the page shows alone; from 840px it stands beside the list, and the list keeps one column.
 ## Wardrobe section
 
 - **WAR-1** The Wardrobe section shows the garments as a grid of cards, grouped by slot in the

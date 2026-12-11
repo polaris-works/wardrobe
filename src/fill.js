@@ -8,6 +8,9 @@ import { MATCHING, matchMax, suits } from '#matching';
 // The rows of the Fill tab (FIL-1).
 export const MAX_FILL = 12;
 
+// The key of a row in the address of its page (FIL-10): one colour has one row in a slot (FIL-4, FIL-5).
+export const candidateKey = ({ slot, color }) => `${slot}-${color}`;
+
 // Whether two palette colours are within the limit `max` of a tolerance, and the palettes of the
 // colours near one colour: both are data of the palette, so they are kept once computed.
 const nearPairs = new Map();

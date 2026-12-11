@@ -33,8 +33,8 @@ export const direction = (from, to, sections = SECTIONS) => {
 };
 
 // Whether an open detail shows alone, so that a slide right closes it (NAV-3): the detail of a
-// garment or of a combination below 840px; from 840px it stands beside its list.
-export const detailAlone = ({ garment, combination }, wide) => (garment || combination) && !wide;
+// garment, a combination or a Fill candidate below 840px; from 840px it stands beside its list.
+export const detailAlone = ({ garment, combination, candidate = false }, wide) => (garment || combination || candidate) && !wide;
 
 // What the history needs so that the Back of the phone closes an open detail (NAV-7): 'push' adds
 // the entry of a detail that opened, 'back' leaves the entry of a detail that the app closed, null
@@ -82,8 +82,9 @@ export const titleOf = ({ view, detail }, t) => {
 };
 
 // The query of an open detail (NAV-10): `?garment=<id>`, `?palette=<n>`, or none.
-export const searchOf = ({ garmentId, combination }) => {
+export const searchOf = ({ garmentId, combination, candidate = null }) => {
   if (garmentId !== null) return `?${new URLSearchParams({ garment: garmentId })}`;
+  if (candidate !== null) return `?${new URLSearchParams({ candidate })}`;
   return combination !== null ? `?palette=${combination}` : '';
 };
 
@@ -91,5 +92,5 @@ export const searchOf = ({ garmentId, combination }) => {
 export const detailOf = (search) => {
   const params = new URLSearchParams(search);
   const palette = params.get('palette');
-  return { garmentId: params.get('garment'), combination: /^\d+$/.test(palette ?? '') ? Number(palette) : null };
+  return { garmentId: params.get('garment'), combination: /^\d+$/.test(palette ?? '') ? Number(palette) : null, candidate: params.get('candidate') };
 };

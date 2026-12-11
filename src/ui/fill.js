@@ -1,10 +1,10 @@
-import { fillSuggestions } from '#fill';
-import { MAX_OUTFITS } from '#outfits';
+import { fillSuggestions, candidateKey } from '#fill';
+import { MAX_OUTFITS, outfitsWith } from '#outfits';
 import { matchMax } from '#matching';
 import { colorOf, distance } from '#palette';
 import { familyOf } from '#families';
-import { $, el, ui, state, t, matching, family } from '#ui/context';
-import { swatch, strip, seasonFilter, outfitsOf } from '#ui/outfit';
+import { $, el, ui, state, t, matching, family, render } from '#ui/context';
+import { swatch, strip, seasonFilter, outfitsOf, picture, colorBand, renderOutfits } from '#ui/outfit';
 import { openNewGarment } from '#ui/wardrobe';
 
 // The palettes that a Wada row shows (FIL-7).
@@ -20,7 +20,7 @@ export const fillNow = () => {
   return cache.list;
 };
 
-const nameOf = (s) => (s.kind === 'basic'
+export const nameOf = (s) => (s.kind === 'basic'
   ? t(`basic.${s.basic}`)
   : t('fill.setName', { slot: t(`slot.${s.slot}`), color: colorOf(s.color).name }));
 
@@ -32,19 +32,51 @@ const palette = (number, color) => {
   return el('span', { className: 'fill-palette' }, [el('span', { textContent: t('outfit.number', { number }) }), bar]);
 };
 
-// A row: a tap opens a new garment filled with it (FIL-7).
+const tagOf = (s) => (s.kind === 'basic' ? t('fill.basic') : t('fill.completes', { count: s.completes.length }));
+const metaOf = (s) => [t(`slot.${s.slot}`), t(`season.${s.season}`)].join(' · ');
+
+// The candidate of a row as a garment of the wardrobe, with no photo (FIL-10).
+const CANDIDATE_ID = 'fill-candidate';
+const garmentOf = (s) => ({ id: CANDIDATE_ID, name: nameOf(s), slot: s.slot, season: s.season, color: s.color, images: [] });
+
+const openCandidate = (key) => {
+  ui.candidate = key;
+  render();
+};
+
+// A row: a tap opens the page of its candidate (FIL-7, FIL-10).
 const row = (s) => {
   const name = nameOf(s);
-  const open = () => openNewGarment({ name, slot: s.slot, season: s.season, color: s.color });
-  const tag = s.kind === 'basic' ? t('fill.basic') : t('fill.completes', { count: s.completes.length });
-  return el('li', { className: 'basics-panel-row' }, [el('button', { className: 'basics-panel-item fill-item', type: 'button', onclick: open }, [
+  const tag = tagOf(s);
+  const item = el('li', { className: 'basics-panel-row' }, [el('button', { className: 'basics-panel-item fill-item', type: 'button', onclick: () => openCandidate(candidateKey(s)) }, [
     swatch(s.color),
     el('span', { className: 'basics-panel-name', textContent: name }),
     ...(s.gain > 0 ? [el('span', { className: 'fill-gain', textContent: t(s.gain >= MAX_OUTFITS ? 'fill.gainMax' : 'fill.gain', { count: s.gain }) })] : []),
-    el('span', { className: 'basics-panel-meta', textContent: [t(`slot.${s.slot}`), t(`season.${s.season}`)].join(' · ') }),
+    el('span', { className: 'basics-panel-meta', textContent: metaOf(s) }),
     el('span', { className: s.kind === 'basic' ? 'fill-tag' : 'fill-tag set', textContent: tag }),
     ...(s.completes.length ? [el('span', { className: 'fill-palettes' }, s.completes.slice(0, SHOWN_PALETTES).map((n) => palette(n, s.color)))] : []),
   ])]);
+  item.dataset.id = candidateKey(s);
+  return item;
+};
+
+// The open row, or null: a key that is no row of the list (a reload, a garment added) opens none.
+export const candidateNow = () => (ui.candidate === null ? null : fillNow().find((s) => candidateKey(s) === ui.candidate) ?? null);
+
+// The page of a candidate: its picture, name and tag, Add garment, and the outfits it gives (FIL-10).
+const renderCandidate = (s) => {
+  const garment = s && garmentOf(s);
+  $('fill-media').replaceChildren(...(s ? [picture(garment, 'hero'), colorBand(s.color)] : []));
+  $('fill-info').replaceChildren(...(s ? [
+    el('h2', { className: 'garment-detail-title', tabIndex: -1, textContent: garment.name }),
+    el('p', { className: 'garment-detail-meta', textContent: metaOf(s) }),
+    el('div', { className: 'cluster fill-detail-tags' }, [el('span', { className: s.kind === 'basic' ? 'fill-tag' : 'fill-tag set', textContent: tagOf(s) })]),
+  ] : []));
+  $('fill-actions').hidden = !s;
+  $('fill-outfits').hidden = !s;
+  if (!s) return $('fill-outfits').replaceChildren();
+  const outfits = outfitsWith(garment, state.garments, { season: ui.season, match: matching, family });
+  renderOutfits($('fill-outfits'), t('wardrobe.outfits'), outfits, t('wardrobe.noOutfits'), { filter: false, marked: CANDIDATE_ID });
 };
 
 export const renderFill = () => {
@@ -54,4 +86,18 @@ export const renderFill = () => {
   $('fill-filter').replaceChildren(...(visible ? [seasonFilter()] : []));
   $('fill-list').replaceChildren(...list.map(row));
   $('fill-empty').hidden = !visible || list.length > 0;
+  const open = visible ? candidateNow() : null;
+  if (!open) ui.candidate = null;
+  // Below 840px the page shows alone; from 840px it stands beside the list (FIL-10).
+  $('fill').toggleAttribute('data-detail', Boolean(open));
+  renderCandidate(open);
+};
+
+export const bind = () => {
+  $('fill-back').addEventListener('click', () => openCandidate(null));
+  // Add garment does what a row did: the sheet of a new garment, filled with the row (FIL-7).
+  $('fill-add').addEventListener('click', () => {
+    const s = candidateNow();
+    if (s) openNewGarment({ name: nameOf(s), slot: s.slot, season: s.season, color: s.color });
+  });
 };
