@@ -516,16 +516,36 @@
   }
 
   /* @component season-filter
-     @summary The season filter of the details and the random panel: a group of compact outline chips, 4px apart; the pressed one is ink.
-     @variant style-filter  The style filter (OUT-16): Any and the formality levels, a scroll cluster under the season filter, on a line of its own.
-     @example <div class="cluster season-filter" role="group" aria-label="Season" style="width: 100%"><button class="chip surface" type="button" aria-pressed="true">Any</button><button class="chip surface" type="button" aria-pressed="false">Warm</button><button class="chip surface" type="button" aria-pressed="false">Cold</button></div> */
+     @summary The season filter of the details and the random panel: a segmented switch of Any, Warm and Cold, on a line of its own, full width.
+     @variant style-filter  The style filter (OUT-16): Any and the formality levels, five segments on a line of its own, full width.
+     @example <div class="segmented season-filter" role="group" aria-label="Season" style="width: 100%"><button class="segment" type="button" aria-pressed="true">Any</button><button class="segment" type="button" aria-pressed="false">Warm</button><button class="segment" type="button" aria-pressed="false">Cold</button></div> */
+  /* @extends segmented */
   .season-filter {
-    gap: var(--space-1);
+    flex: 1 1 auto;
+  }
+
+  /* The DS segmented counts to three: the style filter has five segments. */
+  .style-filter:has(> .segment:nth-child(5)) {
+    --segment-count: 5;
+  }
+
+  .style-filter:has(> .segment:nth-child(4)[aria-pressed="true"]) {
+    --segment-index: 3;
+  }
+
+  .style-filter:has(> .segment:nth-child(5)[aria-pressed="true"]) {
+    --segment-index: 4;
+  }
+
+  /* Five labels share a 360px line: they keep to one line each. */
+  .style-filter > .segment {
+    min-width: 0;
+    padding-inline: 0;
+    white-space: nowrap;
   }
 
   /* A compact chip keeps the tap height (TAP-1) and draws its outline and fill --chip-compact high
      inside it. */
-  .season-filter > .chip,
   .size-filter > .chip {
     position: relative;
     isolation: isolate;
@@ -537,7 +557,6 @@
     white-space: nowrap;
   }
 
-  .season-filter > .chip::before,
   .size-filter > .chip::before {
     content: '';
     position: absolute;
@@ -547,7 +566,6 @@
     border-radius: var(--radius-control);
   }
 
-  .season-filter > .chip[aria-pressed="true"]::before,
   .size-filter > .chip[aria-pressed="true"]::before {
     border-color: var(--ink);
     background: var(--ink);
@@ -1200,7 +1218,7 @@
 
   /* @component size-filter
      @scope combinations
-     @summary The chips of the size filter of Combinations: a scroll cluster of compact outline chips (as season-filter); the pressed one is ink.
+     @summary The chips of the size filter of Combinations: a scroll cluster of compact outline chips; the pressed one is ink.
      @example <div class="cluster scroll size-filter" style="width: 100%"><button class="chip surface" type="button" aria-pressed="true">All</button><button class="chip surface" type="button" aria-pressed="false">2 colours</button></div> */
   .size-filter {
     margin-bottom: var(--space-3);
@@ -1416,9 +1434,9 @@
     margin: 0;
   }
 
-  /* The style filter takes a line of its own under the title and the season filter, or under the
-     season filter and the Photos / Colour switch of Fill. */
-  .random-panel-head > .style-filter,
+  /* In the random panel the season and the style filters each take a line of their own under the
+     title. In Fill the style filter takes a line under the season filter and the Photos / Colour switch. */
+  .random-panel-head > .season-filter,
   .fill-tools > .style-filter {
     flex-basis: 100%;
     order: 1;
