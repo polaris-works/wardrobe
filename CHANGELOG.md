@@ -4,6 +4,10 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+No change.
+
+## 0.7.0 - 2026-12-11
+
 - **Style filter** (OUT-16, FIL-7, FIL-10, WAR-9): `STYLE_FILTERS` (`any` and the levels of `FORMALITIES`) and `fitsStyle` in `src/outfits.js`; `ui.style`, not stored. `garmentsNow()` gives the doc's garments that fit it, one array per doc and filter, and Wardrobe (random outfit, card counts, the outfits of a garment) and Fill (`fillSuggestions`, the candidate's outfits) search it; Palettes and the header summary keep the whole doc. `outfitsOf(number, garments)` keeps one cache per garments array (a `WeakMap`). `styleFilter()` is a `season-filter style-filter` chip row on its own line in `.random-panel-head` and `.fill-tools`, and under the season filter of a garment's outfits. **Add garment** from a Fill candidate sets the picked formality. No special-occasion level: the four existing ones.
 
 ## 0.6.0 - 2026-12-11

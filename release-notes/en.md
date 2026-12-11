@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.0 - 2026-12-11
+
 - **Wardrobe** and **Fill**: a new row of chips under the season filter, **Any · Sport · Casual · Smart · Formal**, shows only the outfits and suggestions of that style. Garments with no formality fit every style. A garment you add from Fill gets the style you picked.
 
 ## 0.6.0 - 2026-12-11
