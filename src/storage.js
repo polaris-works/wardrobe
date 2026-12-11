@@ -162,6 +162,28 @@ export const saveCards = (storage, cards) => {
   }
 };
 
+// The pictures of the Fill rows (FIL-7): `photos`, the shape photo in the colour, or `color`, the
+// swatch. A preference of the device; `photos` removes the key.
+export const FILL_SHOW_KEY = keyOf('fillShow');
+
+export const loadFillShow = (storage) => {
+  try {
+    return storage.getItem(FILL_SHOW_KEY) === 'color' ? 'color' : 'photos';
+  } catch {
+    return 'photos';
+  }
+};
+
+export const saveFillShow = (storage, show) => {
+  try {
+    if (show === 'color') storage.setItem(FILL_SHOW_KEY, 'color');
+    else storage.removeItem(FILL_SHOW_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 // The single-key shortcuts of NAV-9 (SET-7): on, the default, or off. A preference of the device.
 export const SHORTCUTS_KEY = keyOf('shortcuts');
 

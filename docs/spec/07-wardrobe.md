@@ -277,14 +277,15 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **FIL-6** The list is sorted by the higher gain, then basics before set colours, then the order
   of `BASICS`, then the colour id, and cut to `max`.
 - **FIL-7** The Fill section (`nav.fill`, the `star` icon) shows the season filter shared with the
-  other views, the hint `fill.hint`, and the rows of `fillSuggestions` under the filter, computed
+  other views and, at the end of its line, the switch `fill.show` of **Photos** and **Colour**
+  (`wardrobe.cardsPhotos`, `wardrobe.cardsColor`), kept on the device as `wardrobe.fillShow`
+  (`photos` by default; `loadFillShow`, `saveFillShow`), the hint `fill.hint`, and the rows of `fillSuggestions` under the filter, computed
   once for each doc, season filter, matching choice and family, with the cached outfits of each combination as `of`. A
-  row is one button: a swatch of its colour; its name, `basic.<id>` for a basic or
+  row is one button: with **Photos** the shape photo of `picture()` of its candidate in its colour,
+  with no tag, and with **Colour** a swatch of its colour; its name, `basic.<id>` for a basic or
   `fill.setName` with the slot and the colour name for a set colour; a line of its slot and its
-  season; with a gain above 0, its gain, `fill.gain` (`fill.gainMax` at `MAX_OUTFITS`), on the end; the tag
-  `fill.basic` or `fill.completes` with the count of `completes`; and for a set colour the first
-  three palettes of `completes`, each `outfit.number` and its strip, the colours within
-  the limit (MAT-7) of the row outlined. A tap opens the page of the row (FIL-10). With no
+  season; with a gain above 0, its gain, `fill.gain` (`fill.gainMax` at `MAX_OUTFITS`), on the end; and
+  for a basic the tag `fill.basic`. A tap opens the page of the row (FIL-10). With no
   row it shows `fill.empty`. The rows take the full width of the frame: one column below 1024px,
   two from 1024px.
 - **FIL-8** `fillSuggestions` and `missingBasics` take the matching choice as the option `match`
@@ -298,8 +299,9 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **FIL-10** A row of Fill has a page, keyed by `candidateKey` (`<slot>-<colour id>`) in `ui.candidate`
   and in the query `?candidate=<key>` (NAV-7, NAV-10). It is the layout of a garment detail
   (WAR-4): **Back** `nav.fill`; the shape photo of `picture()` of the candidate (no photo, the shape of
-  its name and slot, its colour) and its colour band; its name, its slot · season line and its tag
-  `fill.basic` or `fill.completes`; **Add garment** (`wardrobe.add`), which opens the sheet of a new
+  its name and slot, its colour) and its colour band; its name, its slot · season line, for a basic
+  the tag `fill.basic`, and for a set colour every palette of `completes`, each `outfit.number` and
+  its strip, the colours within the limit (MAT-7) of the row outlined; **Add garment** (`wardrobe.add`), which opens the sheet of a new
   garment (WAR-3) with the name, the slot, the season and the colour of the row, and **Save** adds
   it; and `wardrobe.outfits` with the count and the looks of `outfitsWith` of the candidate under
   the season filter of the list, with no filter of its own, else `wardrobe.noOutfits`. In each look

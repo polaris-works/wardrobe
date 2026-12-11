@@ -19,6 +19,9 @@ import {
   loadTheme,
   saveTheme,
   CARDS_KEY,
+  FILL_SHOW_KEY,
+  loadFillShow,
+  saveFillShow,
   loadCards,
   saveCards,
   SHORTCUTS_KEY,
@@ -386,4 +389,18 @@ test('resetAll removes every key of the app, the corrupt copies too, and keeps t
 test('resetAll reports a storage that refuses the removal (SET-3)', () => {
   const storage = { length: 1, key: () => keyOf('lang'), removeItem: () => { throw new Error('denied'); } };
   assert.equal(resetAll(storage), false);
+});
+
+test('the Fill switch keeps color, and photos is the default for no value, an unknown one or a broken storage (FIL-7)', () => {
+  assert.equal(FILL_SHOW_KEY, 'wardrobe.fillShow');
+  assert.equal(loadFillShow(fakeStorage({ [FILL_SHOW_KEY]: 'color' })), 'color');
+  assert.equal(loadFillShow(fakeStorage()), 'photos');
+  assert.equal(loadFillShow(fakeStorage({ [FILL_SHOW_KEY]: 'blue' })), 'photos');
+  const storage = fakeStorage();
+  assert.equal(saveFillShow(storage, 'color'), true);
+  assert.equal(storage.getItem(FILL_SHOW_KEY), 'color');
+  assert.equal(saveFillShow(storage, 'photos'), true);
+  assert.equal(storage.getItem(FILL_SHOW_KEY), null);
+  assert.equal(loadFillShow(brokenStorage()), 'photos');
+  assert.equal(saveFillShow(brokenStorage(), 'color'), false);
 });

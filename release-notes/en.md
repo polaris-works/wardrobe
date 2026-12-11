@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- **Fill** rows are simpler: a picture of the garment in its colour, its name and the outfits it adds. **Photos | Colour** beside the season filter switches the picture to the plain colour. The palettes it completes are on its page.
 - **Fill**: tap a suggestion to see the outfits that it completes, with the new garment outlined. **Add garment** on that page adds it as before.
 
 ## 0.5.0 - 2026-12-11

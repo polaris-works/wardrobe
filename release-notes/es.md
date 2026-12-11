@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Las filas de **Rellenar** son más simples: una imagen de la prenda en su color, su nombre y los conjuntos que añade. **Fotos | Color** junto al filtro de temporada cambia la imagen por el color solo. Las paletas que completa están en su página.
 - **Rellenar**: toca una sugerencia para ver los conjuntos que completa, con la prenda nueva marcada. **Añadir prenda** en esa página la añade como antes.
 
 ## 0.5.0 - 2026-12-11

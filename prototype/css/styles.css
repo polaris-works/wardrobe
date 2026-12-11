@@ -1544,8 +1544,13 @@
 
   /* Photos shows the placeholder picture of each row in its colour, Colour its swatch (FIL-7). */
   .fill-picture {
-    width: 48px;
+    width: var(--tap);
     border-radius: var(--radius-m);
+  }
+
+  /* A row is too small for the tag of an auto-generated picture. */
+  .fill-picture > .garment-picture-tag {
+    display: none;
   }
 
   .fill-list[data-show="photos"] .fill-item > .swatch,

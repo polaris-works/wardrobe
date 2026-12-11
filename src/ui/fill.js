@@ -3,12 +3,9 @@ import { MAX_OUTFITS, outfitsWith } from '#outfits';
 import { matchMax } from '#matching';
 import { colorOf, distance } from '#palette';
 import { familyOf } from '#families';
-import { $, el, ui, state, t, matching, family, render } from '#ui/context';
+import { $, el, ui, state, t, matching, family, render, fillShow, setFillShow } from '#ui/context';
 import { swatch, strip, seasonFilter, outfitsOf, picture, colorBand, renderOutfits } from '#ui/outfit';
 import { openNewGarment } from '#ui/wardrobe';
-
-// The palettes that a Wada row shows (FIL-7).
-const SHOWN_PALETTES = 3;
 
 // The list of one doc and one season filter, computed once for each.
 let cache = { garments: null, season: null, matching: null, family: null, list: [] };
@@ -32,7 +29,6 @@ const palette = (number, color) => {
   return el('span', { className: 'fill-palette' }, [el('span', { textContent: t('outfit.number', { number }) }), bar]);
 };
 
-const tagOf = (s) => (s.kind === 'basic' ? t('fill.basic') : t('fill.completes', { count: s.completes.length }));
 const metaOf = (s) => [t(`slot.${s.slot}`), t(`season.${s.season}`)].join(' · ');
 
 // The candidate of a row as a garment of the wardrobe, with no photo (FIL-10).
@@ -44,17 +40,23 @@ const openCandidate = (key) => {
   render();
 };
 
+// The picture of a row (FIL-7): the shape photo of its candidate in its colour, or its swatch.
+const rowPicture = (s) => {
+  if (fillShow === 'color') return swatch(s.color);
+  const box = picture(garmentOf(s), 'worn');
+  box.classList.add('fill-picture');
+  return box;
+};
+
 // A row: a tap opens the page of its candidate (FIL-7, FIL-10).
 const row = (s) => {
   const name = nameOf(s);
-  const tag = tagOf(s);
   const item = el('li', { className: 'basics-panel-row' }, [el('button', { className: 'basics-panel-item fill-item', type: 'button', onclick: () => openCandidate(candidateKey(s)) }, [
-    swatch(s.color),
+    rowPicture(s),
     el('span', { className: 'basics-panel-name', textContent: name }),
     ...(s.gain > 0 ? [el('span', { className: 'fill-gain', textContent: t(s.gain >= MAX_OUTFITS ? 'fill.gainMax' : 'fill.gain', { count: s.gain }) })] : []),
     el('span', { className: 'basics-panel-meta', textContent: metaOf(s) }),
-    el('span', { className: s.kind === 'basic' ? 'fill-tag' : 'fill-tag set', textContent: tag }),
-    ...(s.completes.length ? [el('span', { className: 'fill-palettes' }, s.completes.slice(0, SHOWN_PALETTES).map((n) => palette(n, s.color)))] : []),
+    ...(s.kind === 'basic' ? [el('span', { className: 'fill-tag', textContent: t('fill.basic') })] : []),
   ])]);
   item.dataset.id = candidateKey(s);
   return item;
@@ -70,7 +72,8 @@ const renderCandidate = (s) => {
   $('fill-info').replaceChildren(...(s ? [
     el('h2', { className: 'garment-detail-title', tabIndex: -1, textContent: garment.name }),
     el('p', { className: 'garment-detail-meta', textContent: metaOf(s) }),
-    el('div', { className: 'cluster fill-detail-tags' }, [el('span', { className: s.kind === 'basic' ? 'fill-tag' : 'fill-tag set', textContent: tagOf(s) })]),
+    ...(s.kind === 'basic' ? [el('div', { className: 'cluster fill-detail-tags' }, [el('span', { className: 'fill-tag', textContent: t('fill.basic') })])] : []),
+    ...(s.completes.length ? [el('span', { className: 'fill-palettes' }, s.completes.map((n) => palette(n, s.color)))] : []),
   ] : []));
   $('fill-actions').hidden = !s;
   $('fill-outfits').hidden = !s;
@@ -79,11 +82,26 @@ const renderCandidate = (s) => {
   renderOutfits($('fill-outfits'), t('wardrobe.outfits'), outfits, t('wardrobe.noOutfits'), { filter: false, marked: CANDIDATE_ID });
 };
 
+// The switch of the row pictures, at the end of the season filter line (FIL-7).
+const showSwitch = () => {
+  const group = el('div', { className: 'segmented fill-show' }, ['photos', 'color'].map((value) => {
+    const segment = el('button', { className: 'segment', type: 'button', textContent: t(value === 'color' ? 'wardrobe.cardsColor' : 'wardrobe.cardsPhotos'), onclick: () => {
+      setFillShow(value);
+      render();
+    } });
+    segment.setAttribute('aria-pressed', String(fillShow === value));
+    return segment;
+  }));
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', t('fill.show'));
+  return group;
+};
+
 export const renderFill = () => {
   const visible = ui.view === 'fill';
   $('fill').hidden = !visible;
   const list = visible ? fillNow() : [];
-  $('fill-filter').replaceChildren(...(visible ? [seasonFilter()] : []));
+  $('fill-filter').replaceChildren(...(visible ? [seasonFilter(), showSwitch()] : []));
   $('fill-list').replaceChildren(...list.map(row));
   $('fill-empty').hidden = !visible || list.length > 0;
   const open = visible ? candidateNow() : null;
