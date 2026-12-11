@@ -530,6 +530,7 @@
 
   /* @component season-filter
      @summary The season filter of the details and the random panel: a group of compact outline chips, 4px apart; the pressed one is ink.
+     @variant style-filter  The style filter (OUT-16): Any and the formality levels, a scroll cluster under the season filter, on a line of its own.
      @example <div class="cluster season-filter" role="group" aria-label="Season" style="width: 100%"><button class="chip surface" type="button" aria-pressed="true">Any</button><button class="chip surface" type="button" aria-pressed="false">Warm</button><button class="chip surface" type="button" aria-pressed="false">Cold</button></div> */
   .season-filter {
     gap: var(--space-1);
@@ -1425,6 +1426,14 @@
   .random-panel-head > .season-filter,
   .outfits-head > .season-filter {
     margin: 0;
+  }
+
+  /* The style filter takes a line of its own under the title and the season filter, or under the
+     season filter and the Photos / Colour switch of Fill. */
+  .random-panel-head > .style-filter,
+  .fill-tools > .style-filter {
+    flex-basis: 100%;
+    order: 1;
   }
 
   .random-panel-title {

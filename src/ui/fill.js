@@ -3,16 +3,17 @@ import { MAX_OUTFITS, outfitsWith } from '#outfits';
 import { matchMax } from '#matching';
 import { colorOf, distance } from '#palette';
 import { familyOf } from '#families';
-import { $, el, ui, state, t, matching, family, render, fillShow, setFillShow } from '#ui/context';
-import { swatch, strip, seasonFilter, outfitsOf, picture, colorBand, renderOutfits } from '#ui/outfit';
+import { $, el, ui, t, matching, family, render, fillShow, setFillShow } from '#ui/context';
+import { swatch, strip, seasonFilter, styleFilter, outfitsOf, garmentsNow, picture, colorBand, renderOutfits } from '#ui/outfit';
 import { openNewGarment } from '#ui/wardrobe';
 
-// The list of one doc and one season filter, computed once for each.
+// The list of one doc and the season and style filters, computed once for each.
 let cache = { garments: null, season: null, matching: null, family: null, list: [] };
 export const fillNow = () => {
-  if (cache.garments !== state.garments || cache.season !== ui.season || cache.matching !== matching || cache.family !== family) {
-    const list = fillSuggestions(state.garments, { season: ui.season, match: matching, family, of: (n) => outfitsOf(n) });
-    cache = { garments: state.garments, season: ui.season, matching, family, list };
+  const garments = garmentsNow();
+  if (cache.garments !== garments || cache.season !== ui.season || cache.matching !== matching || cache.family !== family) {
+    const list = fillSuggestions(garments, { season: ui.season, match: matching, family, of: (n) => outfitsOf(n, garments) });
+    cache = { garments, season: ui.season, matching, family, list };
   }
   return cache.list;
 };
@@ -78,7 +79,7 @@ const renderCandidate = (s) => {
   $('fill-actions').hidden = !s;
   $('fill-outfits').hidden = !s;
   if (!s) return $('fill-outfits').replaceChildren();
-  const outfits = outfitsWith(garment, state.garments, { season: ui.season, match: matching, family });
+  const outfits = outfitsWith(garment, garmentsNow(), { season: ui.season, match: matching, family });
   renderOutfits($('fill-outfits'), t('wardrobe.outfits'), outfits, t('wardrobe.noOutfits'), { filter: false, marked: CANDIDATE_ID });
 };
 
@@ -101,7 +102,7 @@ export const renderFill = () => {
   const visible = ui.view === 'fill';
   $('fill').hidden = !visible;
   const list = visible ? fillNow() : [];
-  $('fill-filter').replaceChildren(...(visible ? [seasonFilter(), showSwitch()] : []));
+  $('fill-filter').replaceChildren(...(visible ? [seasonFilter(), showSwitch(), styleFilter()] : []));
   $('fill-list').replaceChildren(...list.map(row));
   $('fill-empty').hidden = !visible || list.length > 0;
   const open = visible ? candidateNow() : null;
@@ -116,6 +117,6 @@ export const bind = () => {
   // Add garment does what a row did: the sheet of a new garment, filled with the row (FIL-7).
   $('fill-add').addEventListener('click', () => {
     const s = candidateNow();
-    if (s) openNewGarment({ name: nameOf(s), slot: s.slot, season: s.season, color: s.color });
+    if (s) openNewGarment({ name: nameOf(s), slot: s.slot, season: s.season, color: s.color, formality: ui.style === 'any' ? '' : ui.style });
   });
 };

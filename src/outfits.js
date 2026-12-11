@@ -1,6 +1,6 @@
 import { colorOf, colorsNear, distance } from '#palette';
 import { familyOf } from '#families';
-import { MATCHING, contrastOf, formalityFits, inBand, isNeutral, matchMax } from '#matching';
+import { FORMALITIES, MATCHING, contrastOf, formalityFits, inBand, isNeutral, matchMax } from '#matching';
 
 // The largest colour distance of a match under the default tolerance (MAT-7), the outfits of one
 // search, and the garments that one colour keeps: the cap bounds the search to
@@ -11,6 +11,10 @@ export const MAX_CANDIDATES = 8;
 export const SEASON_FILTERS = ['any', 'warm', 'cold'];
 
 export const fitsSeason = (garment, season = 'any') => season === 'any' || garment.season === 'all' || garment.season === season;
+
+// The style filter (OUT-16): `any` or a formality level; a garment with no level fits every one.
+export const STYLE_FILTERS = ['any', ...FORMALITIES.filter(Boolean)];
+export const fitsStyle = (garment, style = 'any') => style === 'any' || !garment.formality || garment.formality === style;
 
 const byId = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 

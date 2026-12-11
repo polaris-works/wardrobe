@@ -169,6 +169,13 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   family in use (FAM-1) as the option `family`, `wada` when it is not given. They read the sets,
   their numbers and the sets of a colour through `familyOf` (FAM-2): a number is a number of that
   family, and an outfit of OUT-3 to OUT-14 is an outfit of one of its sets.
+- **OUT-16** The style filter is `any` or a formality level of MAT-4 (`STYLE_FILTERS`: `any`,
+  `sport`, `casual`, `smart`, `formal`). A garment fits it (`fitsStyle`) when the filter is `any`,
+  the garment has no formality, or the two are equal. Wardrobe and Fill search only the garments
+  that fit it (`garmentsNow`): the random outfit (WAR-9), the card counts (WAR-1), the outfits of a
+  garment, which are none when the garment does not fit it, `fillSuggestions` and the outfits of a
+  Fill candidate (FIL-7, FIL-10). Palettes and the summary of the header keep every garment. It is
+  shared by these views, `any` at the start, and not stored.
 ## Matching
 
 - **MAT-1** `src/matching.js` holds the matching rules. `MATCHING` is the default choice
@@ -279,8 +286,8 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **FIL-7** The Fill section (`nav.fill`, the `star` icon) shows the season filter shared with the
   other views and, at the end of its line, the switch `fill.show` of **Photos** and **Colour**
   (`wardrobe.cardsPhotos`, `wardrobe.cardsColor`), kept on the device as `wardrobe.fillShow`
-  (`photos` by default; `loadFillShow`, `saveFillShow`), the hint `fill.hint`, and the rows of `fillSuggestions` under the filter, computed
-  once for each doc, season filter, matching choice and family, with the cached outfits of each combination as `of`. A
+  (`photos` by default; `loadFillShow`, `saveFillShow`), the style filter (OUT-16) on a line of its own, the hint `fill.hint`, and the rows of `fillSuggestions` under the filter, computed
+  once for each doc, season filter, style filter, matching choice and family, with the cached outfits of each combination as `of`. A
   row is one button: with **Photos** the shape photo of `picture()` of its candidate in its colour,
   with no tag, and with **Colour** a swatch of its colour; its name, `basic.<id>` for a basic or
   `fill.setName` with the slot and the colour name for a set colour; a line of its slot and its
@@ -302,9 +309,10 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   its name and slot, its colour) and its colour band; its name, its slot · season line, for a basic
   the tag `fill.basic`, and for a set colour every palette of `completes`, each `outfit.number` and
   its strip, the colours within the limit (MAT-7) of the row outlined; **Add garment** (`wardrobe.add`), which opens the sheet of a new
-  garment (WAR-3) with the name, the slot, the season and the colour of the row, and **Save** adds
+  garment (WAR-3) with the name, the slot, the season and the colour of the row, and the formality
+  of the style filter (OUT-16) when it is not `any`, and **Save** adds
   it; and `wardrobe.outfits` with the count and the looks of `outfitsWith` of the candidate under
-  the season filter of the list, with no filter of its own, else `wardrobe.noOutfits`. In each look
+  the season and style filters of the list, with no filter of its own, else `wardrobe.noOutfits`. In each look
   the candidate is outlined in dashes and marked `fill.toAdd`. A key that is no row of the list (a
   reload with another doc, the row gone after its garment was added) closes the page. Below 840px
   the page shows alone; from 840px it stands beside the list, and the list keeps one column.
@@ -376,8 +384,8 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   (OUT-13), then its garments side by side, each with its picture (WAR-1, 3:4), its name and
   a dot of its colour with the colour name; a garment that completion added (OUT-14) ends with
   `outfit.neutral`. The outfits of a detail have a head of their title
-  and, when there is one or more, their count (`countKey`) on one line, then the season filter
-  and the looks. The season filter (OUT-7) is shared by the details,
+  and, when there is one or more, their count (`countKey`) on one line, then the season filter,
+  the style filter (OUT-16) and the looks. The season filter (OUT-7) is shared by the details,
   the random panel and the card counts of the app, and is not stored. It is a group named
   `wardrobe.season` of three compact outline chips, 4px apart, `season.any`, `season.warm` and
   `season.cold`; the pressed one is ink. A compact chip is drawn `--chip-compact` (36px) high, in
@@ -401,9 +409,9 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **WAR-9** With one garment or more, the panel **Random outfit** comes before the grid below
   600px, as the first part of Wardrobe (the DOM keeps it after the grid), follows the grid up to
   1024px, and from 1024px is in a column of `--panel-width` beside it that stays in sight. It holds its title, the
-  season filter, one outfit of OUT-9 as a card of WAR-5 (its pictures follow WAR-11), and **Another**, which takes another
+  season filter, the style filter (OUT-16) on a line of its own, one outfit of OUT-9 as a card of WAR-5 (its pictures follow WAR-11), and **Another**, which takes another
   outfit (OUT-9 `except`). With no outfit it shows `wardrobe.noRandom` and no **Another**. The
-  first render takes an outfit, and a change of the season filter, of the matching choice, of the family or of the garments takes a new
+  first render takes an outfit, and a change of the season filter, of the style filter, of the matching choice, of the family or of the garments takes a new
   one. The panel is no detail: it has no history entry (NAV-7), and an open garment hides it at
   every width.
 - **WAR-10** Removed: the missing basics are rows of the Fill tab (FIL-2, FIL-7). Wardrobe has no

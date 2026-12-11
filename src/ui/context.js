@@ -144,6 +144,8 @@ export const ui = {
   // The season filter of the outfits (OUT-7), the size filter and the wearable switch of the
   // combinations. Not stored.
   season: 'any',
+  // The style filter of Wardrobe and Fill (OUT-16). Not stored.
+  style: 'any',
   size: null,
   wearable: false,
   // The page of the walkthrough in view, or null while the walkthrough is closed.

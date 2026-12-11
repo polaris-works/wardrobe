@@ -1,17 +1,29 @@
 import { mainImage, shapeOf } from '#garments';
 import { colorOf, inkOn } from '#palette';
-import { SEASON_FILTERS, countKey, outfitsFor } from '#outfits';
+import { SEASON_FILTERS, STYLE_FILTERS, countKey, fitsStyle, outfitsFor } from '#outfits';
 import { el, ui, state, t, render, matching, family } from '#ui/context';
 import { inBand } from '#matching';
 
-// The outfits of each combination for the doc and the season filter of now, computed once each.
-// The header and Combinations read them at each render; a new doc or a new filter starts again.
-let cache = { garments: null, season: null, matching: null, family: null, outfits: new Map() };
-export const outfitsOf = (number) => {
-  if (cache.garments !== state.garments || cache.season !== ui.season || cache.matching !== matching || cache.family !== family) {
-    cache = { garments: state.garments, season: ui.season, matching, family, outfits: new Map() };
+// The garments of the doc under the style filter of now (OUT-16), the same array until either changes.
+let styled = { garments: null, style: null, list: [] };
+export const garmentsNow = () => {
+  if (styled.garments !== state.garments || styled.style !== ui.style) {
+    styled = { garments: state.garments, style: ui.style, list: state.garments.filter((garment) => fitsStyle(garment, ui.style)) };
   }
-  if (!cache.outfits.has(number)) cache.outfits.set(number, outfitsFor(number, state.garments, { season: ui.season, match: matching, family }));
+  return styled.list;
+};
+
+// The outfits of each combination of some garments (the doc, or `garmentsNow()` for Wardrobe and
+// Fill) under the season filter of now, computed once each. The header and Combinations read them
+// at each render; a new doc or a new filter starts again.
+const caches = new WeakMap();
+export const outfitsOf = (number, garments = state.garments) => {
+  let cache = caches.get(garments);
+  if (!cache || cache.season !== ui.season || cache.matching !== matching || cache.family !== family) {
+    cache = { season: ui.season, matching, family, outfits: new Map() };
+    caches.set(garments, cache);
+  }
+  if (!cache.outfits.has(number)) cache.outfits.set(number, outfitsFor(number, garments, { season: ui.season, match: matching, family }));
   return cache.outfits.get(number);
 };
 
@@ -79,19 +91,26 @@ export const strip = (colors) =>
     return block;
   }));
 
-export const seasonFilter = () => {
-  const group = el('div', { className: 'cluster season-filter' }, SEASON_FILTERS.map((season) => {
-    const button = el('button', { className: 'chip surface', type: 'button', textContent: t(`season.${season}`), onclick: () => {
-      ui.season = season;
+// A group of filter chips over `values`, one pressed: the `key` of `ui` that they set.
+const chips = (className, values, key, label, labelOf) => {
+  const group = el('div', { className }, values.map((value) => {
+    const button = el('button', { className: 'chip surface', type: 'button', textContent: labelOf(value), onclick: () => {
+      ui[key] = value;
       render();
     } });
-    button.setAttribute('aria-pressed', String(ui.season === season));
+    button.setAttribute('aria-pressed', String(ui[key] === value));
     return button;
   }));
   group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', t('wardrobe.season'));
+  group.setAttribute('aria-label', t(label));
   return group;
 };
+
+export const seasonFilter = () => chips('cluster season-filter', SEASON_FILTERS, 'season', 'wardrobe.season', (season) => t(`season.${season}`));
+
+// The style filter of Wardrobe and Fill, under the season filter (OUT-16).
+export const styleFilter = () =>
+  chips('cluster scroll season-filter style-filter', STYLE_FILTERS, 'style', 'wardrobe.formality', (style) => t(style === 'any' ? 'season.any' : `formality.${style}`));
 
 // The text colour on a field of one palette colour (PAL-5).
 const inkOf = (colorId) => inkOn(colorOf(colorId).hex);
@@ -140,7 +159,7 @@ export const outfitList = (outfits, empty, options = {}) =>
   outfits.length ? el('ul', { className: 'outfits-list' }, outfits.map((outfit) => look(outfit, options))) : el('p', { className: 'empty-state inline', textContent: empty });
 
 // The outfits of a detail, then the cards or the text of none (WAR-5). The head holds the title and
-// the count, with the season filter under it; with `inline`, the head holds the title and the filter.
+// the count, with the season and style filters under it; with `inline`, the head holds the title and the filter.
 // With `filter: false` there is no filter (the Fill list holds it); `marked` goes to each look.
 export const renderOutfits = (box, title, outfits, empty, { inline = false, filter = true, marked = null } = {}) => {
   const heading = el('h2', { className: 'outfits-title', textContent: title });
@@ -149,5 +168,5 @@ export const renderOutfits = (box, title, outfits, empty, { inline = false, filt
     return;
   }
   const count = outfits.length ? [el('span', { className: 'outfits-count', textContent: t(countKey(outfits.length), { count: outfits.length }) })] : [];
-  box.replaceChildren(el('div', { className: 'outfits-head' }, [heading, ...count]), ...(filter ? [seasonFilter()] : []), outfitList(outfits, empty, { marked }));
+  box.replaceChildren(el('div', { className: 'outfits-head' }, [heading, ...count]), ...(filter ? [seasonFilter(), styleFilter()] : []), outfitList(outfits, empty, { marked }));
 };

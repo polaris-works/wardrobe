@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- **Armario** y **Rellenar**: una nueva fila de chips bajo el filtro de temporada, **Cualquiera · Deporte · Informal · Arreglado · Formal**, muestra solo los conjuntos y las sugerencias de ese estilo. Las prendas sin formalidad encajan en todos. Una prenda que añades desde Rellenar toma el estilo elegido.
 
 ## 0.6.0 - 2026-12-11
 

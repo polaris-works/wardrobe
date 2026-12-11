@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { COMBINATIONS, combination, colorsNear, distance, colorOf } from '#palette';
-import { MATCH_MAX, MAX_OUTFITS, MAX_CANDIDATES, SEASON_FILTERS, fitsSeason, outfitsFor, outfitsWith, whyNone, outfitKey, randomOutfit, countOutfits, countKey } from '#outfits';
+import { MATCH_MAX, MAX_OUTFITS, MAX_CANDIDATES, SEASON_FILTERS, STYLE_FILTERS, fitsSeason, fitsStyle, outfitsFor, outfitsWith, whyNone, outfitKey, randomOutfit, countOutfits, countKey } from '#outfits';
 import { MATCHING, isNeutral, contrastOf, inBand } from '#matching';
 import { familyOf } from '#families';
 
@@ -141,6 +141,16 @@ test('an outfit with the same garments is listed once (OUT-5)', () => {
   const rest = ['bottom', 'shoes'];
   const garments = colors.map((color, k) => g(color, k === i ? 'top' : k === j ? 'accessory' : rest.shift()));
   assert.equal(outfitsFor(pair.number, garments).length, 1);
+});
+
+test('the style filter keeps garments of no formality and of that level (OUT-16)', () => {
+  assert.deepEqual(STYLE_FILTERS, ['any', 'sport', 'casual', 'smart', 'formal']);
+  assert.equal(fitsStyle({ formality: 'formal' }, 'any'), true);
+  assert.equal(fitsStyle({ formality: 'formal' }), true);
+  assert.equal(fitsStyle({ formality: 'formal' }, 'formal'), true);
+  assert.equal(fitsStyle({ formality: 'casual' }, 'formal'), false);
+  assert.equal(fitsStyle({ formality: '' }, 'sport'), true);
+  assert.equal(fitsStyle({}, 'sport'), true, 'a garment with no field never blocks');
 });
 
 test('the season filter keeps garments of all year and of that season (OUT-7)', () => {

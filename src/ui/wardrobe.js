@@ -2,14 +2,14 @@ import { addGarment, editGarment, deleteGarment, findGarment, sortGarments, bran
 import { bindSheetDrag } from '#ds/sheet';
 import { loadPageImages } from '#links';
 import { COLORS, colorOf, nearestColor, parseColor } from '#palette';
-import { outfitsWith, outfitKey, randomOutfit, countKey } from '#outfits';
+import { outfitsWith, outfitKey, randomOutfit, countKey, fitsStyle } from '#outfits';
 import { FITS, measuresOf } from '#measures';
 import { suggestBrands } from '#brands';
 import { $, el, ui, state, t, lang, textOf, apply, render, showToast, cards, matching, family } from '#ui/context';
 import { openLayer, closeLayer } from '#ui/layer';
 import { ask } from '#ui/dialog';
 import { icon } from '#ui/controls';
-import { swatch, remoteImage, renderOutfits, picture, smallPicture, colorBand, seasonFilter, outfitList } from '#ui/outfit';
+import { swatch, remoteImage, renderOutfits, picture, smallPicture, colorBand, seasonFilter, styleFilter, outfitList, garmentsNow } from '#ui/outfit';
 import { neighbour, leaveAction, escAction, syncAction } from '#editor';
 import { atLeast } from '#device';
 
@@ -251,7 +251,7 @@ const fillForm = (garment, fill = null) => {
   options($('garment-slot'), SLOTS, 'slot', base?.slot ?? 'top');
   options($('garment-season'), SEASONS, 'season', base?.season ?? 'all');
   // Kept in the hidden select while the rule is off, so that a save keeps the stored level (GAR-15).
-  options($('garment-formality'), FORMALITIES.map((level) => level || 'unknown'), 'formality', garment?.formality || 'unknown');
+  options($('garment-formality'), FORMALITIES.map((level) => level || 'unknown'), 'formality', base?.formality || 'unknown');
   $('garment-formality').closest('.field').hidden = !matching.formality;
   showColor();
   $('garment-buy-date').value = garment ? garment.buy_date : today();
@@ -395,7 +395,7 @@ const openGarment = (id) => {
 
 // A pick for the doc and the season filter in view; a change of either picks again (WAR-9).
 const pickRandom = (except = null) => {
-  ui.random = { garments: state.garments, season: ui.season, matching, family, outfit: randomOutfit(state.garments, { season: ui.season, match: matching, family, except }) };
+  ui.random = { garments: garmentsNow(), season: ui.season, matching, family, outfit: randomOutfit(garmentsNow(), { season: ui.season, match: matching, family, except }) };
 };
 
 // Picks another outfit than the one in view.
@@ -430,13 +430,16 @@ const facts = (garment) => {
   return list.length ? [el('dl', { className: 'garment-facts' }, list)] : [];
 };
 
-// The count of outfits of each garment, for one doc and one season filter (WAR-1).
+// The outfits of a garment under the season and style filters: none when it does not fit the style (OUT-16).
+const outfitsNow = (garment) => (fitsStyle(garment, ui.style) ? outfitsWith(garment, garmentsNow(), { season: ui.season, match: matching, family }) : []);
+
+// The count of outfits of each garment, for one doc and the filters of now (WAR-1).
 let counts = { garments: null, season: null, matching: null, family: null, byId: new Map() };
 const outfitCount = (garment) => {
-  if (counts.garments !== state.garments || counts.season !== ui.season || counts.matching !== matching || counts.family !== family) {
-    counts = { garments: state.garments, season: ui.season, matching, family, byId: new Map() };
+  if (counts.garments !== garmentsNow() || counts.season !== ui.season || counts.matching !== matching || counts.family !== family) {
+    counts = { garments: garmentsNow(), season: ui.season, matching, family, byId: new Map() };
   }
-  if (!counts.byId.has(garment.id)) counts.byId.set(garment.id, outfitsWith(garment, state.garments, { season: ui.season, match: matching, family }).length);
+  if (!counts.byId.has(garment.id)) counts.byId.set(garment.id, outfitsNow(garment).length);
   return counts.byId.get(garment.id);
 };
 
@@ -491,7 +494,7 @@ const groups = () => {
 const randomPanel = () => {
   const { outfit } = ui.random;
   return [
-    el('div', { className: 'random-panel-head' }, [el('h2', { id: 'random-title', className: 'random-panel-title', textContent: t('wardrobe.random') }), seasonFilter()]),
+    el('div', { className: 'random-panel-head' }, [el('h2', { id: 'random-title', className: 'random-panel-title', textContent: t('wardrobe.random') }), seasonFilter(), styleFilter()]),
     outfitList(outfit ? [outfit] : [], t('wardrobe.noRandom'), { colorOnly: cards === 'color' }),
     ...(outfit ? [el('button', { className: 'button outline', type: 'button', textContent: t('wardrobe.randomAgain'), onclick: anotherRandom })] : []),
   ];
@@ -564,7 +567,7 @@ export const renderWardrobe = () => {
   }
   // The random outfit is picked at the first render, and again on a change of the doc or the filter.
   if (!some) ui.random = null;
-  else if (!ui.random || ui.random.garments !== state.garments || ui.random.season !== ui.season || ui.random.matching !== matching || ui.random.family !== family) pickRandom();
+  else if (!ui.random || ui.random.garments !== garmentsNow() || ui.random.season !== ui.season || ui.random.matching !== matching || ui.random.family !== family) pickRandom();
   // Below 840px the detail of a garment shows alone; from 840px it stands beside the grid (LAY-3, WAR-4).
   const editor = ui.pane && visible;
   if (garment || editor) $('wardrobe').dataset.detail = '';
@@ -580,7 +583,7 @@ export const renderWardrobe = () => {
   if (garment?.link) $('garment-open').href = garment.link;
   $('garment-outfits').hidden = !garment;
   if (garment && visible) {
-    const outfits = outfitsWith(garment, state.garments, { season: ui.season, match: matching, family });
+    const outfits = outfitsNow(garment);
     renderOutfits($('garment-outfits'), t('wardrobe.outfits'), outfits, t('wardrobe.noOutfits'));
   }
   $('garment-detail').toggleAttribute('data-editor', editor);
