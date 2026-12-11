@@ -1845,6 +1845,40 @@
     -webkit-line-clamp: 2;
   }
 
+  /* @component season-pick
+     @scope garment-sheet
+     @summary The season of the garment sheet: a segmented control of three, each segment an icon over the name of the season, in one line.
+     @part season-pick-label  The name of the season, under its icon.
+     @example <div class="segmented season-pick" style="width: 100%"><button class="segment" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#season-all"/></svg><span class="season-pick-label">All year</span></button><button class="segment" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#season-warm"/></svg><span class="season-pick-label">Warm</span></button><button class="segment" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#season-cold"/></svg><span class="season-pick-label">Cold</span></button></div> */
+  /* @extends segmented */
+  .season-pick {
+    border-radius: var(--radius-l);
+  }
+
+  .season-pick::before {
+    border-radius: var(--radius-m);
+  }
+
+  .season-pick .segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    height: auto;
+    padding: var(--space-1) 2px;
+    border-radius: var(--radius-m);
+  }
+
+  .season-pick-label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   /* @component measure-lines
      @scope garment-sheet
      @summary The measures of the garment sheet: one line each, with the name, the value, the unit and a button that removes the line.

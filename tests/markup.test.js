@@ -64,6 +64,8 @@ test('the garment sheet has the slot as a photo picker, the size with its maximu
   assert.match(layer, /<div id="garment-fit" class="segmented fit-pick" role="group"/);
   assert.match(layer, /<div class="field"><div id="garment-slot" class="segmented slot-pick" role="group" aria-labelledby="garment-slot-label"><\/div><span id="garment-slot-label" class="field-label" data-i18n="wardrobe.slot"><\/span><\/div>/);
   assert.doesNotMatch(layer, /<select id="garment-slot"/);
+  assert.match(layer, /<div class="field"><div id="garment-season" class="segmented season-pick" role="group" aria-labelledby="garment-season-label"><\/div><span id="garment-season-label" class="field-label" data-i18n="wardrobe.season"><\/span><\/div>/);
+  assert.doesNotMatch(layer, /<select id="garment-season"/);
   assert.match(layer, /<div id="garment-measures" class="measure-lines"><\/div>/);
   assert.match(layer, /<button id="garment-measure-add"[^>]*data-i18n="wardrobe.addMeasure"/);
 });

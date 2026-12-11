@@ -43,8 +43,8 @@ test('the components of the app are documented in styles.css (DSV-3)', () => {
   }
 });
 
-test('styles.css has the versions of a shared component: field for the selects of the garment form, switch, nav-bar, app-header, pane in Wardrobe, segmented in season-filter, wardrobe-cards, fit-pick and slot-pick, list-group in settings (DSV-3)', () => {
-  assert.deepEqual([...read('styles.css').matchAll(/\/\*\s*@extends\s+([\w-]+)/g)].map(([, name]) => name), ['field', 'segmented', 'switch', 'nav-bar', 'app-header', 'pane', 'segmented', 'segmented', 'segmented', 'list-group']);
+test('styles.css has the versions of a shared component: field for the selects of the garment form, switch, nav-bar, app-header, pane in Wardrobe, segmented in season-filter, wardrobe-cards, fit-pick, slot-pick and season-pick, list-group in settings (DSV-3)', () => {
+  assert.deepEqual([...read('styles.css').matchAll(/\/\*\s*@extends\s+([\w-]+)/g)].map(([, name]) => name), ['field', 'segmented', 'switch', 'nav-bar', 'app-header', 'pane', 'segmented', 'segmented', 'segmented', 'segmented', 'list-group']);
 });
 
 test('the season and style filters are segmented switches of segments, the style one of five (OUT-16)', () => {

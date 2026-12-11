@@ -214,6 +214,27 @@ const showSlot = () => {
   );
 };
 
+const SEASON_ICONS = { all: 'season-all', warm: 'season-warm', cold: 'season-cold' };
+
+// The seasons as one segmented control, an icon over each name (WAR-3).
+const showSeason = () => {
+  $('garment-season').replaceChildren(
+    ...SEASONS.map((season) => {
+      const segment = el('button', { className: 'segment', type: 'button' }, [
+        icon(SEASON_ICONS[season]),
+        el('span', { className: 'season-pick-label', textContent: t(`season.${season}`) }),
+      ]);
+      segment.setAttribute('aria-pressed', String(ui.draftSeason === season));
+      segment.addEventListener('click', () => {
+        ui.draftSeason = season;
+        showSeason();
+        $('garment-season').children[SEASONS.indexOf(season)].focus();
+      });
+      return segment;
+    }),
+  );
+};
+
 // A new garment of a slot in use, with no measure written yet, gets the measure lines of that
 // slot, empty (WAR-8).
 const offerMeasures = () => {
@@ -227,7 +248,7 @@ const offerMeasures = () => {
 const formFields = () => ({
   name: $('garment-name').value,
   slot: ui.draftSlot,
-  season: $('garment-season').value,
+  season: ui.draftSeason,
   color: ui.draftColor,
   brand: $('garment-brand').value,
   reference: $('garment-reference').value,
@@ -273,7 +294,8 @@ const fillForm = (garment, fill = null) => {
   showImages();
   ui.draftSlot = base?.slot ?? 'top';
   showSlot();
-  options($('garment-season'), SEASONS, 'season', base?.season ?? 'all');
+  ui.draftSeason = base?.season ?? 'all';
+  showSeason();
   // Kept in the hidden select while the rule is off, so that a save keeps the stored level (GAR-15).
   options($('garment-formality'), FORMALITIES.map((level) => level || 'unknown'), 'formality', base?.formality || 'unknown');
   $('garment-formality').closest('.field').hidden = !matching.formality;

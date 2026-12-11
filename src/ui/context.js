@@ -136,6 +136,7 @@ export const ui = {
   // The colour that the sheet holds, or null before a pick, and the slot and the fit that it shows as chosen.
   draftColor: null,
   draftSlot: 'top',
+  draftSeason: 'all',
   draftFit: '',
   // The images that the sheet offers, and those it keeps, the main one first (WAR-6).
   candidates: [],

@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- **Wardrobe**: when you add or edit a garment, pick its **Season** from icons instead of a list.
 
 ## 0.7.4 - 2026-12-11
 

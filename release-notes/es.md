@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- **Armario**: al añadir o editar una prenda, eliges la **Temporada** entre iconos en lugar de en una lista.
 
 ## 0.7.4 - 2026-12-11
 
