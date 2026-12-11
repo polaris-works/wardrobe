@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- **Wardrobe**: when you add or edit a garment, pick its **Type of garment** from pictures instead of a list.
 
 ## 0.7.3 - 2026-12-11
 

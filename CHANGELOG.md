@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- **Garment type picker** (WAR-3): `#garment-slot` is a `segmented slot-pick` in place of the select: one segment per `SLOTS`, the photo of `shapeOf({ slot })` over `slot.<value>`, the label in two lines at most. `showSlot` draws it from `ui.draftSlot`, which `formFields` and `offerMeasures` read; a pick calls `offerMeasures` (WAR-8).
 
 ## 0.7.3 - 2026-12-11
 

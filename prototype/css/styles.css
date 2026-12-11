@@ -1809,8 +1809,8 @@
   }
 
   .slot-pick-photo {
-    width: 32px;
-    height: 32px;
+    width: var(--space-7);
+    height: var(--space-7);
     object-fit: contain;
   }
 

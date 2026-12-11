@@ -340,7 +340,9 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **WAR-3** **Add garment** opens the sheet of a new garment; from 1024px in Wardrobe it opens the
   editor of WAR-13 in place of the sheet. Its head has the title and **Close**, its foot
   **Save**, which Ctrl or ⌘+Enter also presses; **Close**, Esc, a tap on the veil or a drag down of the head closes it with no save; when a field changed it first asks `editor.discardAsk` (NAV-15), and a no keeps the sheet. The
-  sheet holds the name, the brand, the reference (GAR-13), the slot, the season, the formality
+  sheet holds the name, the brand, the reference (GAR-13), the slot as one segmented control in
+  one line, each segment the photo of the default shape of the slot (GAR-14) over its name, which
+  takes two lines at most, the season, the formality
   (GAR-15) as a select of `formality.<level>` (`formality.unknown` for `''`), shown only while the
   rule `formality` is on (SET-4) and kept as it is in a save while it is hidden,
   the colour, the link, the images, under `wardrobe.purchase` the buy date, which is not after

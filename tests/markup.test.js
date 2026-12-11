@@ -58,10 +58,12 @@ test('the detail head has Back, then Previous and Next of the editor; the form h
   assert.equal(body.match(/<div class="garment-form-part">/g)?.length, 2);
 });
 
-test('the garment sheet has the size with its maximum length, the fit, the measures and Add measure (WAR-3)', () => {
+test('the garment sheet has the slot as a photo picker, the size with its maximum length, the fit, the measures and Add measure (WAR-3)', () => {
   const [layer = ''] = body.match(/<div id="garment-sheet" class="sheet-layer"[\s\S]*?<\/form>\s*<\/div>/) ?? [];
   assert.match(layer, /<input id="garment-size"[^>]*maxlength="20"/);
   assert.match(layer, /<div id="garment-fit" class="segmented fit-pick" role="group"/);
+  assert.match(layer, /<div class="field"><div id="garment-slot" class="segmented slot-pick" role="group" aria-labelledby="garment-slot-label"><\/div><span id="garment-slot-label" class="field-label" data-i18n="wardrobe.slot"><\/span><\/div>/);
+  assert.doesNotMatch(layer, /<select id="garment-slot"/);
   assert.match(layer, /<div id="garment-measures" class="measure-lines"><\/div>/);
   assert.match(layer, /<button id="garment-measure-add"[^>]*data-i18n="wardrobe.addMeasure"/);
 });

@@ -1,4 +1,4 @@
-import { addGarment, editGarment, deleteGarment, findGarment, sortGarments, brandsOf, toggleImage, makeMain, missingOf, measuresSet, detailBlocks, isWebUrl, SLOTS, SEASONS, FORMALITIES } from '#garments';
+import { addGarment, editGarment, deleteGarment, findGarment, sortGarments, brandsOf, toggleImage, makeMain, missingOf, measuresSet, detailBlocks, isWebUrl, shapeOf, SLOTS, SEASONS, FORMALITIES } from '#garments';
 import { bindSheetDrag } from '#ds/sheet';
 import { loadPageImages } from '#links';
 import { COLORS, colorOf, nearestColor, parseColor } from '#palette';
@@ -192,19 +192,38 @@ const showFit = () => {
   );
 };
 
+// The slots as one segmented control, the default shape photo of each over its name (WAR-3).
+const showSlot = () => {
+  $('garment-slot').replaceChildren(
+    ...SLOTS.map((slot) => {
+      const segment = el('button', { className: 'segment', type: 'button' }, [
+        el('img', { className: 'slot-pick-photo', src: `icons/shapes/${shapeOf({ slot })}.png`, alt: '' }),
+        el('span', { className: 'slot-pick-label', textContent: t(`slot.${slot}`) }),
+      ]);
+      segment.setAttribute('aria-pressed', String(ui.draftSlot === slot));
+      segment.addEventListener('click', () => {
+        ui.draftSlot = slot;
+        showSlot();
+        offerMeasures();
+      });
+      return segment;
+    }),
+  );
+};
+
 // A new garment of a slot in use, with no measure written yet, gets the measure lines of that
 // slot, empty (WAR-8).
 const offerMeasures = () => {
   if (ui.editing) return;
   if (readMeasures().some((line) => line.name.trim() || line.value.trim())) return;
-  const known = measuresOf(state.garments, $('garment-slot').value);
+  const known = measuresOf(state.garments, ui.draftSlot);
   $('garment-measures').replaceChildren(...(known.length ? known : [{}]).map(measureLine));
 };
 
 // The fields of the form, as a save reads them.
 const formFields = () => ({
   name: $('garment-name').value,
-  slot: $('garment-slot').value,
+  slot: ui.draftSlot,
   season: $('garment-season').value,
   color: ui.draftColor,
   brand: $('garment-brand').value,
@@ -249,7 +268,8 @@ const fillForm = (garment, fill = null) => {
   ui.loadingImages = false;
   showLoad();
   showImages();
-  options($('garment-slot'), SLOTS, 'slot', base?.slot ?? 'top');
+  ui.draftSlot = base?.slot ?? 'top';
+  showSlot();
   options($('garment-season'), SEASONS, 'season', base?.season ?? 'all');
   // Kept in the hidden select while the rule is off, so that a save keeps the stored level (GAR-15).
   options($('garment-formality'), FORMALITIES.map((level) => level || 'unknown'), 'formality', base?.formality || 'unknown');
@@ -745,7 +765,6 @@ export const bind = () => {
   // A press on a suggestion keeps the focus in the field, so the blur does not hide the list first.
   $('garment-brands').addEventListener('pointerdown', (event) => event.preventDefault());
   $('garment-link').addEventListener('input', showLoad);
-  $('garment-slot').addEventListener('change', offerMeasures);
   $('garment-measure-add').addEventListener('click', () => {
     const line = measureLine();
     $('garment-measures').append(line);
