@@ -392,11 +392,12 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   `outfit.neutral`. The outfits of a detail have a head of their title
   and, when there is one or more, their count (`countKey`) on one line, then the season filter,
   the style filter (OUT-16) and the looks. The season filter (OUT-7) is shared by the details,
-  the random panel and the card counts of the app, and is not stored. It is a group named
-  `wardrobe.season` of three compact outline chips, 4px apart, `season.any`, `season.warm` and
-  `season.cold`; the pressed one is ink. A compact chip is drawn `--chip-compact` (36px) high, in
-  `--text-s` on one line, inside a tap-sized button (TAP-1). In the random panel and the Palettes detail the
-  filter shares the head row with the title, and the Palettes detail shows no count. A name of a card, a look or a detail that is longer than its column breaks
+  the random panel and the card counts of the app, and is not stored. It is a segmented switch
+  (the design system `segmented`, as `wardrobe-cards`) named `wardrobe.season` of three segments,
+  `season.any`, `season.warm` and `season.cold`; the knob sits under the pressed one. The style
+  filter is a segmented switch of five segments, one line each, with no inline padding. In the
+  random panel each filter takes a full-width line under the title; in the Palettes detail the
+  season filter shares the head row with the title and fills it, and the detail shows no count. A name of a card, a look or a detail that is longer than its column breaks
   inside a word.
 - **WAR-6** **Load images** of the sheet is on while the link is an `http` or `https` URL and no
   load runs; during a load it reads `wardrobe.loading`. The images of the page (LNK-2) join the
@@ -415,7 +416,7 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
 - **WAR-9** With one garment or more, the panel **Random outfit** comes before the grid below
   600px, as the first part of Wardrobe (the DOM keeps it after the grid), follows the grid up to
   1024px, and from 1024px is in a column of `--panel-width` beside it that stays in sight. It holds its title, the
-  season filter, the style filter (OUT-16) on a line of its own, one outfit of OUT-9 as a card of WAR-5 (its pictures follow WAR-11), and **Another**, which takes another
+  season filter and the style filter (OUT-16), each on a line of its own, one outfit of OUT-9 as a card of WAR-5 (its pictures follow WAR-11), and **Another**, which takes another
   outfit (OUT-9 `except`). With no outfit it shows `wardrobe.noRandom` and no **Another**. The
   first render takes an outfit, and a change of the season filter, of the style filter, of the matching choice, of the family or of the garments takes a new
   one. The panel is no detail: it has no history entry (NAV-7), and an open garment hides it at

@@ -94,7 +94,7 @@ export default {
   'season.all': 'Todo el año',
   'season.warm': 'Calor',
   'season.cold': 'Frío',
-  'season.any': 'Cualquiera',
+  'season.any': 'Todos',
   'outfit.number': 'N.º {number}',
   'outfit.exact': 'Exacto',
   'combinations.all': 'Todas',

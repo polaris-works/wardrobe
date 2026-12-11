@@ -91,10 +91,10 @@ export const strip = (colors) =>
     return block;
   }));
 
-// A group of filter chips over `values`, one pressed: the `key` of `ui` that they set.
+// A segmented switch over `values`, one segment pressed: the `key` of `ui` that they set.
 const chips = (className, values, key, label, labelOf) => {
   const group = el('div', { className }, values.map((value) => {
-    const button = el('button', { className: 'chip surface', type: 'button', textContent: labelOf(value), onclick: () => {
+    const button = el('button', { className: 'segment', type: 'button', textContent: labelOf(value), onclick: () => {
       ui[key] = value;
       render();
     } });
@@ -106,11 +106,11 @@ const chips = (className, values, key, label, labelOf) => {
   return group;
 };
 
-export const seasonFilter = () => chips('cluster season-filter', SEASON_FILTERS, 'season', 'wardrobe.season', (season) => t(`season.${season}`));
+export const seasonFilter = () => chips('segmented season-filter', SEASON_FILTERS, 'season', 'wardrobe.season', (season) => t(`season.${season}`));
 
 // The style filter of Wardrobe and Fill, under the season filter (OUT-16).
 export const styleFilter = () =>
-  chips('cluster scroll season-filter style-filter', STYLE_FILTERS, 'style', 'wardrobe.formality', (style) => t(style === 'any' ? 'season.any' : `formality.${style}`));
+  chips('segmented season-filter style-filter', STYLE_FILTERS, 'style', 'wardrobe.formality', (style) => t(style === 'any' ? 'season.any' : `formality.${style}`));
 
 // The text colour on a field of one palette colour (PAL-5).
 const inkOf = (colorId) => inkOn(colorOf(colorId).hex);

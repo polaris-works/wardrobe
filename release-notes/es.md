@@ -5,6 +5,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 ## Unreleased
 
 - **Armario**: en el móvil, **Añadir prenda** es un botón **+** abajo a la derecha, siempre a mano mientras te desplazas. En una tableta o un ordenador sigue arriba.
+- **Armario**, **Rellenar** y la página de una prenda: los filtros de temporada y de estilo son interruptores, como **Tarjetas del armario** en Ajustes, cada uno en su línea. **Cualquiera** pasa a ser **Todos**.
 
 ## 0.7.1 - 2026-12-11
 
