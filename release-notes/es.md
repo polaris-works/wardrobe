@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.7.4 - 2026-12-11
+
 - **Armario**: al añadir o editar una prenda, eliges el **Tipo de prenda** entre imágenes en lugar de en una lista.
 
 ## 0.7.3 - 2026-12-11
