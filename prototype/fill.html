@@ -611,11 +611,12 @@
 </div>
 <span id="garment-slot-label" class="field-label" data-i18n="wardrobe.slot">Type of garment</span>
 </div>
-          <label class="field">
-<select id="garment-season" class="select field-input">
-</select>
-<span class="field-label" data-i18n="wardrobe.season">Season</span>
-</label>
+          <div class="field">
+<div id="garment-season" class="segmented season-pick" role="group" aria-labelledby="garment-season-label">
+<button class="segment" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="icons.svg#season-all"/></svg><span class="season-pick-label">All year</span></button><button class="segment" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#season-warm"/></svg><span class="season-pick-label">Warm</span></button><button class="segment" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#season-cold"/></svg><span class="season-pick-label">Cold</span></button>
+</div>
+<span id="garment-season-label" class="field-label" data-i18n="wardrobe.season">Season</span>
+</div>
           <select id="garment-formality" class="select" data-i18n-attr="aria-label:wardrobe.formality" hidden="" aria-label="Formality">
 </select>
           <div class="color-pick">
