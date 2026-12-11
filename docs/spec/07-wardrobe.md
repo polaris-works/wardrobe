@@ -466,6 +466,16 @@ gives for them. Its files are `src/wada.js`, `src/palette.js`, `src/garments.js`
   favourite, and a second save replaces its alias. A favourite shows the garments of the doc
   with the saved distances, so its marks stay those of the save. A favourite with a garment that
   is no longer in the doc is hidden, not deleted, so the Undo of that delete brings it back.
+  Under the look of the random panel, **Another** and **Save** (`favourites.save`, a star) share
+  one row. **Save** opens a form under the row: the field `favourites.alias`, its error
+  (`favourites.aliasMissing`, `favourites.aliasLong`), **Save** and **Cancel**; the field takes the
+  focus, and **Cancel** gives it back to **Save**. A new pick closes the form. When the look in view
+  is a favourite, a star and its alias, muted, take the place of **Save**. **Favourites**
+  (`favourites.title`) follows the random panel in `wardrobe-side`, and shows only with a
+  favourite to show: each favourite is a look (WAR-5) whose head has the alias, the number muted,
+  and a trash button (`favourites.removeName`) that asks `favourites.removeTitle` (NAV-15) before
+  it removes. The season and style filters do not apply to the list. From 1024px `wardrobe-side`
+  stays sticky with at most the height of the screen, and scrolls on its own.
 
 ## Combinations section
 

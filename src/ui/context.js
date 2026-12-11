@@ -1,4 +1,5 @@
 import { GARMENTS_KEY, emptyGarments, normalizeGarments } from '#garments';
+import { FAVOURITES_KEY, emptyFavourites, normalizeFavourites } from '#favourites';
 import {
   loadDoc,
   saveDoc,
@@ -108,6 +109,9 @@ const firstStart = storage ? shouldShow({ seen: loadOnboarded(storage), hasState
 const DOC = { key: GARMENTS_KEY, normalize: normalizeGarments, empty: emptyGarments };
 export let state = storage ? loadDoc(storage, DOC) : emptyGarments();
 
+// The favourite outfits of this device (WAR-14): not synced, so not part of the doc.
+export let favourites = storage ? loadDoc(storage, { key: FAVOURITES_KEY, normalize: normalizeFavourites, empty: emptyFavourites }) : emptyFavourites();
+
 // SYNC-2: read before any save, as the first save replaces the doc that could not be read.
 export const stateLost = storage ? isDocLost(storage, DOC) : false;
 
@@ -120,6 +124,8 @@ export const ui = {
   detailImage: null,
   // The random outfit in view (WAR-9): { garments, season, outfit }, or null when it is closed.
   random: null,
+  // The alias form of the random outfit (WAR-14): { alias, error }, or null when it is closed.
+  favouriteForm: null,
   // The number of the combination whose detail is open, or null.
   combination: null,
   // The key of the Fill row whose page is open (`candidateKey`, FIL-10), or null.
@@ -220,6 +226,14 @@ export const commit = (next, { explicit = false } = {}) => {
     }
   }
   return saved;
+};
+
+// Saves and shows the favourites (WAR-14). A doc that cannot be saved changes nothing and gives false.
+export const setFavourites = (next) => {
+  if (storage && !saveDoc(storage, FAVOURITES_KEY, next)) return false;
+  favourites = next;
+  render();
+  return true;
 };
 
 // Puts a doc that the sync merged in place (SYNC-2): it is saved and shown, but it is not a save of

@@ -130,8 +130,8 @@ test('the header has the title and the subtitle of the view (NAV-8)', () => {
   assert.match(body, /<h1 id="title" class="app-header-title" tabindex="-1"><\/h1>\s*<p id="subtitle" class="app-header-subtitle"><\/p>/);
 });
 
-test('Wardrobe has the grid of groups, the empty state, then the side with the random panel (WAR-1, WAR-9)', () => {
-  assert.match(body, /<div class="pane-list">\s*<div id="garment-groups" class="garment-groups"><\/div>\s*<div id="wardrobe-empty" class="empty-state" hidden>[\s\S]*?<\/div>\s*<div id="wardrobe-side" class="wardrobe-side">\s*<aside id="random-panel" class="random-panel" aria-labelledby="random-title" hidden><\/aside>\s*<\/div>\s*<\/div>/);
+test('Wardrobe has the grid of groups, the empty state, then the side with the random panel and the favourites (WAR-1, WAR-9, WAR-14)', () => {
+  assert.match(body, /<div class="pane-list">\s*<div id="garment-groups" class="garment-groups"><\/div>\s*<div id="wardrobe-empty" class="empty-state" hidden>[\s\S]*?<\/div>\s*<div id="wardrobe-side" class="wardrobe-side">\s*<aside id="random-panel" class="random-panel" aria-labelledby="random-title" hidden><\/aside>\s*<section id="favourites" class="favourites" aria-labelledby="favourites-title" hidden><\/section>\s*<\/div>\s*<\/div>/);
   assert.doesNotMatch(body, /id="wardrobe-random"|id="random-outfit"|id="garment-list"|id="garment-detail-empty"|id="basics-panel"/);
 });
 

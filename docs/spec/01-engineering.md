@@ -33,7 +33,7 @@
 | `src/fill.js` | The ranked list of the Fill tab: the missing basics and the colours that complete open sets of the family in use | `basics`, `garments`, `palette`, `outfits`, `matching`, `families` |
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
-| `src/ui/context.js` | The values that the views share, the toast, `render`, `commit`, `apply`, the hook of each save, the doc that the sync puts in place and the export file | `garments`, `storage`, `i18n`, `onboarding`, `matching`, `families` |
+| `src/ui/context.js` | The values that the views share, the toast, `render`, `commit`, `apply`, the hook of each save, the doc that the sync puts in place, the favourites of this device and the export file | `garments`, `favourites`, `storage`, `i18n`, `onboarding`, `matching`, `families` |
 | `src/ui/controls.js` | The icon builder | `ui/context` |
 | `src/ui/motion.js` | Row collapse, expand and slide animations | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
@@ -42,7 +42,7 @@
 | `src/ui/combinations.js` | The Combinations section, its family, its filters, its list and its detail, and the choice of the family | `families`, `outfits`, `ui/context`, `ui/outfit` |
 | `src/ui/fill.js` | The Fill tab: its season filter, its ranked rows and the tap that opens a filled garment | `fill`, `outfits`, `matching`, `palette`, `families`, `ui/context`, `ui/outfit`, `ui/wardrobe` |
 | `src/ui/outfit.js` | The swatch, the image and the picture of a garment, the colour band, the strip, the colour fields, the looks, the season filter and the outfits of each combination, cached | `garments`, `palette`, `outfits`, `matching`, `ui/context`, `ui/controls` |
-| `src/ui/wardrobe.js` | The Wardrobe section, its rows, its detail, its sheet, the editor of the detail pane and the missing basics | `ds/sheet`, `garments`, `brands`, `links`, `palette`, `outfits`, `basics`, `measures`, `editor`, `device`, `ui/context`, `ui/layer`, `ui/dialog`, `ui/controls`, `ui/outfit` |
+| `src/ui/wardrobe.js` | The Wardrobe section, its rows, its detail, its sheet, the editor of the detail pane, the favourites and the missing basics | `ds/sheet`, `garments`, `favourites`, `brands`, `links`, `palette`, `outfits`, `basics`, `measures`, `editor`, `device`, `ui/context`, `ui/layer`, `ui/dialog`, `ui/controls`, `ui/outfit` |
 | `src/ui/settings.js` | Settings, Delete all data (SET-3), the matching rules (SET-4), and the text of the page in its language | `garments`, `storage`, `i18n`, `modules`, `matching`, `families`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/combinations`, `ui/dialog` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/layer`, `ui/controls` |

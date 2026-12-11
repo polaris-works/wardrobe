@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- **Favourite outfits** (WAR-14): `src/favourites.js` keeps `{ version: 1, favourites: [] }` at `wardrobe.favourites`, not synced and not exported; a favourite stores `outfitKey`, the combination and the picks by id with their distance (`outfitOf`, now exported, rebuilds it), and is hidden while a garment is missing. `ui/context.js` loads it and saves it through `setFavourites`. The random panel gets `.random-panel-actions` (Another, Save or `.random-panel-saved`) and `.favourite-form`; `#favourites` (`.favourites`) lists them with `look({ alias, onRemove })` (`.look-alias`, `.look-remove`). From 1024px `.wardrobe-side` takes `max-height: calc(100dvh - 2 * var(--space-4))` and scrolls.
 
 ## 0.7.2 - 2026-12-11
 

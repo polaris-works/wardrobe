@@ -3,6 +3,7 @@ import { colorOf, inkOn } from '#palette';
 import { SEASON_FILTERS, STYLE_FILTERS, countKey, fitsStyle, outfitsFor } from '#outfits';
 import { el, ui, state, t, render, matching, family } from '#ui/context';
 import { inBand } from '#matching';
+import { icon } from '#ui/controls';
 
 // The garments of the doc under the style filter of now (OUT-16), the same array until either changes.
 let styled = { garments: null, style: null, list: [] };
@@ -138,12 +139,21 @@ export const colorFields = (colors) =>
 // garments side by side, a neutral that completion added marked as such (WAR-5).
 // With `colorOnly`, each picture is the field of its colour (WAR-11). The garment of id `marked`, a
 // Fill candidate, is outlined and marked as one to add (FIL-10).
-export const look = (outfit, { colorOnly = false, marked = null } = {}) =>
+// A favourite (WAR-14) has its `alias` before the number and, with `onRemove`, Remove at the end.
+const removeButton = (alias, onclick) => {
+  const button = el('button', { className: 'button icon look-remove', type: 'button', onclick }, [icon('trash')]);
+  button.setAttribute('aria-label', t('favourites.removeName', { alias }));
+  return button;
+};
+
+export const look = (outfit, { colorOnly = false, marked = null, alias = null, onRemove = null } = {}) =>
   el('li', { className: 'look' }, [
     el('div', { className: 'look-head' }, [
+      ...(alias ? [el('span', { className: 'look-alias', textContent: alias })] : []),
       el('span', { className: 'look-number', textContent: t('outfit.number', { number: outfit.combination }) }),
       ...(outfit.exact ? [el('span', { className: 'pill', textContent: t('outfit.exact') })] : []),
       ...(inBand(outfit.contrast, matching.contrast) ? [el('span', { className: 'pill', textContent: t(`outfit.contrast.${matching.contrast}`) })] : []),
+      ...(onRemove ? [removeButton(alias, onRemove)] : []),
     ]),
     el('ul', { className: 'look-row' }, outfit.picks.map(({ garment, added }) => el('li', { className: garment.id === marked ? 'look-item candidate' : 'look-item' }, [
       smallPicture(garment, 'worn', colorOnly),

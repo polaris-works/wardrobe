@@ -5,11 +5,12 @@ import { COLORS, colorOf, nearestColor, parseColor } from '#palette';
 import { outfitsWith, outfitKey, randomOutfit, countKey, fitsStyle } from '#outfits';
 import { FITS, measuresOf } from '#measures';
 import { suggestBrands } from '#brands';
-import { $, el, ui, state, t, lang, textOf, apply, render, showToast, cards, matching, family } from '#ui/context';
+import { $, el, ui, state, t, lang, textOf, apply, render, showToast, cards, matching, family, favourites, setFavourites } from '#ui/context';
+import { ALIAS_MAX, favouriteOf, favouriteOutfits, saveFavourite, removeFavourite } from '#favourites';
 import { openLayer, closeLayer } from '#ui/layer';
 import { ask } from '#ui/dialog';
 import { icon } from '#ui/controls';
-import { swatch, remoteImage, renderOutfits, picture, smallPicture, colorBand, seasonFilter, styleFilter, outfitList, garmentsNow } from '#ui/outfit';
+import { swatch, remoteImage, renderOutfits, picture, smallPicture, colorBand, seasonFilter, styleFilter, outfitList, look, garmentsNow } from '#ui/outfit';
 import { neighbour, leaveAction, escAction, syncAction } from '#editor';
 import { atLeast } from '#device';
 
@@ -395,6 +396,7 @@ const openGarment = (id) => {
 
 // A pick for the doc and the season filter in view; a change of either picks again (WAR-9).
 const pickRandom = (except = null) => {
+  ui.favouriteForm = null;
   ui.random = { garments: garmentsNow(), season: ui.season, matching, family, outfit: randomOutfit(garmentsNow(), { season: ui.season, match: matching, family, except }) };
 };
 
@@ -500,15 +502,78 @@ const groups = () => {
   return list;
 };
 
+// The alias form of the random outfit (WAR-14). The field keeps its text in `ui.favouriteForm`, so
+// a render while it is open (a sync, a toast) loses nothing.
+const showFavouriteForm = (open) => {
+  ui.favouriteForm = open ? { alias: '', error: null } : null;
+  render();
+  $(open ? 'favourite-alias' : 'favourite-save')?.focus();
+};
+
+const saveRandom = (event) => {
+  event.preventDefault();
+  const result = saveFavourite(favourites, ui.random.outfit, ui.favouriteForm.alias);
+  if (result.error) {
+    ui.favouriteForm = { ...ui.favouriteForm, error: result.error };
+    render();
+    $('favourite-alias').focus();
+    return;
+  }
+  ui.favouriteForm = null;
+  if (!setFavourites(result.doc)) showToast(t('error.notSaved'));
+  $('random-again')?.focus();
+};
+
+const favouriteForm = () => {
+  const { alias, error } = ui.favouriteForm;
+  const input = el('input', { id: 'favourite-alias', className: 'input field-input', type: 'text', maxLength: ALIAS_MAX, required: true, value: alias, placeholder: t('favourites.alias') });
+  input.addEventListener('input', () => { ui.favouriteForm.alias = input.value; });
+  input.setAttribute('aria-describedby', 'favourite-alias-error');
+  if (error) input.setAttribute('aria-invalid', 'true');
+  const form = el('form', { className: 'favourite-form', noValidate: true }, [
+    el('label', { className: 'field' }, [input, el('span', { className: 'field-label', textContent: t('favourites.alias') })]),
+    el('p', { id: 'favourite-alias-error', className: 'input-help danger', textContent: error ? textOf(error) : '', hidden: !error }),
+    el('div', { className: 'cluster' }, [
+      el('button', { className: 'button primary', type: 'submit', textContent: t('favourites.save') }),
+      el('button', { className: 'button quiet', type: 'button', textContent: t('action.cancel'), onclick: () => showFavouriteForm(false) }),
+    ]),
+  ]);
+  form.addEventListener('submit', saveRandom);
+  return form;
+};
+
+// Another, then Save, or the alias of the look in view when it is a favourite (WAR-14).
+const randomActions = (outfit) => {
+  const saved = favouriteOf(favourites, outfit);
+  const save = el('button', { id: 'favourite-save', className: 'button quiet', type: 'button', onclick: () => showFavouriteForm(true) }, [icon('star'), el('span', { textContent: t('favourites.save') })]);
+  return el('div', { className: 'cluster random-panel-actions' }, [
+    el('button', { id: 'random-again', className: 'button outline', type: 'button', textContent: t('wardrobe.randomAgain'), onclick: anotherRandom }),
+    ...(saved ? [el('span', { className: 'random-panel-saved' }, [icon('star'), el('span', { textContent: saved.alias })])] : ui.favouriteForm ? [] : [save]),
+  ]);
+};
+
 // The random outfit beside the grid, or after it below 1024px (WAR-9).
 const randomPanel = () => {
   const { outfit } = ui.random;
+  const saved = outfit && favouriteOf(favourites, outfit);
   return [
     el('div', { className: 'random-panel-head' }, [el('h2', { id: 'random-title', className: 'random-panel-title', textContent: t('wardrobe.random') }), seasonFilter(), styleFilter()]),
     outfitList(outfit ? [outfit] : [], t('wardrobe.noRandom'), { colorOnly: cards === 'color' }),
-    ...(outfit ? [el('button', { className: 'button outline', type: 'button', textContent: t('wardrobe.randomAgain'), onclick: anotherRandom })] : []),
+    ...(outfit ? [randomActions(outfit)] : []),
+    ...(outfit && ui.favouriteForm && !saved ? [favouriteForm()] : []),
   ];
 };
+
+const removeSaved = async (key, alias) => {
+  if (!(await ask({ title: t('favourites.removeTitle', { alias }), confirm: t('favourites.remove'), danger: true }))) return;
+  if (!setFavourites(removeFavourite(favourites, key))) showToast(t('error.notSaved'));
+};
+
+// The favourites under the random panel, newest first (WAR-14).
+const favouritesBlock = (shown) => [
+  el('h2', { id: 'favourites-title', className: 'random-panel-title', textContent: t('favourites.title') }),
+  el('ul', { className: 'outfits-list' }, shown.map(({ key, alias, outfit }) => look(outfit, { colorOnly: cards === 'color', alias, onRemove: () => removeSaved(key, alias) }))),
+];
 
 // The media of a detail: the image shown large, the band of its colour and, with two images or
 // more, the strip of all of them, where a tap on one shows it large (WAR-4).
@@ -588,6 +653,9 @@ export const renderWardrobe = () => {
   $('garment-groups').replaceChildren(...(some && visible ? groups() : []));
   $('random-panel').hidden = !some;
   $('random-panel').replaceChildren(...(some && visible && !garment ? randomPanel() : []));
+  const shown = some && visible && !garment ? favouriteOutfits(favourites, state.garments) : [];
+  $('favourites').hidden = !shown.length;
+  $('favourites').replaceChildren(...(shown.length ? favouritesBlock(shown) : []));
   $('garment-media').replaceChildren(...(garment ? media(garment) : []));
   $('garment-info').replaceChildren(...(garment ? info(garment) : []));
   $('garment-actions').hidden = !garment;
