@@ -1768,6 +1768,66 @@
     white-space: nowrap;
   }
 
+  /* @component slot-pick
+     @scope garment-sheet
+     @summary The type of the garment sheet: a segmented control of five, each segment the shape photo of the type over its name, in one line.
+     @part slot-pick-photo  The default shape photo of the type (GAR-14).
+     @part slot-pick-label  The name of the type, under its photo, in two lines at most.
+     @example <div class="segmented slot-pick" style="width: 100%"><button class="segment" type="button" aria-pressed="true"><img class="slot-pick-photo" src="icons/shapes/tshirt.png" alt=""><span class="slot-pick-label">Top</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/trousers.png" alt=""><span class="slot-pick-label">Bottom</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/jacket.png" alt=""><span class="slot-pick-label">Outerwear</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/shoe.png" alt=""><span class="slot-pick-label">Shoes</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/bag.png" alt=""><span class="slot-pick-label">Accessory</span></button></div> */
+  /* @extends segmented */
+  .slot-pick {
+    border-radius: var(--radius-l);
+  }
+
+  /* The shared control counts up to three segments: the fourth and fifth are this app's. */
+  .slot-pick:has(> .segment:nth-child(5)) {
+    --segment-count: 5;
+  }
+
+  .slot-pick:has(> .segment:nth-child(4)[aria-pressed="true"]) {
+    --segment-index: 3;
+  }
+
+  .slot-pick:has(> .segment:nth-child(5)[aria-pressed="true"]) {
+    --segment-index: 4;
+  }
+
+  .slot-pick::before {
+    border-radius: var(--radius-m);
+  }
+
+  .slot-pick .segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    min-width: 0;
+    height: auto;
+    padding: var(--space-1) 2px;
+    border-radius: var(--radius-m);
+  }
+
+  .slot-pick-photo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  /* "Parte de arriba" does not fit one line of a fifth of 360px: the name takes two. */
+  .slot-pick-label {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--text-xs);
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
   /* @component measure-lines
      @scope garment-sheet
      @summary The measures of the garment sheet: one line each, with the name, the value, the unit and a button that removes the line.

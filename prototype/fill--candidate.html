@@ -752,11 +752,12 @@
 <input id="garment-reference" class="input field-input" type="text" maxlength="40" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:wardrobe.reference" placeholder="Reference">
 <span class="field-label" data-i18n="wardrobe.reference">Reference</span>
 </label>
-          <label class="field">
-<select id="garment-slot" class="select field-input">
-</select>
-<span class="field-label" data-i18n="wardrobe.slot">Type of garment</span>
-</label>
+          <div class="field">
+<div id="garment-slot" class="segmented slot-pick" role="group" aria-labelledby="garment-slot-label">
+<button class="segment" type="button" aria-pressed="true"><img class="slot-pick-photo" src="icons/shapes/tshirt.png" alt=""><span class="slot-pick-label">Top</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/trousers.png" alt=""><span class="slot-pick-label">Bottom</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/jacket.png" alt=""><span class="slot-pick-label">Outerwear</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/shoe.png" alt=""><span class="slot-pick-label">Shoes</span></button><button class="segment" type="button" aria-pressed="false"><img class="slot-pick-photo" src="icons/shapes/bag.png" alt=""><span class="slot-pick-label">Accessory</span></button>
+</div>
+<span id="garment-slot-label" class="field-label" data-i18n="wardrobe.slot">Type of garment</span>
+</div>
           <label class="field">
 <select id="garment-season" class="select field-input">
 </select>
